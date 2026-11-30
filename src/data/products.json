@@ -207,8 +207,8 @@
       "marca": "Amazon Basics",
       "asin": "B09B82GM22",
       "imagen": "https://m.media-amazon.com/images/I/61vvj8RQ5nL._AC_SL1500_.jpg",
-      "precio_aproximado": "55,85 €",
-      "precio_raw": "55.85",
+      "precio_aproximado": "50,26 €",
+      "precio_raw": "50.26",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B09B82GM22?tag=eldeskops-21",
       "insignia": "Marca de Confianza",
       "capacidad_carga": "N/D",
@@ -241,7 +241,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "109,99 €",
-      "badge_oferta": "-49%",
+      "badge_oferta": "-54%",
       "comprala_si": [
         "Tu prioridad absoluta es el precio (en torno a 65-70 €) sin renunciar a la malla transpirable.",
         "Uso moderado o secundario de 3 a 5 horas al día para oficina doméstica o estudio.",
@@ -299,8 +299,8 @@
       "marca": "Yaheetech",
       "asin": "B07TDPZM2K",
       "imagen": "https://m.media-amazon.com/images/I/71+oORv6v8L._AC_SL1500_.jpg",
-      "precio_aproximado": "89,99 €",
-      "precio_raw": "89.99",
+      "precio_aproximado": "75,23 €",
+      "precio_raw": "75.23",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B07TDPZM2K?tag=eldeskops-21",
       "insignia": "Opción Económica",
       "capacidad_carga": "150 kg",
@@ -331,7 +331,9 @@
           "respuesta": "Usa materiales y mecanismos más simples (sin ajuste 3D/6D de reposabrazos), pero mantiene lo esencial: soporte lumbar, reposacabezas ajustable y una base estable de 70 cm."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "89,99 €",
+      "badge_oferta": "-16%"
     },
     {
       "id": "naspaluro-gris",
@@ -1273,8 +1275,8 @@
       "marca": "KOORUI",
       "asin": "B0DK12LHLK",
       "imagen": "https://m.media-amazon.com/images/I/71SUgDyJxrL._AC_SL1500_.jpg",
-      "precio_aproximado": "99,99 €",
-      "precio_raw": "99.99",
+      "precio_aproximado": "89,99 €",
+      "precio_raw": "89.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DK12LHLK?tag=eldeskops-21",
       "insignia": "Más Opiniones",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1307,7 +1309,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "139,99 €",
-      "badge_oferta": "-29%"
+      "badge_oferta": "-36%"
     },
     {
       "id": "lenovo-l27qe",
