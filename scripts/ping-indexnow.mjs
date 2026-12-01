@@ -11,7 +11,10 @@ const URLS = [
   `https://${HOST}/guias/black-friday-setups-ergonomia`,
   `https://${HOST}/guias/ergear-120-vs-songmics-160`,
   `https://${HOST}/guias/amazon-basics-vs-naspaluro`,
+  `https://${HOST}/guias/protoarc-ec200-vs-sihoo-m18`,
   `https://${HOST}/guias/sihoo-m18-vs-hbada-p5`,
+  `https://${HOST}/sillas-ergonomicas/protoarc-ec200`,
+  `https://${HOST}/sillas-ergonomicas/hbada-p5`,
   `https://${HOST}/guias/sihoo-m18-vs-ticova-respaldo-alto`,
   `https://${HOST}/guias/silla-ergonomica-vs-silla-gaming`,
   `https://${HOST}/sitemap-index.xml`

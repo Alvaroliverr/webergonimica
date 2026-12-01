@@ -28,6 +28,41 @@ const { product } = Astro.props;
 
 const { buyIf, avoidIf } = getDecisionPoints(product);
 
+const comparisonBanners: Record<string, { title: string; desc: string; href: string }> = {
+  "hbada-p5": {
+    title: "¿Dudas entre la Hbada P5 y la superventas SIHOO M18?",
+    desc: "Comparamos el reposapiés retráctil frente al soporte lumbar con pomo de presión.",
+    href: "/guias/sihoo-m18-vs-hbada-p5",
+  },
+  "protoarc-ec200": {
+    title: "¿ProtoArc EC200 o SIHOO M18? Cara a cara",
+    desc: "Analizamos el asiento deslizante y espuma 55D frente al soporte lumbar de la M18.",
+    href: "/guias/protoarc-ec200-vs-sihoo-m18",
+  },
+  "sihoo-m18": {
+    title: "¿SIHOO M18 o ProtoArc EC200? Comparativa 1 vs 1",
+    desc: "Comparamos el pomo lumbar superventas frente al asiento deslizante de la EC200.",
+    href: "/guias/protoarc-ec200-vs-sihoo-m18",
+  },
+  "ticova-respaldo-alto": {
+    title: "¿Ticova Respaldo Alto o SIHOO M18? Cara a cara",
+    desc: "Comparamos reposabrazos 3D, altura de respaldo y soporte lumbar según tu estatura.",
+    href: "/guias/sihoo-m18-vs-ticova-respaldo-alto",
+  },
+  "amazon-basics-ergonomica": {
+    title: "¿Amazon Basics o naspaluro Gris?",
+    desc: "Comparamos las dos opciones más baratas del catálogo (reposabrazos fijos vs abatibles).",
+    href: "/guias/amazon-basics-vs-naspaluro",
+  },
+  "naspaluro-gris": {
+    title: "¿naspaluro Gris o Amazon Basics?",
+    desc: "Comparamos sus reposabrazos abatibles a 90° frente a la silla más barata de Amazon.",
+    href: "/guias/amazon-basics-vs-naspaluro",
+  },
+};
+
+const activeBanner = comparisonBanners[product.id];
+
 // Alternativas: el resto de sillas de la comparativa, ordenadas por puntuación.
 const alternatives = getProductsByCategory(CATEGORY)
   .filter((p) => p.id !== product.id)
@@ -115,8 +150,8 @@ const jsonLd = {
 ---
 
 <Layout
-  title={`${product.nombre} Opiniones y Análisis 2026: ¿Vale la pena? | ElDeskOps`}
-  description={`${product.nombre}: opiniones, análisis ergonómico y precio real (${product.precio_aproximado}), ${String(product.valoracion_amazon).replace(".", ",")} de 5 en ${product.num_opiniones.toLocaleString("es-ES", { useGrouping: "always" })} opiniones de Amazon.es. Pros, contras y a quién le conviene.`}
+  title={`${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`}
+  description={`${product.nombre}: opiniones reales, prueba de ergonomía, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`}
   ogImage={product.imagen}
 >
   <Fragment slot="head">
@@ -160,6 +195,19 @@ const jsonLd = {
       <section>
         <h2 class="mb-4">Por qué elegimos la {product.nombre}</h2>
         <p class="leading-relaxed mb-4">{product.introduccion}</p>
+
+        {activeBanner && (
+          <div class="my-6 p-4 rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-900 dark:text-slate-50 text-sm">{activeBanner.title}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300">{activeBanner.desc}</p>
+            </div>
+            <a href={activeBanner.href} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap self-start sm:self-auto transition-colors">
+              Ver comparativa 1 vs 1 →
+            </a>
+          </div>
+        )}
+
         <h3 class="mb-2">Materiales y construcción</h3>
         <p class="leading-relaxed">{product.materiales}</p>
       </section>

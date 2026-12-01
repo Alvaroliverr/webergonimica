@@ -1,0 +1,227 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqAccordion from "../../components/FaqAccordion.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
+import { getProductById } from "../../data/products";
+
+const protoarc = getProductById("protoarc-ec200");
+const sihoo = getProductById("sihoo-m18");
+
+const comparisonPoints = [
+  {
+    feature: "Regulación de profundidad de asiento",
+    protoarc: "Asiento deslizante integrado sobre raíl: permite adelantar o atrasar la banqueta para adaptarse exactamente a la longitud del fémur, evitando presión tras las rodillas.",
+    sihoo: "Profundidad de asiento fija (diseño ergonómico en cascada con curvatura anatómica estándar de 45 cm).",
+    winner: "ProtoArc EC200 (función premium única en este rango de precio)",
+  },
+  {
+    feature: "Soporte Lumbar",
+    protoarc: "Soporte lumbar adaptativo acolchado que acompaña la curvatura lumbar con ajuste de altura.",
+    sihoo: "Soporte lumbar con doble regulación (altura y rueda milimétrica de profundidad) para fijar el empuje exacto en la zona lumbar baja.",
+    winner: "SIHOO M18 (mayor firmeza y control milimétrico)",
+  },
+  {
+    feature: "Densidad y confort del cojín",
+    protoarc: "Espuma moldeada de alta densidad 55D. Mantiene la firmeza estructural sin deformarse ni compactarse con jornadas de más de 8 horas.",
+    sihoo: "Espuma elástica transpirable de firmeza media-alta con borde en cascada para facilitar la circulación sanguínea.",
+    winner: "ProtoArc EC200 (espuma 55D superior para personas corpulentas)",
+  },
+  {
+    feature: "Reposabrazos",
+    protoarc: "Reposabrazos 3D regulables en altura y ángulo con almohadilla de tacto suave.",
+    sihoo: "Reposabrazos 2D regulables en altura mediante pulsador lateral.",
+    winner: "ProtoArc EC200 (mayor versatilidad de apoyo)",
+  },
+  {
+    feature: "Precio y opiniones acumuladas",
+    protoarc: `${protoarc?.precio_aproximado ?? "179,99 €"} · Valoración excelente de ${String(protoarc?.valoracion_amazon ?? 4.6).replace(".", ",")} / 5 con ~${protoarc?.num_opiniones ?? 592} opiniones verificadas.`,
+    sihoo: `${sihoo?.precio_aproximado ?? "199,99 €"} · Más de 15.600 opiniones (${String(sihoo?.valoracion_amazon ?? 4.4).replace(".", ",")} / 5), la silla más vendida y contrastada de Amazon.es.`,
+    winner: "SIHOO M18 (referente histórico) / ProtoArc EC200 (mejor valor actual)",
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Por qué es tan importante el asiento deslizante de la ProtoArc EC200?",
+    answer: "Si mides menos de 1,65 m o más de 1,82 m, una silla con fondo fijo puede quedarte corta (dejando los muslos en el aire) o demasiado larga (presionando el hueco poplíteo tras las rodillas y cortando la circulación). El asiento deslizante de la ProtoArc EC200 te permite ajustar la profundidad milimétricamente a tus piernas.",
+  },
+  {
+    question: "¿Cuál es más recomendable si peso más de 95 kg?",
+    answer: "Ambas soportan peso con solvencia, pero la densidad de espuma 55D de la ProtoArc EC200 ofrece una resistencia extra al aplastamiento diario, mientras que la base y pistón de la SIHOO M18 cuentan con certificación contrastada por más de 15.000 usuarios.",
+  },
+  {
+    question: "¿Cuál de las dos es mejor para programar o trabajar 8 horas seguidas?",
+    answer: "Si buscas una postura muy recta con el apoyo lumbar clavado en la espalda baja, la SIHOO M18 es imbatible por su pomo de presión. Si buscas una sentada más envolvente, con ajuste de asiento a tu medida y reposabrazos más configurables, la ProtoArc EC200 es más ergonómica en conjunto.",
+  },
+  {
+    question: "¿Son fáciles de montar?",
+    answer: "Ambas incluyen la tornillería empaquetada por fases, llave Allen y manual con ilustraciones en español. El montaje medio es de 20 a 30 minutos por una sola persona.",
+  },
+];
+
+const todayIso = new Date().toISOString().split("T")[0];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "ProtoArc EC200 vs SIHOO M18: ¿Cuál Elegir? [Comparativa 2026]",
+  description: "Comparativa técnica entre ProtoArc EC200 y SIHOO M18: analizamos asiento deslizante, soporte lumbar, espuma 55D y precio para teletrabajo.",
+  image: protoarc?.imagen,
+  author: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    url: "https://www.eldeskops.com/sobre-nosotros",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    logo: { "@type": "ImageObject", url: "https://www.eldeskops.com/favicon.svg" },
+  },
+  datePublished: "2026-12-01",
+  dateModified: todayIso,
+};
+---
+
+<Layout
+  title="ProtoArc EC200 vs SIHOO M18: ¿Cuál Elegir? [Comparativa 2026]"
+  description="Comparativa a fondo entre ProtoArc EC200 y SIHOO M18: analizamos asiento deslizante, soporte lumbar ajustable, espuma 55D y precio para teletrabajo."
+  ogImage={protoarc?.imagen}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div class="doc space-y-12">
+    <nav>
+      <Breadcrumbs
+        items={[
+          { label: "Guías", href: "/guias" },
+          { label: "ProtoArc EC200 vs SIHOO M18", href: "/guias/protoarc-ec200-vs-sihoo-m18" },
+        ]}
+      />
+    </nav>
+
+    <header class="space-y-4">
+      <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">
+        Comparativa Gama Media (170 - 200 €)
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        ProtoArc EC200 vs SIHOO M18: cara a cara de las mejores valoradas
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        La <strong>SIHOO M18</strong> es el superventas absoluto de Amazon España, pero la <strong>ProtoArc EC200</strong> le planta cara con una característica reservada habitualmente a sillas de más de 300 €: <strong>asiento deslizante en profundidad</strong> y espuma 55D. Las comparamos punto por punto.
+      </p>
+    </header>
+
+    <!-- Resumen rápido: Veredicto en 30 segundos -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+        Veredicto rápido: ¿cuál deberías comprar?
+      </h2>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <p class="font-bold text-slate-900 dark:text-slate-50 text-base">Elige ProtoArc EC200 si:</p>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
+            <li>• Quieres ajustar la profundidad del asiento para que tus piernas apoyen perfecto.</li>
+            <li>• Valoras un cojín de densidad 55D que soporte años de uso sin ceder.</li>
+            <li>• Prefieres reposabrazos 3D con mayor versatilidad de posiciones al escribir.</li>
+          </ul>
+          {protoarc && (
+            <div class="pt-2">
+              <a href={protoarc.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors duration-150">
+                Ver ProtoArc EC200 en Amazon ({protoarc.precio_aproximado}) →
+              </a>
+            </div>
+          )}
+        </div>
+        <div class="space-y-2">
+          <p class="font-bold text-slate-900 dark:text-slate-50 text-base">Elige SIHOO M18 si:</p>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
+            <li>• Buscas el soporte lumbar más firme y con pomo de presión milimétrica.</li>
+            <li>• Quieres la tranquilidad del modelo más vendido con más de 15.000 opiniones ({sihoo?.precio_aproximado ?? "199,99 €"}).</li>
+            <li>• Cuentas con estructura certificada hasta 150 kg de carga continua.</li>
+          </ul>
+          {sihoo && (
+            <div class="pt-2">
+              <a href={sihoo.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors duration-150">
+                Ver SIHOO M18 en Amazon ({sihoo.precio_aproximado}) →
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla comparativa técnica -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Tabla comparativa punto por punto
+      </h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 dark:bg-slate-800/90 text-left">
+            <tr>
+              <th class="p-4 font-semibold text-slate-900 dark:text-slate-50 w-1/4">Característica</th>
+              <th class="p-4 font-semibold text-slate-900 dark:text-slate-50 w-1/3">ProtoArc EC200</th>
+              <th class="p-4 font-semibold text-slate-900 dark:text-slate-50 w-1/3">SIHOO M18</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            {comparisonPoints.map((row) => (
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                <td class="p-4 font-semibold text-slate-900 dark:text-slate-50">{row.feature}</td>
+                <td class="p-4 text-slate-600 dark:text-slate-300 leading-relaxed">{row.protoarc}</td>
+                <td class="p-4 text-slate-600 dark:text-slate-300 leading-relaxed">{row.sihoo}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Análisis en profundidad -->
+    <section class="space-y-8">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Las diferencias que notarás en el día a día
+      </h2>
+
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+          1. Asiento deslizante vs Banqueta fija
+        </h3>
+        <p class="leading-relaxed text-slate-700 dark:text-slate-300">
+          La gran ventaja competitiva de la <strong>ProtoArc EC200</strong> reside en su base regulable en profundidad. Al presionar la palanca inferior, el asiento se desplaza hacia adelante o atrás unos 5 cm. Esto permite dejar el espacio justo de dos a tres dedos entre el borde del cojín y la parte trasera de tu rodilla, una recomendación biomecánica esencial para evitar la compresión de vasos sanguíneos en jornadas de más de 6 horas.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+          2. Presión lumbar: Adaptativo vs Pomo mecánico
+        </h3>
+        <p class="leading-relaxed text-slate-700 dark:text-slate-300">
+          Si sufres de dolor lumbar bajo y necesitas que la silla te "empuje" la zona lumbar con fuerza para obligarte a no encorvarte, la <strong>SIHOO M18</strong> sigue siendo la referencia gracias a su rueda de ajuste en profundidad. La ProtoArc EC200, en cambio, ofrece un apoyo más mullido y flexible que acompaña el movimiento sin tanta rigidez.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+          3. Cojín de alta densidad 55D
+        </h3>
+        <p class="leading-relaxed text-slate-700 dark:text-slate-300">
+          El cojín de la ProtoArc EC200 utiliza espuma moldeada de 55 kg/m³, una densidad claramente superior a la media de su segmento de precio (que suele rondar los 35-40D). Esto se traduce en un tacto firme que recupera la forma de inmediato y previene la fatiga en glúteos e isquiones.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <FaqAccordion heading="Preguntas frecuentes sobre ProtoArc EC200 y SIHOO M18" items={faqs} />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      experience="Seguimiento de hardware, mobiliario de oficina y periféricos de teletrabajo."
+      methodology="Comparamos especificaciones públicas y valoraciones verificadas en Amazon.es sin patrocinios de marca."
+    />
+  </div>
+</Layout>
