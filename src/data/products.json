@@ -8,8 +8,8 @@
       "marca": "SIHOO",
       "asin": "B07GNDDNMW",
       "imagen": "https://m.media-amazon.com/images/I/61nb9ErcVpL._AC_SL1500_.jpg",
-      "precio_aproximado": "169,99 €",
-      "precio_raw": "169.99",
+      "precio_aproximado": "199,99 €",
+      "precio_raw": "199.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B07GNDDNMW?tag=eldeskops-21",
       "insignia": "Elección Programadores",
       "capacidad_carga": "150 kg",
@@ -49,9 +49,7 @@
         "Mides más de 1,88 m (el reposacabezas te quedará algo bajo en los hombros).",
         "Necesitas reposabrazos regulables 3D o 4D con giro lateral para teclear en ángulo."
       ],
-      "en_oferta": true,
-      "precio_anterior": "199,99 €",
-      "badge_oferta": "-15%"
+      "en_oferta": false
     },
     {
       "id": "clouvou-ergonomica",
@@ -60,8 +58,8 @@
       "marca": "CLOUVOU",
       "asin": "B0BGZB6VZM",
       "imagen": "https://m.media-amazon.com/images/I/71w2STI9JPL._AC_SL1500_.jpg",
-      "precio_aproximado": "209,99 €",
-      "precio_raw": "209.99",
+      "precio_aproximado": "249,99 €",
+      "precio_raw": "249.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0BGZB6VZM?tag=eldeskops-21",
       "insignia": "Top Gama",
       "capacidad_carga": "N/D",
@@ -92,9 +90,7 @@
           "respuesta": "El respaldo alto y el reposacabezas ajustable la hacen una buena opción para usuarios de estatura por encima de la media, aunque siempre conviene revisar las medidas exactas en la ficha de producto."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "249,99 €",
-      "badge_oferta": "-16%",
+      "en_oferta": false,
       "comprala_si": [
         "Buscas máxima adaptabilidad biomecánica: reposabrazos 3D y soporte lumbar dinámico.",
         "Completas jornadas maratonianas de teletrabajo de 8 a 10 horas seguidas.",
@@ -112,8 +108,8 @@
       "marca": "HOLLUDLE",
       "asin": "B0BLNHPM3P",
       "imagen": "https://m.media-amazon.com/images/I/71Gt43giOPL._AC_SL1500_.jpg",
-      "precio_aproximado": "180,49 €",
-      "precio_raw": "180.49",
+      "precio_aproximado": "209,99 €",
+      "precio_raw": "209.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0BLNHPM3P?tag=eldeskops-21",
       "insignia": "Asiento Regulable",
       "capacidad_carga": "N/D",
@@ -144,9 +140,7 @@
           "respuesta": "Según la ficha, se mueven de izquierda a derecha, arriba y abajo, adelante y atrás, y giran 15°."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "199,99 €",
-      "badge_oferta": "-10%"
+      "en_oferta": false
     },
     {
       "id": "ticova-respaldo-alto",
@@ -155,8 +149,8 @@
       "marca": "Ticova",
       "asin": "B09GNPLXMZ",
       "imagen": "https://m.media-amazon.com/images/I/61tCKoGwAUL._AC_SL1500_.jpg",
-      "precio_aproximado": "132,99 €",
-      "precio_raw": "132.99",
+      "precio_aproximado": "149,99 €",
+      "precio_raw": "149.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B09GNPLXMZ?tag=eldeskops-21",
       "insignia": "Respaldo Alto",
       "capacidad_carga": "N/D",
@@ -196,9 +190,7 @@
         "Prefieres asientos de dureza muy blanda (el cojín de alta densidad es firme para evitar hundimientos).",
         "Buscas una silla compacta para guardar totalmente debajo de la mesa."
       ],
-      "en_oferta": true,
-      "precio_anterior": "149,99 €",
-      "badge_oferta": "-11%"
+      "en_oferta": false
     },
     {
       "id": "amazon-basics-ergonomica",
@@ -340,8 +332,8 @@
       "marca": "naspaluro",
       "asin": "B0F2TF6VV9",
       "imagen": "https://m.media-amazon.com/images/I/81VzuM4bcCL._AC_SL1500_.jpg",
-      "precio_aproximado": "62,69 €",
-      "precio_raw": "62.69",
+      "precio_aproximado": "69,99 €",
+      "precio_raw": "69.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F2TF6VV9?tag=eldeskops-21",
       "insignia": "Precio Mínimo",
       "capacidad_carga": "N/D",
@@ -374,7 +366,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "75,99 €",
-      "badge_oferta": "-18%"
+      "badge_oferta": "-8%"
     },
     {
       "id": "hbada-p5",
@@ -383,8 +375,8 @@
       "marca": "Hbada",
       "asin": "B0CH7RBQQ7",
       "imagen": "https://m.media-amazon.com/images/I/61L8eCtWCFL._AC_SL1500_.jpg",
-      "precio_aproximado": "152,99 €",
-      "precio_raw": "152.99",
+      "precio_aproximado": "199,99 €",
+      "precio_raw": "199.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CH7RBQQ7?tag=eldeskops-21",
       "insignia": "Reposapiés Integrado",
       "capacidad_carga": "N/D",
@@ -415,9 +407,7 @@
           "respuesta": "Algunas opiniones señalan que la relación calidad-precio no está tan ajustada como en otros modelos de la comparativa; el reposapiés es su principal diferenciador, no la ergonomía general."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "199,99 €",
-      "badge_oferta": "-24%"
+      "en_oferta": false
     },
     {
       "id": "protoarc-ec200",
@@ -466,8 +456,8 @@
       "marca": "OffiGo",
       "asin": "B0DZSTBMQW",
       "imagen": "https://m.media-amazon.com/images/I/61bav-boWOL._AC_SL1500_.jpg",
-      "precio_aproximado": "169,99 €",
-      "precio_raw": "169.99",
+      "precio_aproximado": "179,99 €",
+      "precio_raw": "179.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DZSTBMQW?tag=eldeskops-21",
       "insignia": "Top Gama",
       "capacidad_carga": "N/D",
@@ -507,9 +497,7 @@
         "Necesitas montar dos monitores ultrapanorámicos muy pesados con soporte de fijación gruesa.",
         "Buscas un tablero macizo de madera natural de una sola pieza."
       ],
-      "en_oferta": true,
-      "precio_anterior": "179,99 €",
-      "badge_oferta": "-6%"
+      "en_oferta": false
     },
     {
       "id": "homall-gestion-cables",
@@ -650,8 +638,8 @@
       "marca": "ErGear",
       "asin": "B0D9MGDDHD",
       "imagen": "https://m.media-amazon.com/images/I/61lAmcbUAjL._AC_SL1500_.jpg",
-      "precio_aproximado": "99,99 €",
-      "precio_raw": "99.99",
+      "precio_aproximado": "94,99 €",
+      "precio_raw": "94.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0D9MGDDHD?tag=eldeskops-21",
       "insignia": "Equilibrada",
       "capacidad_carga": "N/D",
@@ -693,7 +681,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "151,99 €",
-      "badge_oferta": "-34%"
+      "badge_oferta": "-38%"
     },
     {
       "id": "vasagle-100x60",
@@ -745,8 +733,8 @@
       "marca": "Devoko",
       "asin": "B09WR9J8YZ",
       "imagen": "https://m.media-amazon.com/images/I/61LkaSTVH-L._AC_SL1500_.jpg",
-      "precio_aproximado": "81,69 €",
-      "precio_raw": "81.69",
+      "precio_aproximado": "93,99 €",
+      "precio_raw": "93.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B09WR9J8YZ?tag=eldeskops-21",
       "insignia": "Opción Económica",
       "capacidad_carga": "N/D",
@@ -777,9 +765,7 @@
           "respuesta": "Al ser un modelo de entrada, algunos usuarios reportan algo más de vibración en la posición más alta que en modelos de gama media; para trabajo de precisión (dibujo técnico) puede notarse más."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "89,99 €",
-      "badge_oferta": "-9%"
+      "en_oferta": false
     },
     {
       "id": "woltu-80x48",
@@ -788,8 +774,8 @@
       "marca": "WOLTU",
       "asin": "B0GQKLHPZZ",
       "imagen": "https://m.media-amazon.com/images/I/61sQ4qq7-NL._AC_SL1500_.jpg",
-      "precio_aproximado": "81,21 €",
-      "precio_raw": "81.21",
+      "precio_aproximado": "89,99 €",
+      "precio_raw": "89.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0GQKLHPZZ?tag=eldeskops-21",
       "insignia": "Precio Mínimo",
       "capacidad_carga": "N/D",
@@ -820,9 +806,7 @@
           "respuesta": "Sí, por tamaño y precio es una opción sólida como segundo puesto de trabajo ocasional, más que como escritorio principal de uso diario intensivo."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "89,99 €",
-      "badge_oferta": "-10%"
+      "en_oferta": false
     },
     {
       "id": "songmics-160x70",
@@ -831,8 +815,8 @@
       "marca": "SONGMICS",
       "asin": "B0CV4V22XL",
       "imagen": "https://m.media-amazon.com/images/I/718P+bB13yL._AC_SL1500_.jpg",
-      "precio_aproximado": "118,99 €",
-      "precio_raw": "118.99",
+      "precio_aproximado": "139,99 €",
+      "precio_raw": "139.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CV4V22XL?tag=eldeskops-21",
       "insignia": "Más Vendido",
       "capacidad_carga": "N/D",
@@ -863,9 +847,7 @@
           "respuesta": "El tablero de 160×70 cm es suficiente para tres monitores estándar o dos monitores más un portátil, aunque siempre depende del tamaño exacto de cada pantalla."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "139,99 €",
-      "badge_oferta": "-15%"
+      "en_oferta": false
     },
     {
       "id": "ergear-160x80-blanco",
@@ -874,8 +856,8 @@
       "marca": "ErGear",
       "asin": "B0FQBQFZR5",
       "imagen": "https://m.media-amazon.com/images/I/71WHyC4Li6L._AC_SL1500_.jpg",
-      "precio_aproximado": "129,19 €",
-      "precio_raw": "129.19",
+      "precio_aproximado": "122,73 €",
+      "precio_raw": "122.73",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0FQBQFZR5?tag=eldeskops-21",
       "insignia": "Elección Programadores",
       "capacidad_carga": "N/D",
@@ -908,7 +890,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "139,99 €",
-      "badge_oferta": "-8%"
+      "badge_oferta": "-12%"
     },
     {
       "id": "philips-27e1n1100a",
@@ -969,8 +951,8 @@
       "marca": "Acer",
       "asin": "B0DM67XBD3",
       "imagen": "https://m.media-amazon.com/images/I/71ZbOtqLveL._AC_SL1500_.jpg",
-      "precio_aproximado": "99,90 €",
-      "precio_raw": "99.90",
+      "precio_aproximado": "89,90 €",
+      "precio_raw": "89.90",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DM67XBD3?tag=eldeskops-21",
       "insignia": "Panel IPS 120Hz",
       "capacidad_carga": "27\" IPS · 1920×1080",
@@ -1001,7 +983,9 @@
           "respuesta": "Sincroniza el refresco del monitor con la tarjeta gráfica para reducir la fragmentación de imagen. La ficha lo menciona para ver series y jugar de forma casual."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "99,90 €",
+      "badge_oferta": "-10%"
     },
     {
       "id": "lenovo-l27-4c",
@@ -1010,8 +994,8 @@
       "marca": "Lenovo",
       "asin": "B0FHKVWLV2",
       "imagen": "https://m.media-amazon.com/images/I/714MC5BRQoL._AC_SL1500_.jpg",
-      "precio_aproximado": "109,01 €",
-      "precio_raw": "109.01",
+      "precio_aproximado": "109,99 €",
+      "precio_raw": "109.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0FHKVWLV2?tag=eldeskops-21",
       "insignia": "Gama Alta",
       "capacidad_carga": "27\" IPS · 1920×1080",
@@ -1042,9 +1026,7 @@
           "respuesta": "El precio incluye el respaldo de marca y soporte postventa de Lenovo, que para muchos usuarios es un factor relevante frente a marcas menos conocidas con specs parecidas."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "114,99 €",
-      "badge_oferta": "-5%"
+      "en_oferta": false
     },
     {
       "id": "samsung-s30dg",
@@ -1135,8 +1117,8 @@
       "marca": "AOC",
       "asin": "B0FKGY4XLH",
       "imagen": "https://m.media-amazon.com/images/I/71qUakaUMxL._AC_SL1500_.jpg",
-      "precio_aproximado": "106,00 €",
-      "precio_raw": "106.00",
+      "precio_aproximado": "99,90 €",
+      "precio_raw": "99.90",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0FKGY4XLH?tag=eldeskops-21",
       "insignia": "Mejor Valorado",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1167,7 +1149,9 @@
           "respuesta": "Sí, AOC (parte del grupo TPV, el mismo fabricante que Philips en monitores) tiene un catálogo amplio y consolidado específicamente en pantallas para PC."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "106,00 €",
+      "badge_oferta": "-6%"
     },
     {
       "id": "ergosolid-f80-brazo",
@@ -1226,8 +1210,8 @@
       "marca": "BONTEC",
       "asin": "B0CKPC6YM3",
       "imagen": "https://m.media-amazon.com/images/I/61HISZA4U+L._AC_SL1500_.jpg",
-      "precio_aproximado": "23,99 €",
-      "precio_raw": "23.99",
+      "precio_aproximado": "24,69 €",
+      "precio_raw": "24.69",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CKPC6YM3?tag=eldeskops-21",
       "insignia": "Opción Económica",
       "capacidad_carga": "Compatible 13-32\"",
@@ -1260,7 +1244,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "25,99 €",
-      "badge_oferta": "-8%"
+      "badge_oferta": "-5%"
     },
     {
       "id": "koorui-e2711f",
