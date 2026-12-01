@@ -1,0 +1,240 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
+import FaqAccordion from "../../components/FaqAccordion.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
+import { getProductById } from "../../data/products";
+
+const clouvou = getProductById("clouvou-ergonomica");
+const holludle = getProductById("holludle-respaldo-adaptativo");
+const protoarc = getProductById("protoarc-ec200");
+const sihoo = getProductById("sihoo-m18");
+
+const picks = [clouvou, holludle, protoarc, sihoo].filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const rows = picks.map((p) => ({
+  imageSrc: p.imagen,
+  name: p.nombre,
+  badge: p.insignia,
+  price: p.precio_aproximado,
+  previousPrice: p.precio_anterior,
+  onSale: p.en_oferta,
+  saleBadge: p.badge_oferta,
+  loadCapacity: p.capacidad_carga,
+  heightRange: p.ajuste,
+  warranty: p.garantia,
+  score: p.puntuacion_setuppro,
+  amazonUrl: p.amazon_affiliate_link,
+}));
+
+const faqs = [
+  {
+    question: "¿En qué se diferencia realmente una silla de 200 € de una Herman Miller de 1.500 €?",
+    answer: "Principalmente en la garantía de 12 años, los materiales de aluminio fundido, la precisión de los mecanismos sincronizados bajo patente y el soporte postventa corporativo. Sin embargo, para uso individual en teletrabajo, los modelos de 180-250 € ya incorporan los cuatro ajustes ergonómicos fundamentales: soporte lumbar activo, reposabrazos 3D/4D, malla transpirable y asiento deslizante.",
+  },
+  {
+    question: "¿Qué alternativa se acerca más en ajustes a una Steelcase Leap o Herman Miller Aeron?",
+    answer: "Por versatilidad de regulación, la HOLLUDLE (reposabrazos 4D y profundidad de asiento ajustable) y la ProtoArc EC200 (asiento deslizante y espuma de 55D) son las que replican más ajustes clave en la franja de los 180-210 €.",
+  },
+  {
+    question: "¿Vale la pena comprar una Herman Miller de segunda mano frente a una de estas nuevas?",
+    answer: "Comprar unidades reacondicionadas es una opción válida si encuentras stock garantizado por debajo de 450-550 €, aunque hay que vigilar el desgaste de la malla Pellicle y el pistón. Si tu presupuesto máximo ronda los 180-250 € y prefieres garantía de estreno con devolución sin fricción en Amazon, las opciones de esta guía son mucho más accesibles.",
+  },
+];
+
+const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Alternativas Baratas a Herman Miller y Steelcase (< 250 €) [2026]",
+  description: "Las mejores alternativas económicas a Herman Miller Aeron y Steelcase disponibles en Amazon.es por debajo de 250 €: ajustes 4D, asiento deslizante y soporte lumbar.",
+  image: clouvou?.imagen ?? protoarc?.imagen,
+  author: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    url: "https://www.eldeskops.com/sobre-nosotros",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    logo: { "@type": "ImageObject", url: "https://www.eldeskops.com/favicon.svg" },
+  },
+  datePublished: "2026-12-01",
+  dateModified: todayIso,
+};
+---
+
+<Layout
+  title="Alternativas Baratas a Herman Miller (< 250 €) [Guía 2026]"
+  description="¿Buscas una silla tipo Herman Miller Aeron o Steelcase sin gastar 1.500 €? Analizamos las 4 mejores alternativas con brazos 4D, asiento deslizante y malla por menos de 250 €."
+  ogImage={clouvou?.imagen ?? protoarc?.imagen}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div class="doc space-y-12">
+    <nav>
+      <Breadcrumbs
+        items={[
+          { label: "Guías", href: "/guias" },
+          { label: "Alternativas a Herman Miller", href: "/guias/alternativas-baratas-herman-miller" },
+        ]}
+      />
+    </nav>
+
+    <header class="space-y-4">
+      <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-slate-900/10 text-slate-800 dark:bg-slate-100/10 dark:text-slate-200">
+        Guía Gama Media-Alta &lt; 250 €
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        Alternativas baratas a Herman Miller y Steelcase para teletrabajo
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        Las <em>Herman Miller Aeron</em> o <em>Steelcase Gesture</em> son referentes en oficinas corporativas, pero su precio ronda entre 1.100 € y 1.600 €. Si buscas los mismos <strong>ajustes biomecánicos clave</strong> (asiento deslizante, soporte lumbar activo y brazos 3D/4D) sin multiplicar el presupuesto por seis, estas cuatro opciones destacan en Amazon España.
+      </p>
+    </header>
+
+    <!-- Qué imitar de una silla de gama alta -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+        Los 3 ajustes de una silla de 1.400 € que sí puedes conseguir por menos de 250 €
+      </h2>
+      <div class="grid sm:grid-cols-3 gap-4 text-sm text-slate-700 dark:text-slate-300">
+        <div class="p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800">
+          <p class="font-bold text-slate-900 dark:text-slate-50 mb-1">1. Asiento deslizante</p>
+          <p>Permite adaptar la profundidad de la banqueta a la longitud de tus muslos para evitar presión detrás de las rodillas (<em>ProtoArc EC200</em> y <em>HOLLUDLE</em>).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800">
+          <p class="font-bold text-slate-900 dark:text-slate-50 mb-1">2. Reposabrazos 3D / 4D</p>
+          <p>Regulación en altura, profundidad, anchura y giro para mantener los codos a 90° alineados con el teclado sin encoger trapecios (<em>HOLLUDLE</em> y <em>ProtoArc</em>).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800">
+          <p class="font-bold text-slate-900 dark:text-slate-50 mb-1">3. Soporte lumbar real</p>
+          <p>Curvatura ajustable en altura y presión firme en la zona lumbar baja para jornadas de más de 8 horas (<em>CLOUVOU</em> y <em>SIHOO M18</em>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparativa directa -->
+    <section class="wide space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Las 4 mejores alternativas calidad-precio en 2026
+      </h2>
+      <ComparisonTable rows={rows} />
+    </section>
+
+    <!-- Desglose por modelo -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Cuál elegir según lo que más valores de una gama alta
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        {holludle && (
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Ajustes 4D completos</span>
+              <span class="font-bold text-slate-900 dark:text-slate-50">{holludle.precio_aproximado}</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+              <a href={`/sillas-ergonomicas/${holludle.id}`} class="hover:underline">{holludle.nombre}</a>
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              La más cercana en número de regulaciones mecánicas a una Steelcase o Herman Miller: combina respaldo adaptativo, <strong>asiento regulable en profundidad</strong> y <strong>brazos 4D</strong> con giro de 15°.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href={holludle.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                Ver precio en Amazon →
+              </a>
+              <a href={`/sillas-ergonomicas/${holludle.id}`} class="inline-flex items-center text-xs font-semibold text-slate-700 dark:text-slate-300 hover:underline">
+                Leer análisis completo
+              </a>
+            </div>
+          </div>
+        )}
+
+        {clouvou && (
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Mejor puntuación ({clouvou.puntuacion_setuppro}/10)</span>
+              <span class="font-bold text-slate-900 dark:text-slate-50">{clouvou.precio_aproximado}</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+              <a href={`/sillas-ergonomicas/${clouvou.id}`} class="hover:underline">{clouvou.nombre}</a>
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Con <strong>4,6 / 5 en más de 3.500 opiniones</strong> en Amazon.es, sobresale por el acabado de su malla transpirable y un chasis pensado para aguantar jornadas de 8 a 10 horas seguidas.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href={clouvou.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                Ver precio en Amazon →
+              </a>
+              <a href={`/sillas-ergonomicas/${clouvou.id}`} class="inline-flex items-center text-xs font-semibold text-slate-700 dark:text-slate-300 hover:underline">
+                Leer análisis completo
+              </a>
+            </div>
+          </div>
+        )}
+
+        {protoarc && (
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Mejor relación ajuste-precio</span>
+              <span class="font-bold text-slate-900 dark:text-slate-50">{protoarc.precio_aproximado}</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+              <a href={`/sillas-ergonomicas/${protoarc.id}`} class="hover:underline">{protoarc.nombre}</a>
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Combina <strong>asiento deslizante</strong> sobre raíl con cojín de espuma de alta densidad 55D para que no se hunda con el paso de los años.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href={protoarc.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                Ver precio en Amazon →
+              </a>
+              <a href="/guias/protoarc-ec200-vs-sihoo-m18" class="inline-flex items-center text-xs font-semibold text-slate-700 dark:text-slate-300 hover:underline">
+                Comparar con SIHOO M18 →
+              </a>
+            </div>
+          </div>
+        )}
+
+        {sihoo && (
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Más de 15.600 opiniones</span>
+              <span class="font-bold text-slate-900 dark:text-slate-50">{sihoo.precio_aproximado}</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+              <a href={`/sillas-ergonomicas/${sihoo.id}`} class="hover:underline">{sihoo.nombre}</a>
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              El modelo de referencia entre programadores cuando se prioriza un soporte lumbar firme regulable con pomo y estructura certificada hasta 150 kg.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href={sihoo.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                Ver precio en Amazon →
+              </a>
+              <a href={`/sillas-ergonomicas/${sihoo.id}`} class="inline-flex items-center text-xs font-semibold text-slate-700 dark:text-slate-300 hover:underline">
+                Leer análisis completo
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <FaqAccordion heading="Preguntas frecuentes sobre alternativas económicas" items={faqs} />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      bio="Comparamos especificaciones públicas de cada fabricante y valoraciones verificadas en Amazon.es sin patrocinios de marca."
+      updatedAt={todayEs}
+    />
+  </div>
+</Layout>

@@ -1,18 +1,21 @@
 ---
-// <BlackFridayBanner> — Barra superior fija (sticky) de Black Friday 2026.
-// Estilo de alta conversión: sticky top, punto verde con animación radar en directo, titular de chollos, cuenta atrás y botón CTA.
+// <BlackFridayBanner> — Barra superior fija (sticky) de ofertas activas (actualizada a campaña Diciembre / Navidad 2026).
+import { getAllProducts } from "../data/products";
+
 interface Props {
   targetDate?: string;
 }
 
 const {
-  targetDate = "2026-11-27T00:00:00+01:00",
+  targetDate = "2026-12-25T00:00:00+01:00",
 } = Astro.props;
+
+const activeOffersCount = getAllProducts().filter((p) => p.en_oferta).length;
 ---
 
 <aside
   data-ui="bf-banner"
-  aria-label="Campaña Black Friday 2026 en directo"
+  aria-label="Campaña de ofertas de diciembre 2026 en directo"
   class="sticky top-0 z-50 bg-slate-950 text-white py-2 px-3 sm:px-6 transition-colors duration-200"
 >
   <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
@@ -25,7 +28,7 @@ const {
         <span class="live-signal absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
         <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
       </span>
-      <span>BLACK FRIDAY 2026</span>
+      <span>OFERTAS NAVIDAD 2026</span>
     </a>
 
     <!-- Titular central + Cuenta atrás -->
@@ -43,8 +46,8 @@ const {
             clip-rule="evenodd"
           />
         </svg>
-        <span class="font-bold text-white">Chollos Confirmados:</span>
-        <span class="text-slate-300 hidden md:inline">Rebajas en Sihoo, Ticova, Songmics y Amazon</span>
+        <span class="font-bold text-white">{activeOffersCount} Chollos Activos Hoy:</span>
+        <span class="text-slate-300 hidden md:inline">Rebajas de hasta el -54% en sillas, escritorios y monitores</span>
       </div>
 
       <!-- Píldora de cuenta atrás -->
@@ -96,8 +99,10 @@ const {
     function initCountdown() {
       const el = document.querySelector("[data-bf-countdown='timer']");
       if (!el) return;
-      const targetStr = el.getAttribute("data-target") || "2026-11-27T00:00:00+01:00";
-      const target = new Date(targetStr).getTime();
+      const targetStr = el.getAttribute("data-target") || "2026-12-25T00:00:00+01:00";
+      const target = new Date(targetDateNormalize(targetStr)).getTime();
+
+      function targetDateNormalize(s) { return s; }
 
       function update() {
         const now = Date.now();
@@ -110,7 +115,7 @@ const {
         const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
         const mins = Math.floor((diff / (1000 * 60)) % 60);
         const secs = Math.floor((diff / 1000) % 60);
-        el.textContent = days + "d " + hours + "h " + mins + "m " + secs + "s";
+        el.textContent = "Navidad en " + days + "d " + hours + "h " + mins + "m";
       }
 
       update();

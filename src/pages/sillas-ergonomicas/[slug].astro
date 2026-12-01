@@ -59,6 +59,16 @@ const comparisonBanners: Record<string, { title: string; desc: string; href: str
     desc: "Comparamos sus reposabrazos abatibles a 90° frente a la silla más barata de Amazon.",
     href: "/guias/amazon-basics-vs-naspaluro",
   },
+  "clouvou-ergonomica": {
+    title: "¿Alternativa económica a Herman Miller?",
+    desc: "Compara la CLOUVOU con otras 3 sillas de menos de 250 € con ajustes premium.",
+    href: "/guias/alternativas-baratas-herman-miller",
+  },
+  "holludle-respaldo-adaptativo": {
+    title: "¿Ajustes 4D sin pagar 1.400 €?",
+    desc: "Mira cómo queda la HOLLUDLE en nuestra guía de alternativas a Herman Miller y Steelcase.",
+    href: "/guias/alternativas-baratas-herman-miller",
+  },
 };
 
 const activeBanner = comparisonBanners[product.id];
@@ -89,6 +99,7 @@ const faqs = product.preguntas_frecuentes.map((f: { pregunta: string; respuesta:
 }));
 
 const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
 const positiveNotesList = {
   "@type": "ItemList",
@@ -241,7 +252,7 @@ const jsonLd = {
         role="Redacción · Análisis de producto"
         bio="Esta comparativa se elabora contrastando especificaciones técnicas del fabricante, valoraciones verificadas de compradores reales en Amazon y precios revisados en Amazon.es. No sustituye una prueba física exhaustiva de cada modelo, pero sí una investigación rigurosa y actualizada de cada ficha de producto."
         avatarSrc="https://placehold.co/112x112/e2e8f0/475569?text=SP"
-        updatedAt="9 de noviembre de 2026"
+        updatedAt={todayEs}
       />
     </article>
   </div>

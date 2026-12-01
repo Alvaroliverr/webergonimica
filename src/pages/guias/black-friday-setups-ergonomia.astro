@@ -27,28 +27,28 @@ const featuredProducts = [sihoo, ticova, ergear120, songmicsDesk, lenovo, asus, 
 
 const faqs = [
   {
-    question: "¿Cuándo empiezan las ofertas de Black Friday en Amazon para setups?",
-    answer: "Amazon suele iniciar su semana de Black Friday a mediados de noviembre con ofertas anticipadas y cupones de descuento temporales, culminando el fin de semana del Black Friday y el Cyber Monday. Es habitual que marcas como SIHOO, ErGear o Songmics activen cupones de entre 15 € y 50 € en la propia ficha del producto.",
+    question: "¿Siguen activas las rebajas tras Black Friday y en diciembre?",
+    answer: "Sí. Muchas marcas de ergonomía (Amazon Basics, ErGear, KOORUI, Philips) mantienen o rotan sus ofertas durante la campaña navideña de diciembre y hasta Reyes. Nuestro bot rastrea Amazon España dos veces al día para detectar qué bajadas siguen vigentes hoy.",
   },
   {
-    question: "¿Merece la pena esperar al Black Friday para comprar una silla ergonómica o escritorio?",
-    answer: "Sí, es la mejor época del año en volumen de descuentos. Sillas de gama media (140 € - 200 €) y escritorios eléctricos suelen registrar bajadas de entre un 10% y un 25% o incluir cupones canjeables antes de añadir a la cesta.",
+    question: "¿Merece la pena comprar una silla ergonómica o escritorio en diciembre?",
+    answer: "Sí, sigue siendo una de las mejores épocas del año: varios modelos conservan descuentos de entre el -15% y el -54% respecto a su precio habitual, o incluyen cupones canjeables en ficha antes de añadir al carrito.",
   },
   {
-    question: "¿Cómo funciona la garantía y devoluciones durante Black Friday?",
-    answer: "Amazon amplía habitualmente su plazo de devolución durante la campaña de compras de noviembre hasta el 31 de enero. Esto te permite montar la silla o escritorio y probar su comodidad y estabilidad durante varias semanas con total tranquilidad.",
+    question: "¿Cómo funciona la garantía y devoluciones en campaña navideña?",
+    answer: "Amazon amplía habitualmente su plazo de devolución durante las compras de final de año hasta el 31 de enero. Esto te permite montar la silla o escritorio y probar su comodidad y estabilidad durante varias semanas con total tranquilidad.",
   },
   {
-    question: "¿Cómo identificar si un descuento de Black Friday es real?",
-    answer: "Fíjate en las opiniones verificadas y en las características técnicas (peso soportado, materiales del tablero, garantía del motor), no solo en el porcentaje tachado. Un escritorio con doble motor o memoria de altura que ronde los 120-150 € es habitualmente una buena oportunidad.",
+    question: "¿Cómo identificar si un descuento en Amazon es real?",
+    answer: "Fíjate en las opiniones verificadas y en las características técnicas (peso soportado, materiales del tablero, garantía del motor), no solo en el porcentaje tachado. Un escritorio con memoria de altura bajo 100 € o una silla contrastada por 50-150 € son oportunidades reales.",
   },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Black Friday 2026: Mejores ofertas en sillas ergonómicas y escritorios elevables",
-  description: "Guía de compra para Black Friday 2026 en Amazon España: cómo encontrar descuentos reales en sillas, escritorios sit-stand y monitores para teletrabajo.",
+  headline: "Ofertas Navidad y Post-Black Friday 2026: Sillas Ergonómicas y Escritorios",
+  description: "Guía actualizada hoy de ofertas en Amazon España: rebajas activas de hasta el -54% en sillas ergonómicas, escritorios elevables y monitores para teletrabajo.",
   image: "https://m.media-amazon.com/images/I/61nb9ErcVpL._AC_SL1500_.jpg",
   author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros" },
   publisher: {
@@ -62,8 +62,8 @@ const jsonLd = {
 ---
 
 <Layout
-  title="Black Friday 2026: Ofertas Reales en Sillas y Escritorios (-49%)"
-  description="Chollos de Black Friday 2026 contrastados con Amazon España: rebajas reales de hasta el -49% en sillas ergonómicas, escritorios elevables y monitores."
+  title="Ofertas Navidad y Post-Black Friday 2026: Chollos (-54%)"
+  description="Chollos activos hoy en Amazon España: rebajas reales de hasta el -54% en sillas ergonómicas, escritorios elevables y monitores de teletrabajo."
   ogImage="https://m.media-amazon.com/images/I/61nb9ErcVpL._AC_SL1500_.jpg"
 >
   <Fragment slot="head">
@@ -75,28 +75,27 @@ const jsonLd = {
       <Breadcrumbs
         items={[
           { label: "Guías", href: "/guias" },
-          { label: "Black Friday 2026", href: "/guias/black-friday-setups-ergonomia" },
+          { label: "Ofertas Navidad 2026", href: "/guias/black-friday-setups-ergonomia" },
         ]}
       />
     </nav>
 
     <header class="space-y-4">
       <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">
-        Campaña Black Friday y Cyber Monday 2026
+        Campaña Navidad y Post-Black Friday 2026
       </span>
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-        Mejores ofertas en sillas ergonómicas y escritorios elevables
+        Mejores ofertas hoy en sillas ergonómicas y escritorios elevables
       </h1>
       <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-        Noviembre es el momento del año con mayor volumen de descuentos en equipamiento de oficina y teletrabajo.
-        Analizamos los modelos que realmente merecen la pena por su construcción y fiabilidad, para que aproveches las bajadas
-        de precio con datos y sin caer en falsas rebajas.
+        Entre el final del Black Friday y la campaña de Navidad es cuando más rotan los precios en equipamiento de oficina y teletrabajo.
+        Monitorizamos cada 12 horas los modelos que merecen la pena por su construcción y fiabilidad para que aproveches las bajadas reales sin caer en falsos descuentos.
       </p>
     </header>
 
     <section class="space-y-6">
       <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
-        3 consejos clave para comprar en Black Friday sin equivocarte
+        3 consejos clave para cazar chollos en diciembre sin equivocarte
       </h2>
       <div class="grid sm:grid-cols-3 gap-4">
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/80 p-5 space-y-2">
@@ -123,8 +122,8 @@ const jsonLd = {
     <!-- Chollos detectados en directo -->
     <div id="ofertas" class="scroll-mt-24">
       <DealsOfTheDay
-        title="Ofertas de Black Friday Confirmadas Hoy en Amazon.es"
-        subtitle="Descuentos activos verificados en tiempo real por nuestro bot rastreador."
+        title="Ofertas Activas Confirmadas Hoy en Amazon.es"
+        subtitle="Descuentos vigentes verificados hoy por nuestro bot rastreador."
         limit={9}
       />
     </div>
@@ -132,7 +131,7 @@ const jsonLd = {
     <!-- Sillas ergonómicas recomendadas -->
     <section class="space-y-6">
       <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
-        Sillas ergonómicas a vigilar este Black Friday
+        Sillas ergonómicas recomendadas en campaña
       </h2>
       <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
         Modelos con miles de valoraciones positivas que habitualmente participan en las promociones de otoño en Amazon:
@@ -154,7 +153,7 @@ const jsonLd = {
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between"> <!-- taste-skill-ignore -->
               <div>
-                <span class="block text-xs text-slate-400">Precio Black Friday</span>
+                <span class="block text-xs text-slate-400">Precio hoy</span>
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-lg font-bold text-slate-900 dark:text-slate-50">{sihoo.precio_aproximado}</span>
                   {sihoo.en_oferta && sihoo.precio_anterior && (
@@ -194,7 +193,7 @@ const jsonLd = {
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between"> <!-- taste-skill-ignore -->
               <div>
-                <span class="block text-xs text-slate-400">Precio Black Friday</span>
+                <span class="block text-xs text-slate-400">Precio hoy</span>
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-lg font-bold text-slate-900 dark:text-slate-50">{ticova.precio_aproximado}</span>
                   {ticova.en_oferta && ticova.precio_anterior && (
@@ -229,12 +228,12 @@ const jsonLd = {
               </div>
               <h3 class="text-lg font-bold text-slate-900 dark:text-slate-50">{naspaluro.nombre}</h3>
               <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                La opción económica por excelencia. Si tu presupuesto es ajustado, en Black Friday suele rondar los 60-70 €.
+                La opción económica con reposabrazos abatibles por excelencia. Ideal para despachos pequeños en torno a los {naspaluro.precio_aproximado}.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between"> <!-- taste-skill-ignore -->
               <div>
-                <span class="block text-xs text-slate-400">Precio Black Friday</span>
+                <span class="block text-xs text-slate-400">Precio hoy</span>
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-lg font-bold text-slate-900 dark:text-slate-50">{naspaluro.precio_aproximado}</span>
                   {naspaluro.en_oferta && naspaluro.precio_anterior && (
@@ -286,7 +285,7 @@ const jsonLd = {
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between"> <!-- taste-skill-ignore -->
               <div>
-                <span class="block text-xs text-slate-400">Precio Black Friday</span>
+                <span class="block text-xs text-slate-400">Precio hoy</span>
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-lg font-bold text-slate-900 dark:text-slate-50">{ergear120.precio_aproximado}</span>
                   {ergear120.en_oferta && ergear120.precio_anterior && (
@@ -326,7 +325,7 @@ const jsonLd = {
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between"> <!-- taste-skill-ignore -->
               <div>
-                <span class="block text-xs text-slate-400">Precio Black Friday</span>
+                <span class="block text-xs text-slate-400">Precio hoy</span>
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-lg font-bold text-slate-900 dark:text-slate-50">{songmicsDesk.precio_aproximado}</span>
                   {songmicsDesk.en_oferta && songmicsDesk.precio_anterior && (
@@ -366,7 +365,7 @@ const jsonLd = {
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between"> <!-- taste-skill-ignore -->
               <div>
-                <span class="block text-xs text-slate-400">Precio Black Friday</span>
+                <span class="block text-xs text-slate-400">Precio hoy</span>
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-lg font-bold text-slate-900 dark:text-slate-50">{devoko.precio_aproximado}</span>
                   {devoko.en_oferta && devoko.precio_anterior && (
@@ -396,7 +395,7 @@ const jsonLd = {
     <!-- Monitores y brazos -->
     <section class="space-y-6">
       <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
-        Monitores y brazos VESA: chollos confirmados de Black Friday
+        Monitores y brazos VESA: chollos confirmados hoy
       </h2>
       <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
         Mejoras ergonómicas directas para la vista y el cuello. Estos modelos de 27 pulgadas IPS y brazos articulados tienen los descuentos más fuertes de esta campaña:
@@ -492,9 +491,9 @@ const jsonLd = {
     />
 
     <!-- FAQs -->
-    <FaqAccordion heading="Preguntas frecuentes sobre Black Friday" items={faqs} />
+    <FaqAccordion heading="Preguntas frecuentes sobre las ofertas" items={faqs} />
 
-    <ShareBar title="¿Te han servido estas ofertas de Black Friday?" />
+    <ShareBar title="¿Te han servido estas ofertas de diciembre?" />
 
     <AuthorExpertiseBox
       name="Equipo ElDeskOps"

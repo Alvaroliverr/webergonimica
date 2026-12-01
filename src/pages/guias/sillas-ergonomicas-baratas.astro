@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     question: "¿Cuál es la silla ergonómica más barata que vale la pena?",
-    answer: "En nuestra comparativa, la Amazon Basics Ergonómica y la naspaluro Gris (desde 55,85 €) son las más económicas con una valoración sólida (4,5 sobre 5). La Yaheetech Ergonómica (79,99 €) añade base giratoria de 70 cm y capacidad de carga de 150 kg por poco más.",
+    answer: `En nuestra comparativa, la Amazon Basics Ergonómica (${cheapest[0].precio_aproximado}) y la naspaluro Gris son las más económicas con una valoración sólida. La Yaheetech Ergonómica añade base giratoria de 70 cm y capacidad de carga de 150 kg.`,
   },
   {
     question: "¿Qué diferencia hay entre una silla ergonómica barata y una cara?",
@@ -63,8 +63,8 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
 ---
 
 <Layout
-  title="Las 5 Mejores Sillas Ergonómicas Baratas (Desde 55 €) [2026]"
-  description="Sillas ergonómicas económicas reales desde 55,85 €, con precio, valoración y opiniones verificadas de Amazon.es."
+  title={`Las 5 Mejores Sillas Ergonómicas Baratas (Desde ${Math.floor(parseFloat(cheapest[0].precio_raw))} €) [2026]`}
+  description={`Sillas ergonómicas económicas reales desde ${cheapest[0].precio_aproximado}, con precio actualizado, valoración y opiniones verificadas de Amazon.es.`}
   ogImage={cheapest[0].imagen}
 >
   <Fragment slot="head">

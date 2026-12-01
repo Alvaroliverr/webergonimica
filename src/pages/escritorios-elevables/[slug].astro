@@ -28,6 +28,46 @@ const { product } = Astro.props;
 
 const { buyIf, avoidIf } = getDecisionPoints(product);
 
+const guideBanners: Record<string, { title: string; desc: string; href: string }> = {
+  "ergear-120x60-blanco": {
+    title: "¿ErGear 120×60 o SONGMICS 160×70?",
+    desc: "Comparamos tamaño de tablero, espacio para 2 monitores, motor y precio real.",
+    href: "/guias/ergear-120-vs-songmics-160",
+  },
+  "songmics-160x70": {
+    title: "¿SONGMICS 160×70 o ErGear 120×60?",
+    desc: "Analizamos cuándo merece la pena el gran formato frente al tablero compacto.",
+    href: "/guias/ergear-120-vs-songmics-160",
+  },
+  "ergear-160x80-blanco": {
+    title: "¿Buscas el mejor escritorio para dos monitores?",
+    desc: "Revisa nuestra guía técnica de dimensiones mínimas para setups multipantalla.",
+    href: "/guias/escritorio-elevable-dos-monitores",
+  },
+  "huanuo-memoria-altura": {
+    title: "Escritorios elevables baratos (< 100 €)",
+    desc: "Compara este modelo con el resto de mesas regulables económicas del catálogo.",
+    href: "/guias/escritorio-elevable-barato",
+  },
+  "vasagle-100x60": {
+    title: "Escritorios elevables baratos (< 100 €)",
+    desc: "Descubre cómo queda frente a los modelos eléctricos con memoria más económicos.",
+    href: "/guias/escritorio-elevable-barato",
+  },
+  "devoko-telescopico": {
+    title: "Escritorios elevables baratos (< 100 €)",
+    desc: "Compara esta estructura telescópica frente a escritorios completos económicos.",
+    href: "/guias/escritorio-elevable-barato",
+  },
+  "woltu-80x48": {
+    title: "Escritorios elevables baratos (< 100 €)",
+    desc: "Compara las opciones ultracompactas y económicas disponibles hoy en Amazon.",
+    href: "/guias/escritorio-elevable-barato",
+  },
+};
+
+const activeBanner = guideBanners[product.id];
+
 // Alternativas: el resto de escritorios de la comparativa, ordenados por puntuación.
 const alternatives = getProductsByCategory(CATEGORY)
   .filter((p) => p.id !== product.id)
@@ -54,6 +94,7 @@ const faqs = product.preguntas_frecuentes.map((f: { pregunta: string; respuesta:
 }));
 
 const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
 const positiveNotesList = {
   "@type": "ItemList",
@@ -115,8 +156,8 @@ const jsonLd = {
 ---
 
 <Layout
-  title={`${product.nombre} Opiniones y Análisis 2026: ¿Vale la pena? | ElDeskOps`}
-  description={`${product.nombre}: opiniones, análisis de motor y precio real (${product.precio_aproximado}), ${String(product.valoracion_amazon).replace(".", ",")} de 5 en ${product.num_opiniones.toLocaleString("es-ES", { useGrouping: "always" })} opiniones de Amazon.es. Pros, contras y a quién le conviene.`}
+  title={`${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`}
+  description={`${product.nombre}: opiniones reales, estabilidad del motor, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`}
   ogImage={product.imagen}
 >
   <Fragment slot="head">
@@ -160,6 +201,19 @@ const jsonLd = {
       <section>
         <h2 class="mb-4">Por qué elegimos el {product.nombre}</h2>
         <p class="leading-relaxed mb-4">{product.introduccion}</p>
+
+        {activeBanner && (
+          <div class="my-6 p-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50 dark:bg-sky-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-900 dark:text-slate-50 text-sm">{activeBanner.title}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300">{activeBanner.desc}</p>
+            </div>
+            <a href={activeBanner.href} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold whitespace-nowrap self-start sm:self-auto transition-colors">
+              Ver comparativa →
+            </a>
+          </div>
+        )}
+
         <h3 class="mb-2">Materiales y construcción</h3>
         <p class="leading-relaxed">{product.materiales}</p>
       </section>
@@ -193,7 +247,7 @@ const jsonLd = {
         role="Redacción · Análisis de producto"
         bio="Esta comparativa se elabora contrastando especificaciones técnicas del fabricante, valoraciones verificadas de compradores reales en Amazon y precios revisados en Amazon.es. No sustituye una prueba física exhaustiva de cada modelo, pero sí una investigación rigurosa y actualizada de cada ficha de producto."
         avatarSrc="https://placehold.co/112x112/e2e8f0/475569?text=SP"
-        updatedAt="9 de noviembre de 2026"
+        updatedAt={todayEs}
       />
     </article>
   </div>

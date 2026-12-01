@@ -28,6 +28,61 @@ const { product } = Astro.props;
 
 const { buyIf, avoidIf } = getDecisionPoints(product);
 
+const guideBanners: Record<string, { title: string; desc: string; href: string }> = {
+  "asus-vy279hgr": {
+    title: "¿Buscas monitor IPS barato para teletrabajar?",
+    desc: "Compara este ASUS frente a las otras opciones de 27 pulgadas por menos de 110 €.",
+    href: "/guias/monitor-para-programar-barato",
+  },
+  "philips-27e1n1100a": {
+    title: "Monitores de 27\" IPS económicos (< 100 €)",
+    desc: "Descubre cómo queda este Philips frente a Acer, Lenovo y KOORUI en relación calidad-precio.",
+    href: "/guias/monitor-para-programar-barato",
+  },
+  "acer-ek271gbif": {
+    title: "Monitores 27\" IPS baratos para programar",
+    desc: "Comparamos paneles 100-120Hz con cuidado ocular por debajo de 100 €.",
+    href: "/guias/monitor-para-programar-barato",
+  },
+  "koorui-e2711f": {
+    title: "Monitores baratos de 27 pulgadas",
+    desc: "Consulta qué modelos económicos cumplen mejor para texto nítido y código.",
+    href: "/guias/monitor-para-programar-barato",
+  },
+  "aoc-27b36x": {
+    title: "Monitores 27\" IPS para programar por menos de 100 €",
+    desc: "Compara especificaciones reales de nitidez, refresco y contraste.",
+    href: "/guias/monitor-para-programar-barato",
+  },
+  "lenovo-l27qe": {
+    title: "¿Full HD o 2K (QHD) para trabajar con texto?",
+    desc: "Te explicamos cuándo compensa el salto a 2560×1440 según tu distancia al monitor.",
+    href: "/guias/que-monitor-elegir-para-programar",
+  },
+  "lenovo-l27-4c": {
+    title: "Guía para elegir monitor de teletrabajo y código",
+    desc: "Panel IPS, hercios, distancia ideal y compatibilidad con brazo articulado.",
+    href: "/guias/que-monitor-elegir-para-programar",
+  },
+  "samsung-s30dg": {
+    title: "Guía para elegir monitor de productividad",
+    desc: "Qué panel, resolución y tamaño elegir para evitar fatiga visual tras 8 horas.",
+    href: "/guias/que-monitor-elegir-para-programar",
+  },
+  "ergosolid-f80-brazo": {
+    title: "¿Es tu monitor compatible con este brazo VESA?",
+    desc: "Aprende a medir en 1 minuto si tu pantalla usa anclaje VESA 75×75 o 100×100.",
+    href: "/guias/brazo-monitor-vesa-compatible",
+  },
+  "bontec-soporte-monitor": {
+    title: "¿Es tu monitor compatible con soporte VESA?",
+    desc: "Comprueba medidas y peso máximo antes de montar tu brazo o elevador.",
+    href: "/guias/brazo-monitor-vesa-compatible",
+  },
+};
+
+const activeBanner = guideBanners[product.id];
+
 // Alternativas: el resto de monitores y accesorios de la comparativa, ordenados por puntuación.
 const alternatives = getProductsByCategory(CATEGORY)
   .filter((p) => p.id !== product.id)
@@ -54,6 +109,7 @@ const faqs = product.preguntas_frecuentes.map((f: { pregunta: string; respuesta:
 }));
 
 const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
 const positiveNotesList = {
   "@type": "ItemList",
@@ -115,8 +171,8 @@ const jsonLd = {
 ---
 
 <Layout
-  title={`${product.nombre} Opiniones y Análisis 2026: ¿Vale la pena? | ElDeskOps`}
-  description={`${product.nombre}: opiniones, resolución y ergonomía visual (${product.precio_aproximado}), ${String(product.valoracion_amazon).replace(".", ",")} de 5 en ${product.num_opiniones.toLocaleString("es-ES", { useGrouping: "always" })} opiniones de Amazon.es. Pros, contras y a quién le conviene.`}
+  title={`${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`}
+  description={`${product.nombre}: opiniones reales, nitidez para leer código, ergonomía visual y precio (${product.precio_aproximado}). ¿Vale la pena?`}
   ogImage={product.imagen}
 >
   <Fragment slot="head">
@@ -160,6 +216,19 @@ const jsonLd = {
       <section>
         <h2 class="mb-4">Por qué elegimos el {product.nombre}</h2>
         <p class="leading-relaxed mb-4">{product.introduccion}</p>
+
+        {activeBanner && (
+          <div class="my-6 p-4 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-900 dark:text-slate-50 text-sm">{activeBanner.title}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300">{activeBanner.desc}</p>
+            </div>
+            <a href={activeBanner.href} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap self-start sm:self-auto transition-colors">
+              Ver guía completa →
+            </a>
+          </div>
+        )}
+
         <h3 class="mb-2">Materiales y construcción</h3>
         <p class="leading-relaxed">{product.materiales}</p>
       </section>
@@ -193,7 +262,7 @@ const jsonLd = {
         role="Redacción · Análisis de producto"
         bio="Esta comparativa se elabora contrastando especificaciones técnicas del fabricante, valoraciones verificadas de compradores reales en Amazon y precios revisados en Amazon.es. No sustituye una prueba física exhaustiva de cada modelo, pero sí una investigación rigurosa y actualizada de cada ficha de producto."
         avatarSrc="https://placehold.co/112x112/e2e8f0/475569?text=SP"
-        updatedAt="9 de noviembre de 2026"
+        updatedAt={todayEs}
       />
     </article>
   </div>
