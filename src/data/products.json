@@ -640,8 +640,8 @@
       "marca": "ErGear",
       "asin": "B0D9MGDDHD",
       "imagen": "https://m.media-amazon.com/images/I/61lAmcbUAjL._AC_SL1500_.jpg",
-      "precio_aproximado": "94,99 €",
-      "precio_raw": "94.99",
+      "precio_aproximado": "99,99 €",
+      "precio_raw": "99.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0D9MGDDHD?tag=eldeskops-21",
       "insignia": "Equilibrada",
       "capacidad_carga": "N/D",
@@ -683,7 +683,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "151,99 €",
-      "badge_oferta": "-38%"
+      "badge_oferta": "-34%"
     },
     {
       "id": "vasagle-100x60",
@@ -858,8 +858,8 @@
       "marca": "ErGear",
       "asin": "B0FQBQFZR5",
       "imagen": "https://m.media-amazon.com/images/I/71WHyC4Li6L._AC_SL1500_.jpg",
-      "precio_aproximado": "122,73 €",
-      "precio_raw": "122.73",
+      "precio_aproximado": "139,99 €",
+      "precio_raw": "139.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0FQBQFZR5?tag=eldeskops-21",
       "insignia": "Elección Programadores",
       "capacidad_carga": "N/D",
@@ -890,9 +890,7 @@
           "respuesta": "Sí, la profundidad extra permite retrasar el monitor sobre su brazo y ganar espacio libre delante para escribir, algo que en tableros de 60 cm queda más justo."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "139,99 €",
-      "badge_oferta": "-12%"
+      "en_oferta": false
     },
     {
       "id": "philips-27e1n1100a",

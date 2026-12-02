@@ -7,6 +7,9 @@ import { getProductById } from "../../data/products";
 
 const ergear = getProductById("ergear-120x60-blanco");
 const songmics = getProductById("songmics-160x70");
+const ergearPrice = ergear?.precio_aproximado ?? "99,99 €";
+const songmicsPrice = songmics?.precio_aproximado ?? "139,99 €";
+const diffEur = Math.max(0, Math.round(parseFloat(songmics?.precio_raw ?? "139.99") - parseFloat(ergear?.precio_raw ?? "99.99")));
 
 const comparisonPoints = [
   {
@@ -23,9 +26,9 @@ const comparisonPoints = [
   },
   {
     feature: "Precio y relación superficie-coste",
-    ergear: "99,99 € (en oferta de Black Friday con -34% sobre sus 151,99 € habituales). Rompe la barrera psicológica de los 100 €.",
-    songmics: "118,99 € (rebajado de 139,99 €). Por solo 19 € más obtienes un escritorio 40 cm más ancho y 10 cm más profundo.",
-    winner: "SONGMICS (mayor valor por euro invertido)",
+    ergear: `${ergearPrice}${ergear?.badge_oferta ? ` (con ${ergear.badge_oferta} sobre ${ergear.precio_anterior ?? "151,99 €"})` : ""}. Rompe la barrera psicológica de los 100 €.`,
+    songmics: `${songmicsPrice}. Por unos ${diffEur} € más obtienes un escritorio 40 cm más ancho y 10 cm más profundo.`,
+    winner: "ErGear (menor coste) / SONGMICS (más superficie útil)",
   },
   {
     feature: "Estabilidad en altura máxima",
@@ -59,8 +62,8 @@ const faqs = [
     answer: "El nivel sonoro de ambos motores ronda los 48-52 dB (similar al zumbido de un frigorífico silencioso). Es un sonido suave que no molesta en videollamadas ni despierta a nadie en casa.",
   },
   {
-    question: "¿Merece la pena pagar 19 euros más por el SONGMICS 160?",
-    answer: "Si tienes el hueco de pared disponible (mínimo 1,70 m libre), sin ninguna duda sí. Pasar de 120 a 160 cm de ancho por solo 19 € extra cambia por completo la comodidad del día a día, permitiendo colocar la torre del PC, lámpara y dos pantallas sin sensación de agobio.",
+    question: `¿Merece la pena pagar ${diffEur} euros más por el SONGMICS 160?`,
+    answer: `Si tienes el hueco de pared disponible (mínimo 1,70 m libre), sí. Pasar de 120 a 160 cm de ancho por unos ${diffEur} € extra cambia por completo la comodidad del día a día, permitiendo colocar la torre del PC, lámpara y dos pantallas sin sensación de agobio.`,
   },
 ];
 
@@ -114,7 +117,7 @@ const jsonLd = {
         ErGear 120 vs SONGMICS 160: ¿cuál encaja en tu setup?
       </h1>
       <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-        El gran dilema al montar un despacho ergonómico: ¿un escritorio compacto de 120×60 cm por menos de 100 € o dar el salto al gran formato de 160×70 cm por apenas 19 € más? Analizamos medidas, estabilidad y uso real de pantallas.
+        El gran dilema al montar un despacho ergonómico: ¿un escritorio compacto de 120×60 cm ({ergearPrice}) o dar el salto al gran formato de 160×70 cm ({songmicsPrice})? Analizamos medidas, estabilidad y uso real de pantallas.
       </p>
     </header>
 
@@ -129,7 +132,7 @@ const jsonLd = {
           <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
             <li>• Tu habitación o despacho tiene espacio limitado y buscas no recargar el ambiente.</li>
             <li>• Trabajas con ordenador portátil, tablet o un único monitor centrado.</li>
-            <li>• Quieres la opción más económica en Black Friday sin pasar de los 100 € (99,99 €).</li>
+            <li>• Quieres la opción más económica sin superar los 100 € ({ergearPrice}).</li>
           </ul>
           {ergear && (
             <div class="pt-2">
@@ -144,7 +147,7 @@ const jsonLd = {
           <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
             <li>• Tienes dos o tres monitores grandes (o un monitor de 34" y la torre en el tablero).</li>
             <li>• Buscas profundidad de 70 cm para mantener una distancia visual sana al monitor.</li>
-            <li>• Tienes una pared de al menos 170 cm libre y quieres la mejor relación tamaño-precio (118,99 €).</li>
+            <li>• Tienes una pared de al menos 170 cm libre y buscas la máxima amplitud ({songmicsPrice}).</li>
           </ul>
           {songmics && (
             <div class="pt-2">
@@ -213,7 +216,7 @@ const jsonLd = {
           3. Relación valor-precio: ¿por qué el SONGMICS es un superventas?
         </h3>
         <p class="leading-relaxed text-slate-700 dark:text-slate-300">
-          Con más de 4.900 opiniones en Amazon.es, el SONGMICS de 160×70 cm a <strong>118,99 €</strong> ofrece una relación superficie/precio inalcanzable para la competencia directa. No obstante, si tu habitación no dispone del metro y setenta centímetros libres que exige este bulto, el <strong>ErGear a 99,99 €</strong> es la alternativa compacta más pulcra y fiable.
+          Con más de 4.900 opiniones en Amazon.es, el SONGMICS de 160×70 cm a <strong>{songmicsPrice}</strong> ofrece una relación superficie/opiniones difícil de igualar en gran formato. No obstante, si tu habitación no dispone del metro y setenta centímetros libres que exige este tablero, el <strong>ErGear a {ergearPrice}</strong> es la alternativa compacta más pulcra y fiable.
         </p>
       </div>
     </section>

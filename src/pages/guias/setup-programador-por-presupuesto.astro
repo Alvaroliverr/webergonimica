@@ -4,11 +4,12 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ContactStrip from "../../components/ContactStrip.astro";
 import FaqAccordion from "../../components/FaqAccordion.astro";
 import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
-import { getProductsByCategory } from "../../data/products";
+import { getProductsByCategory, getProductById } from "../../data/products";
 import type { Product } from "../../data/products";
 import { eur, isAccessory } from "../../utils/specs";
 
 const MIN_REVIEWS = 100;
+const ergosolidArm = getProductById("ergosolid-f80-brazo");
 
 const allChairs = getProductsByCategory("sillas-ergonomicas");
 const allDesks = getProductsByCategory("escritorios-elevables");
@@ -70,7 +71,7 @@ const faqs = [
   },
   {
     question: "¿Merece la pena añadir un brazo para el monitor?",
-    answer: "Es opcional y barato: en el catálogo, el ErgoSolid F80 cuesta menos de 30 €. Comprueba antes que tu monitor sea compatible con VESA; lo explicamos en la guía del brazo de monitor.",
+    answer: `Es opcional y económico: en el catálogo, el ErgoSolid F80 cuesta ${ergosolidArm?.precio_aproximado ?? "unos 37 €"}. Comprueba antes que tu monitor sea compatible con VESA; lo explicamos en la guía del brazo de monitor.`,
   },
 ];
 

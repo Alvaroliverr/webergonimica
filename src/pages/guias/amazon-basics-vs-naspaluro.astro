@@ -7,13 +7,16 @@ import { getProductById } from "../../data/products";
 
 const basics = getProductById("amazon-basics-ergonomica");
 const naspaluro = getProductById("naspaluro-gris");
+const basicsPrice = basics?.precio_aproximado ?? "73,49 €";
+const naspaluroPrice = naspaluro?.precio_aproximado ?? "69,99 €";
+const cheapestPrice = parseFloat(basics?.precio_raw ?? "73.49") <= parseFloat(naspaluro?.precio_raw ?? "69.99") ? basicsPrice : naspaluroPrice;
 
 const comparisonPoints = [
   {
     feature: "Precio y descuento actual",
-    basics: "55,85 € (en oferta de Black Friday con -49% sobre sus 109,99 € habituales). El precio más bajo de todo el catálogo.",
-    naspaluro: "62,69 € (precio contenido habitual en torno a 60-75 € con buena relación prestaciones-coste).",
-    winner: "Amazon Basics (mínimo histórico insuperable)",
+    basics: `${basicsPrice}${basics?.badge_oferta ? ` (con ${basics.badge_oferta} sobre ${basics.precio_anterior ?? "109,99 €"})` : ""}. Modelo básico respaldado por Amazon Basics.`,
+    naspaluro: `${naspaluroPrice}${naspaluro?.badge_oferta ? ` (${naspaluro.badge_oferta} sobre ${naspaluro.precio_anterior ?? "75,99 €"})` : ""} con muy buena relación prestaciones-coste.`,
+    winner: parseFloat(basics?.precio_raw ?? "73.49") < parseFloat(naspaluro?.precio_raw ?? "69.99") ? "Amazon Basics (más barata hoy)" : "naspaluro (más barata hoy y con brazos abatibles)",
   },
   {
     feature: "Reposabrazos y espacio reducido",
@@ -55,8 +58,8 @@ const faqs = [
     answer: "Ambas cuentan con envío rápido mediante Amazon Prime. El paquete incluye toda la tornillería, llave allen y manual de instrucciones. El montaje de cualquiera de los dos modelos suele completarse en unos 20-25 minutos por una sola persona.",
   },
   {
-    question: "¿Cuál es más recomendable por menos de 65 euros?",
-    answer: "Si tu mesa es alta y no te preocupa que los brazos choquen, la Amazon Basics a 55,85 € es el mayor chollo del mercado. Si necesitas que la silla entre debajo de una mesa estrecha o en un despacho ajustado, la naspaluro es la elección ganadora.",
+    question: "¿Cuál es más recomendable por menos de 75 euros?",
+    answer: `Si tu mesa es alta y prefieres la garantía directa de Amazon, la Amazon Basics (${basicsPrice}) es una opción muy sólida. Si necesitas meter la silla totalmente debajo de una mesa estrecha, la naspaluro (${naspaluroPrice}) es la elección ganadora gracias a sus brazos abatibles.`,
   },
 ];
 
@@ -85,7 +88,7 @@ const jsonLd = {
 
 <Layout
   title="Amazon Basics vs naspaluro: ¿Cuál es Mejor Silla Barata? [2026]"
-  description="Amazon Basics frente a naspaluro Gris: comparamos reposabrazos abatibles a 90°, soporte lumbar y confort para elegir la mejor silla de teletrabajo por menos de 65 €."
+  description={`Amazon Basics (${basicsPrice}) frente a naspaluro Gris (${naspaluroPrice}): comparamos reposabrazos abatibles a 90°, soporte lumbar y confort para elegir la mejor silla económica.`}
   ogImage={basics?.imagen}
 >
   <Fragment slot="head">
@@ -104,14 +107,14 @@ const jsonLd = {
 
     <header class="space-y-4">
       <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-        Comparativa Sillas Económicas &lt; 65 €
+        Comparativa Sillas Económicas desde {cheapestPrice}
       </span>
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
         Amazon Basics vs naspaluro: cara a cara de las más baratas
       </h1>
       <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-        Son los dos modelos más vendidos y económicos de todo el catálogo. Analizamos en qué se diferencian
-        la superventas de Amazon Basics (actualmente rebajada a 55 €) frente a la naspaluro Gris con reposabrazos abatibles.
+        Son los dos modelos económicos más populares del catálogo. Analizamos en qué se diferencian
+        la superventas de Amazon Basics ({basicsPrice}) frente a la naspaluro Gris ({naspaluroPrice}) con reposabrazos abatibles.
       </p>
     </header>
 
@@ -124,7 +127,7 @@ const jsonLd = {
         <div class="space-y-2">
           <p class="font-bold text-slate-900 dark:text-slate-50 text-base">Elige Amazon Basics si:</p>
           <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
-            <li>• Tu presupuesto es sagrado y buscas el precio más bajo posible en Black Friday (55,85 €).</li>
+            <li>• Buscas una silla ergonómica sencilla con descuento ({basicsPrice}).</li>
             <li>• Quieres la tranquilidad y soporte de garantía oficial de Amazon Basics.</li>
             <li>• Tu mesa de trabajo es lo bastante alta y ancha para que no choquen los reposabrazos fijos.</li>
           </ul>
