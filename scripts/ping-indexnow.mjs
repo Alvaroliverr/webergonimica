@@ -13,6 +13,8 @@ const URLS = [
   `https://${HOST}/guias/amazon-basics-vs-naspaluro`,
   `https://${HOST}/guias/protoarc-ec200-vs-sihoo-m18`,
   `https://${HOST}/guias/alternativas-baratas-herman-miller`,
+  `https://${HOST}/guias/asus-vy279hgr-vs-lenovo-l27-4c`,
+  `https://${HOST}/monitores/lenovo-l27-4c`,
   `https://${HOST}/escritorios-elevables/ergear-120x60-blanco`,
   `https://${HOST}/escritorios-elevables/songmics-160x70`,
   `https://${HOST}/monitores/asus-vy279hgr`,

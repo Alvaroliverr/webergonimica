@@ -11,6 +11,7 @@
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
+import https from "node:https";
 import { execSync, spawn } from "node:child_process";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -151,6 +152,59 @@ export async function fetchAmazonPrice(asin) {
   return null;
 }
 
+const HOST = "www.eldeskops.com";
+const INDEXNOW_KEY = "81a1f37f2a254962c7518465c4452477";
+
+function notifyIndexNow(changedItems) {
+  return new Promise((resolvePromise) => {
+    try {
+      const urls = new Set([
+        `https://${HOST}/`,
+        `https://${HOST}/guias/black-friday-setups-ergonomia`,
+        ...changedItems.map((item) => `https://${HOST}/${item.categoria}/${item.id}`),
+      ]);
+      const payload = JSON.stringify({
+        host: HOST,
+        key: INDEXNOW_KEY,
+        keyLocation: `https://${HOST}/${INDEXNOW_KEY}.txt`,
+        urlList: Array.from(urls),
+      });
+
+      const req = https.request(
+        {
+          hostname: "api.indexnow.org",
+          path: "/indexnow",
+          method: "POST",
+          timeout: 10000,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Length": Buffer.byteLength(payload),
+          },
+        },
+        (res) => {
+          res.resume();
+          console.log(`[INDEXNOW] Ping enviado (${urls.size} URLs) -> HTTP ${res.statusCode}`);
+          resolvePromise();
+        }
+      );
+      req.on("timeout", () => {
+        req.destroy();
+        console.warn("[INDEXNOW] Timeout al contactar api.indexnow.org");
+        resolvePromise();
+      });
+      req.on("error", (err) => {
+        console.warn("[INDEXNOW] Error no bloqueante:", err.message);
+        resolvePromise();
+      });
+      req.write(payload);
+      req.end();
+    } catch (err) {
+      console.warn("[INDEXNOW] Excepción no bloqueante:", err.message);
+      resolvePromise();
+    }
+  });
+}
+
 async function main() {
   console.log(`=======================================================`);
   console.log(`  BOT RASTREADOR DE PRECIOS - ELDESKOPS`);
@@ -209,6 +263,7 @@ async function main() {
       changesCount++;
       changesList.push({
         id: p.id,
+        categoria: p.categoria,
         nombre: p.nombre,
         anterior: `${currentPrice} €`,
         nuevo: `${newPrice} €`,
@@ -244,6 +299,9 @@ async function main() {
         execSync(`git commit -m "Actualiza precios automáticos de Amazon [Bot ZimaBlade ${new Date().toLocaleDateString("es-ES")}]"`, { stdio: "inherit" });
         execSync("git push origin main", { stdio: "inherit" });
         console.log("[SUCCESS] Cambios subidos correctamente. Vercel reconstruirá la web automáticamente.");
+        console.log("[INFO] Esperando 35s para despliegue en Vercel antes de avisar a IndexNow...");
+        await delay(35000);
+        await notifyIndexNow(changesList);
       } catch (gitErr) {
         console.error("[ERROR] Error al hacer git push:", gitErr.message);
       }

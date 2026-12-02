@@ -58,6 +58,25 @@ export function getAffiliateLink(productId: string): string {
   return p ? p.amazon_affiliate_link : "https://www.amazon.es/?tag=eldeskops-21";
 }
 
+/** Resumen dinámico de ofertas activas para banners, portadas y metadatos. */
+export function getDealSummary(): { count: number; maxDiscountPct: number } {
+  const active = products.filter((p) => p.en_oferta);
+  const discounts = active.map((p) =>
+    Math.abs(parseInt((p.badge_oferta ?? "").replace(/[^0-9]/g, "") || "0", 10))
+  );
+  return {
+    count: active.length,
+    maxDiscountPct: discounts.length > 0 ? Math.max(...discounts) : 0,
+  };
+}
+
+/** Precio mínimo redondeado hacia abajo en euros para una categoría. */
+export function getMinCategoryPriceFloor(categoria: string): number {
+  const list = getProductsByCategory(categoria);
+  if (list.length === 0) return 0;
+  return Math.floor(Math.min(...list.map((p) => parseFloat(p.precio_raw))));
+}
+
 /**
  * Puntos de decisión rápida ("Cómprala si..." / "Evítala si...")
  * inspirados en los mejores patrones de conversión técnica.

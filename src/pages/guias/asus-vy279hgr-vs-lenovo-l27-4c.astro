@@ -1,0 +1,218 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqAccordion from "../../components/FaqAccordion.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
+import { getProductById } from "../../data/products";
+
+const asus = getProductById("asus-vy279hgr");
+const lenovo = getProductById("lenovo-l27-4c");
+
+const comparisonPoints = [
+  {
+    feature: "Precio y descuento actual",
+    asus: `${asus?.precio_aproximado ?? "95,00 €"} · Panel 27" IPS muy consolidado en Amazon España.`,
+    lenovo: `${lenovo?.precio_aproximado ?? "84,00 €"} · Gran bajada frente a su precio habitual, excelente relación calidad-precio.`,
+    winner: "Lenovo L27-4C (mejor precio actual por debajo de 90 €)",
+  },
+  {
+    feature: "Tasa de refresco y fluidez",
+    asus: "120 Hz sobre panel IPS Full HD (1920×1080). Movimiento muy suave al hacer scroll en código, documentos o navegador.",
+    lenovo: "144 Hz con compatibilidad AMD FreeSync. Un extra de fluidez tanto para teletrabajo como para gaming ocasional.",
+    winner: "Lenovo L27-4C (144 Hz frente a 120 Hz)",
+  },
+  {
+    feature: "Cuidado ocular (jornadas largas)",
+    asus: "Tecnología ASUS Eye Care Plus: filtro de luz azul regulable, certificación sin parpadeo (Flicker-Free) y tratamiento antibacteriano en el marco.",
+    lenovo: "Panel IPS antirreflejos cómodo para lectura de texto, con ajuste estándar de brillo y modos de lectura.",
+    winner: "ASUS VY279HGR (enfoque específico en confort visual prolongado)",
+  },
+  {
+    feature: "Opiniones verificadas y fiabilidad",
+    asus: `${asus?.valoracion_amazon ?? 4.6} / 5 respaldado por ${asus?.num_opiniones ?? 1304} opiniones verificadas en Amazon.es.`,
+    lenovo: `${lenovo?.valoracion_amazon ?? 4.6} / 5 con ${lenovo?.num_opiniones ?? 143} opiniones (modelo más reciente de Lenovo).`,
+    winner: "ASUS VY279HGR (historial mucho más contrastado)",
+  },
+  {
+    feature: "Ergonomía del soporte",
+    asus: "Pie base sencillo inclinable, sin regulación de altura integrada. Compatible con brazo articulado.",
+    lenovo: "Pie estándar fijo en altura; recomendable combinar con elevador o brazo VESA si superas el 1,75 m.",
+    winner: "Empate técnico (ambos agradecen un brazo articulado para subir la pantalla)",
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Se nota la diferencia entre 120 Hz (ASUS) y 144 Hz (Lenovo) trabajando?",
+    answer: "En lectura de texto estático prácticamente no hay diferencia; ambos ofrecen una suavidad muy superior a los monitores tradicionales de 60 Hz al arrastrar ventanas o hacer scroll rápido. Los 144 Hz del Lenovo se aprecian sobre todo si además juegas en tus ratos libres.",
+  },
+  {
+    question: "¿El ASUS VY279HGR tiene altavoces integrados?",
+    answer: "No, según su ficha de producto el ASUS VY279HGR no incluye altavoces integrados, por lo que necesitarás auriculares o altavoces externos para videollamadas.",
+  },
+  {
+    question: "¿Es suficiente resolución Full HD (1080p) en 27 pulgadas para programar?",
+    answer: "Para trabajar a 60–75 cm de distancia es totalmente funcional si ajustas el escalado del sistema al 100 %, especialmente por debajo de 100 €. Si buscas mayor densidad de píxeles para tener más líneas de código en pantalla sin escalado, conviene subir a un panel QHD (1440p) como el Lenovo L27qe.",
+  },
+  {
+    question: "¿Cuál elegir hoy si cuestan menos de 100 €?",
+    answer: "Si valoras el menor precio posible y los 144 Hz con FreeSync, el Lenovo L27-4C es una oportunidad excelente cuando baja de 90 €. Si priorizas la certificación Eye Care Plus y la tranquilidad de más de 1.300 opiniones positivas, el ASUS VY279HGR es la apuesta segura.",
+  },
+];
+
+const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "ASUS VY279HGR vs Lenovo L27-4C: ¿Qué Monitor 27\" Barato Elegir? [2026]",
+  description: "Comparativa cara a cara entre ASUS VY279HGR y Lenovo L27-4C: panel IPS 27\", 120Hz Eye Care vs 144Hz FreeSync, opiniones y precio real.",
+  image: asus?.imagen ?? lenovo?.imagen,
+  author: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    url: "https://www.eldeskops.com/sobre-nosotros",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    logo: { "@type": "ImageObject", url: "https://www.eldeskops.com/favicon.svg" },
+  },
+  datePublished: "2026-12-02",
+  dateModified: todayIso,
+};
+---
+
+<Layout
+  title="ASUS VY279HGR vs Lenovo L27-4C: ¿Cuál Elegir? [2026]"
+  description="Comparamos ASUS VY279HGR (120Hz Eye Care) frente a Lenovo L27-4C (144Hz FreeSync): dos monitores IPS de 27 pulgadas por menos de 100 € para teletrabajo y código."
+  ogImage={asus?.imagen ?? lenovo?.imagen}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div class="doc space-y-12">
+    <nav>
+      <Breadcrumbs
+        items={[
+          { label: "Guías", href: "/guias" },
+          { label: "ASUS VY279HGR vs Lenovo L27-4C", href: "/guias/asus-vy279hgr-vs-lenovo-l27-4c" },
+        ]}
+      />
+    </nav>
+
+    <header class="space-y-4">
+      <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+        Comparativa Monitores 27" IPS &lt; 100 €
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        ASUS VY279HGR vs Lenovo L27-4C: duelo de monitores IPS de 27"
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        Dos pantallas de <strong>27 pulgadas Full HD con panel IPS y alta tasa de refresco</strong> que compiten directamente por debajo de los 100 €: el cuidado ocular contrastado del <strong>ASUS VY279HGR</strong> frente a los 144 Hz y soporte de marca del <strong>Lenovo L27-4C</strong>.
+      </p>
+    </header>
+
+    <!-- Resumen rápido -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+        Veredicto rápido: ¿cuál deberías comprar?
+      </h2>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <p class="font-bold text-slate-900 dark:text-slate-50 text-base">Elige ASUS VY279HGR si:</p>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
+            <li>• Pasas 8+ horas leyendo código o texto y priorizas la tecnología Eye Care Plus sin parpadeo.</li>
+            <li>• Quieres la tranquilidad de más de {asus?.num_opiniones ?? 1304} opiniones con 4,6/5 en Amazon.</li>
+            <li>• Buscas un panel IPS equilibrado a {asus?.precio_aproximado ?? "95,00 €"}.</li>
+          </ul>
+          {asus && (
+            <div class="pt-2">
+              <a href={asus.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors duration-150">
+                Ver ASUS VY279HGR en Amazon ({asus.precio_aproximado}) →
+              </a>
+            </div>
+          )}
+        </div>
+        <div class="space-y-2">
+          <p class="font-bold text-slate-900 dark:text-slate-50 text-base">Elige Lenovo L27-4C si:</p>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
+            <li>• Quieres aprovechar los 144 Hz con AMD FreeSync para trabajo fluido y juegos ocasionales.</li>
+            <li>• Prefieres maximizar cada euro hoy ({lenovo?.precio_aproximado ?? "84,00 €"}).</li>
+            <li>• Valoras el respaldo postventa y acabado sobrio de oficina de Lenovo.</li>
+          </ul>
+          {lenovo && (
+            <div class="pt-2">
+              <a href={lenovo.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors duration-150">
+                Ver Lenovo L27-4C en Amazon ({lenovo.precio_aproximado}) →
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla comparativa -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Tabla comparativa punto por punto
+      </h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 dark:bg-slate-800/90 text-left">
+            <tr>
+              <th class="p-4 font-semibold text-slate-900 dark:text-slate-50 w-1/4">Característica</th>
+              <th class="p-4 font-semibold text-slate-900 dark:text-slate-50 w-1/3">ASUS VY279HGR</th>
+              <th class="p-4 font-semibold text-slate-900 dark:text-slate-50 w-1/3">Lenovo L27-4C</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            {comparisonPoints.map((row) => (
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                <td class="p-4 font-semibold text-slate-900 dark:text-slate-50">{row.feature}</td>
+                <td class="p-4 text-slate-600 dark:text-slate-300 leading-relaxed">{row.asus}</td>
+                <td class="p-4 text-slate-600 dark:text-slate-300 leading-relaxed">{row.lenovo}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Análisis -->
+    <section class="space-y-8">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Qué debes tener en cuenta antes de elegir
+      </h2>
+
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+          1. La postura importa más que el refresco: recuerda el soporte
+        </h3>
+        <p class="leading-relaxed text-slate-700 dark:text-slate-300">
+          Como suele ocurrir en monitores económicos por debajo de 120 €, ni el ASUS ni el Lenovo traen peana regulable en altura. Para mantener el borde superior del panel a la altura de tus ojos y evitar dolor cervical, te conviene acompañarlos con un <a href="/guias/brazo-monitor-vesa-compatible" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">brazo articulado VESA</a> o un elevador de monitor.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">
+          2. 120 Hz con Eye Care vs 144 Hz con FreeSync
+        </h3>
+        <p class="leading-relaxed text-slate-700 dark:text-slate-300">
+          En el uso diario de oficina ambos ofrecen ángulos de visión amplios gracias al panel IPS. El punto fuerte del <strong>ASUS VY279HGR</strong> es su conjunto Eye Care Plus (filtro de luz azul + antiparpadeo + acabado antibacteriano) respaldado por más de 1.300 compradores, mientras que el <strong>Lenovo L27-4C</strong> destaca cuando entra en oferta por ofrecer 144 Hz con FreeSync a un precio muy agresivo.
+        </p>
+      </div>
+    </section>
+
+    <FaqAccordion heading="Preguntas frecuentes sobre ambos monitores" items={faqs} />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      bio="Comparamos especificaciones públicas de cada fabricante y valoraciones verificadas en Amazon.es sin patrocinios de marca."
+      updatedAt={todayEs}
+    />
+  </div>
+</Layout>

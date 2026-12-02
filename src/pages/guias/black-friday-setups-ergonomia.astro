@@ -7,7 +7,9 @@ import ContactStrip from "../../components/ContactStrip.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import DealsOfTheDay from "../../components/DealsOfTheDay.astro";
 import SetupAddons from "../../components/SetupAddons.astro";
-import { getProductById, getAllProducts } from "../../data/products";
+import { getProductById, getDealSummary } from "../../data/products";
+
+const { maxDiscountPct } = getDealSummary();
 
 // Selección contrastada para Black Friday
 const sihoo = getProductById("sihoo-m18");
@@ -32,7 +34,7 @@ const faqs = [
   },
   {
     question: "¿Merece la pena comprar una silla ergonómica o escritorio en diciembre?",
-    answer: "Sí, sigue siendo una de las mejores épocas del año: varios modelos conservan descuentos de entre el -15% y el -54% respecto a su precio habitual, o incluyen cupones canjeables en ficha antes de añadir al carrito.",
+    answer: `Sí, sigue siendo una de las mejores épocas del año: varios modelos conservan descuentos de hasta el -${maxDiscountPct}% respecto a su precio habitual, o incluyen cupones canjeables en ficha antes de añadir al carrito.`,
   },
   {
     question: "¿Cómo funciona la garantía y devoluciones en campaña navideña?",
@@ -48,7 +50,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "Ofertas Navidad y Post-Black Friday 2026: Sillas Ergonómicas y Escritorios",
-  description: "Guía actualizada hoy de ofertas en Amazon España: rebajas activas de hasta el -54% en sillas ergonómicas, escritorios elevables y monitores para teletrabajo.",
+  description: `Guía actualizada hoy de ofertas en Amazon España: rebajas activas de hasta el -${maxDiscountPct}% en sillas ergonómicas, escritorios elevables y monitores para teletrabajo.`,
   image: "https://m.media-amazon.com/images/I/61nb9ErcVpL._AC_SL1500_.jpg",
   author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros" },
   publisher: {
@@ -62,8 +64,8 @@ const jsonLd = {
 ---
 
 <Layout
-  title="Ofertas Navidad y Post-Black Friday 2026: Chollos (-54%)"
-  description="Chollos activos hoy en Amazon España: rebajas reales de hasta el -54% en sillas ergonómicas, escritorios elevables y monitores de teletrabajo."
+  title={`Ofertas Navidad y Post-Black Friday 2026: Chollos (-${maxDiscountPct}%)`}
+  description={`Chollos activos hoy en Amazon España: rebajas reales de hasta el -${maxDiscountPct}% en sillas ergonómicas, escritorios elevables y monitores de teletrabajo.`}
   ogImage="https://m.media-amazon.com/images/I/61nb9ErcVpL._AC_SL1500_.jpg"
 >
   <Fragment slot="head">

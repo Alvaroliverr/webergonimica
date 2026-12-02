@@ -1,6 +1,6 @@
 ---
 // <BlackFridayBanner> — Barra superior fija (sticky) de ofertas activas (actualizada a campaña Diciembre / Navidad 2026).
-import { getAllProducts } from "../data/products";
+import { getDealSummary } from "../data/products";
 
 interface Props {
   targetDate?: string;
@@ -10,7 +10,7 @@ const {
   targetDate = "2026-12-25T00:00:00+01:00",
 } = Astro.props;
 
-const activeOffersCount = getAllProducts().filter((p) => p.en_oferta).length;
+const { count: activeOffersCount, maxDiscountPct } = getDealSummary();
 ---
 
 <aside
@@ -47,7 +47,7 @@ const activeOffersCount = getAllProducts().filter((p) => p.en_oferta).length;
           />
         </svg>
         <span class="font-bold text-white">{activeOffersCount} Chollos Activos Hoy:</span>
-        <span class="text-slate-300 hidden md:inline">Rebajas de hasta el -54% en sillas, escritorios y monitores</span>
+        <span class="text-slate-300 hidden md:inline">Rebajas de hasta el -{maxDiscountPct}% en sillas, escritorios y monitores</span>
       </div>
 
       <!-- Píldora de cuenta atrás -->
