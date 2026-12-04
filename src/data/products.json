@@ -460,8 +460,8 @@
       "marca": "OffiGo",
       "asin": "B0DZSTBMQW",
       "imagen": "https://m.media-amazon.com/images/I/61bav-boWOL._AC_SL1500_.jpg",
-      "precio_aproximado": "179,99 €",
-      "precio_raw": "179.99",
+      "precio_aproximado": "161,49 €",
+      "precio_raw": "161.49",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DZSTBMQW?tag=eldeskops-21",
       "insignia": "Top Gama",
       "capacidad_carga": "N/D",
@@ -501,7 +501,9 @@
         "Necesitas montar dos monitores ultrapanorámicos muy pesados con soporte de fijación gruesa.",
         "Buscas un tablero macizo de madera natural de una sola pieza."
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "179,99 €",
+      "badge_oferta": "-10%"
     },
     {
       "id": "homall-gestion-cables",
