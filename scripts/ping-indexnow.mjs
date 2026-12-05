@@ -23,6 +23,7 @@ const URLS = [
   `https://${HOST}/sillas-ergonomicas/hbada-p5`,
   `https://${HOST}/guias/sihoo-m18-vs-ticova-respaldo-alto`,
   `https://${HOST}/guias/silla-ergonomica-vs-silla-gaming`,
+  `https://${HOST}/guias/silla-ergonomica-personas-altas`,
   `https://${HOST}/sitemap-index.xml`
 ];
 
