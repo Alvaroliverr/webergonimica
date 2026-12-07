@@ -1097,8 +1097,8 @@
       "marca": "ASUS",
       "asin": "B0DJTDVCVT",
       "imagen": "https://m.media-amazon.com/images/I/81Q+eTtM-CL._AC_SL1500_.jpg",
-      "precio_aproximado": "95,00 €",
-      "precio_raw": "95.00",
+      "precio_aproximado": "108,98 €",
+      "precio_raw": "108.98",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DJTDVCVT?tag=eldeskops-21",
       "insignia": "Más Opiniones",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1129,9 +1129,7 @@
           "respuesta": "Lleva más tiempo en el catálogo de Amazon y ASUS tiene un volumen de ventas alto en monitores de gama media, lo que acumula más opiniones con el tiempo."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "108,98 €",
-      "badge_oferta": "-13%"
+      "en_oferta": false
     },
     {
       "id": "aoc-27b36x",
