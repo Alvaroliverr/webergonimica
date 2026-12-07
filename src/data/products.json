@@ -8,8 +8,8 @@
       "marca": "SIHOO",
       "asin": "B07GNDDNMW",
       "imagen": "https://m.media-amazon.com/images/I/61nb9ErcVpL._AC_SL1500_.jpg",
-      "precio_aproximado": "199,99 €",
-      "precio_raw": "199.99",
+      "precio_aproximado": "169,99 €",
+      "precio_raw": "169.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B07GNDDNMW?tag=eldeskops-21",
       "insignia": "Elección Programadores",
       "capacidad_carga": "150 kg",
@@ -49,7 +49,9 @@
         "Mides más de 1,88 m (el reposacabezas te quedará algo bajo en los hombros).",
         "Necesitas reposabrazos regulables 3D o 4D con giro lateral para teclear en ángulo."
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "199,99 €",
+      "badge_oferta": "-15%"
     },
     {
       "id": "clouvou-ergonomica",
@@ -108,8 +110,8 @@
       "marca": "HOLLUDLE",
       "asin": "B0BLNHPM3P",
       "imagen": "https://m.media-amazon.com/images/I/71Gt43giOPL._AC_SL1500_.jpg",
-      "precio_aproximado": "199,99 €",
-      "precio_raw": "199.99",
+      "precio_aproximado": "189,99 €",
+      "precio_raw": "189.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0BLNHPM3P?tag=eldeskops-21",
       "insignia": "Asiento Regulable",
       "capacidad_carga": "N/D",
@@ -142,7 +144,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "209,99 €",
-      "badge_oferta": "-5%"
+      "badge_oferta": "-10%"
     },
     {
       "id": "ticova-respaldo-alto",
@@ -253,8 +255,8 @@
       "marca": "SONGMICS",
       "asin": "B0F6L6G1YZ",
       "imagen": "https://m.media-amazon.com/images/I/71M1lc5jjdL._AC_SL1500_.jpg",
-      "precio_aproximado": "109,99 €",
-      "precio_raw": "109.99",
+      "precio_aproximado": "98,99 €",
+      "precio_raw": "98.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F6L6G1YZ?tag=eldeskops-21",
       "insignia": "Equilibrada",
       "capacidad_carga": "150 kg",
@@ -284,7 +286,10 @@
           "pregunta": "¿El soporte lumbar es ajustable?",
           "respuesta": "Es un soporte lumbar integrado pero fijo en altura, a diferencia de otros modelos de la comparativa con ajuste independiente."
         }
-      ]
+      ],
+      "en_oferta": true,
+      "precio_anterior": "109,99 €",
+      "badge_oferta": "-10%"
     },
     {
       "id": "yaheetech-ergonomica",
@@ -293,8 +298,8 @@
       "marca": "Yaheetech",
       "asin": "B07TDPZM2K",
       "imagen": "https://m.media-amazon.com/images/I/71+oORv6v8L._AC_SL1500_.jpg",
-      "precio_aproximado": "89,99 €",
-      "precio_raw": "89.99",
+      "precio_aproximado": "79,19 €",
+      "precio_raw": "79.19",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B07TDPZM2K?tag=eldeskops-21",
       "insignia": "Opción Económica",
       "capacidad_carga": "150 kg",
@@ -325,7 +330,9 @@
           "respuesta": "Usa materiales y mecanismos más simples (sin ajuste 3D/6D de reposabrazos), pero mantiene lo esencial: soporte lumbar, reposacabezas ajustable y una base estable de 70 cm."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "89,99 €",
+      "badge_oferta": "-12%"
     },
     {
       "id": "naspaluro-gris",
@@ -377,8 +384,8 @@
       "marca": "Hbada",
       "asin": "B0CH7RBQQ7",
       "imagen": "https://m.media-amazon.com/images/I/61L8eCtWCFL._AC_SL1500_.jpg",
-      "precio_aproximado": "199,99 €",
-      "precio_raw": "199.99",
+      "precio_aproximado": "152,99 €",
+      "precio_raw": "152.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CH7RBQQ7?tag=eldeskops-21",
       "insignia": "Reposapiés Integrado",
       "capacidad_carga": "N/D",
@@ -409,7 +416,9 @@
           "respuesta": "Algunas opiniones señalan que la relación calidad-precio no está tan ajustada como en otros modelos de la comparativa; el reposapiés es su principal diferenciador, no la ergonomía general."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "199,99 €",
+      "badge_oferta": "-24%"
     },
     {
       "id": "protoarc-ec200",
@@ -694,8 +703,8 @@
       "marca": "VASAGLE",
       "asin": "B0FSQ8W2C1",
       "imagen": "https://m.media-amazon.com/images/I/71AyU88o8xL._AC_SL1500_.jpg",
-      "precio_aproximado": "84,99 €",
-      "precio_raw": "84.99",
+      "precio_aproximado": "72,24 €",
+      "precio_raw": "72.24",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0FSQ8W2C1?tag=eldeskops-21",
       "insignia": "Marca de Confianza",
       "capacidad_carga": "N/D",
@@ -726,7 +735,9 @@
           "respuesta": "Sí, es un tamaño cómodo para esa combinación; para dos monitores externos grandes recomendamos un tablero de 120cm o más."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "84,99 €",
+      "badge_oferta": "-15%"
     },
     {
       "id": "devoko-telescopico",
@@ -778,8 +789,8 @@
       "marca": "WOLTU",
       "asin": "B0GQKLHPZZ",
       "imagen": "https://m.media-amazon.com/images/I/61sQ4qq7-NL._AC_SL1500_.jpg",
-      "precio_aproximado": "89,99 €",
-      "precio_raw": "89.99",
+      "precio_aproximado": "77,14 €",
+      "precio_raw": "77.14",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0GQKLHPZZ?tag=eldeskops-21",
       "insignia": "Precio Mínimo",
       "capacidad_carga": "N/D",
@@ -810,7 +821,9 @@
           "respuesta": "Sí, por tamaño y precio es una opción sólida como segundo puesto de trabajo ocasional, más que como escritorio principal de uso diario intensivo."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "89,99 €",
+      "badge_oferta": "-14%"
     },
     {
       "id": "songmics-160x70",
@@ -819,8 +832,8 @@
       "marca": "SONGMICS",
       "asin": "B0CV4V22XL",
       "imagen": "https://m.media-amazon.com/images/I/718P+bB13yL._AC_SL1500_.jpg",
-      "precio_aproximado": "139,99 €",
-      "precio_raw": "139.99",
+      "precio_aproximado": "118,99 €",
+      "precio_raw": "118.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CV4V22XL?tag=eldeskops-21",
       "insignia": "Más Vendido",
       "capacidad_carga": "N/D",
@@ -851,7 +864,9 @@
           "respuesta": "El tablero de 160×70 cm es suficiente para tres monitores estándar o dos monitores más un portátil, aunque siempre depende del tamaño exacto de cada pantalla."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "139,99 €",
+      "badge_oferta": "-15%"
     },
     {
       "id": "ergear-160x80-blanco",
