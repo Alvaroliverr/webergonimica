@@ -14,6 +14,7 @@ const URLS = [
   `https://${HOST}/guias/protoarc-ec200-vs-sihoo-m18`,
   `https://${HOST}/guias/alternativas-baratas-herman-miller`,
   `https://${HOST}/guias/asus-vy279hgr-vs-lenovo-l27-4c`,
+  `https://${HOST}/guias/que-monitor-elegir-para-programar`,
   `https://${HOST}/monitores/lenovo-l27-4c`,
   `https://${HOST}/escritorios-elevables/ergear-120x60-blanco`,
   `https://${HOST}/escritorios-elevables/songmics-160x70`,

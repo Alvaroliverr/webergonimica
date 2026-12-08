@@ -162,7 +162,7 @@ const jsonLd = {
 
 <Layout
   title={`${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`}
-  description={`${product.nombre}: opiniones reales, prueba de ergonomía, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`}
+  description={`${product.nombre}: opiniones reales, análisis de ergonomía, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`}
   ogImage={product.imagen}
 >
   <Fragment slot="head">
@@ -204,7 +204,11 @@ const jsonLd = {
       </header>
 
       <section>
-        <h2 class="mb-4">Por qué elegimos la {product.nombre}</h2>
+        <h2 class="mb-4">
+          {product.id === "hbada-p5"
+            ? "Hbada P5: silla de oficina ergonómica con reposapiés"
+            : `Por qué elegimos la ${product.nombre}`}
+        </h2>
         <p class="leading-relaxed mb-4">{product.introduccion}</p>
 
         {activeBanner && (
