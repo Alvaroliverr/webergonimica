@@ -9,6 +9,7 @@ const URLS = [
   `https://${HOST}/`,
   `https://${HOST}/calculadora-ergonomica`,
   `https://${HOST}/guias/black-friday-setups-ergonomia`,
+  `https://${HOST}/guias/cintas-de-andar-escritorio-elevable`,
   `https://${HOST}/guias/ergear-120-vs-songmics-160`,
   `https://${HOST}/guias/amazon-basics-vs-naspaluro`,
   `https://${HOST}/guias/protoarc-ec200-vs-sihoo-m18`,

@@ -1,0 +1,532 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import KeyTakeaways from "../../components/KeyTakeaways.astro";
+import FaqAccordion from "../../components/FaqAccordion.astro";
+import ShareBar from "../../components/ShareBar.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
+import { getProductById } from "../../data/products";
+import { resizeAmazonImage } from "../../utils/image";
+
+interface WalkingPad {
+  name: string;
+  badge: string;
+  asin: string;
+  image: string;
+  price: string;
+  rating: string;
+  reviews: number;
+  speed: string;
+  noiseAndMotor: string;
+  loadCapacity: string;
+  beltSize: string;
+  weight: string;
+  incline: string;
+  highlights: string;
+  buyIf: string;
+  avoidIf: string;
+}
+
+const pads: WalkingPad[] = [
+  {
+    name: "WalkingPad Z1 Plegable 180°",
+    badge: "Más Silenciosa (<45 dB)",
+    asin: "B0G8DHGSWL",
+    image: "https://m.media-amazon.com/images/I/61hj1YkFX+L._AC_SL1500_.jpg",
+    price: "297,00 €",
+    rating: "4,4",
+    reviews: 413,
+    speed: "1 – 6 km/h",
+    noiseAndMotor: "Motor sin escobillas (<45 dB)",
+    loadCapacity: "110 kg",
+    beltSize: "121 × 40 cm",
+    weight: "23 kg (plegado 180°)",
+    incline: "Plana (0%)",
+    highlights:
+      "Equipada con motor brushless por debajo de 45 decibelios y plataforma patentada plegable por la mitad (180°). Pensada para teletrabajo diario con videollamadas sin ruido de fondo.",
+    buyIf: "Haces reuniones frecuentes con micrófono abierto o vives en un piso pequeño y necesitas guardarla plegada en segundos.",
+    avoidIf: "Pesas más de 110 kg o buscas una cinta que también permita correr a más de 6 km/h.",
+  },
+  {
+    name: "CITYSPORTS Cinta Plegable con App",
+    badge: "Más Opiniones (5.100+)",
+    asin: "B0C6KTPFGB",
+    image: "https://m.media-amazon.com/images/I/71Zw68E5JAL._AC_SL1500_.jpg",
+    price: "209,99 €",
+    rating: "4,3",
+    reviews: 5175,
+    speed: "Hasta 9+ km/h (accesos 3-6-9)",
+    noiseAndMotor: "Motor silencioso 440 W",
+    loadCapacity: "110 kg",
+    beltSize: "102 × 40 cm (5 capas)",
+    weight: "26,5 kg (barandilla abatible)",
+    incline: "Plana (0%)",
+    highlights:
+      "Una de las cintas domésticas más contrastadas de Amazon España con más de 5.100 valoraciones. Sus pasamanos se abaten por completo para deslizarla bajo la mesa elevable.",
+    buyIf: "Buscas un modelo superventas con miles de opiniones reales, control por App y opción de usar pasamanos o esconderlo.",
+    avoidIf: "Necesitas una cinta ligera para moverla todos los días (pesa 26,5 kg) o no vas a aprovechar el soporte para tablet.",
+  },
+  {
+    name: "UREVO Plegable 2 en 1 (12% Inclinación)",
+    badge: "Más Ligera y Polivalente",
+    asin: "B0H3PFX6GY",
+    image: "https://m.media-amazon.com/images/I/71M2-w7RHQL._AC_SL1500_.jpg",
+    price: "259,99 €",
+    rating: "4,4",
+    reviews: 443,
+    speed: "1 – 10 km/h",
+    noiseAndMotor: "Amortiguación 8 puntos + App IA",
+    loadCapacity: "120 kg",
+    beltSize: "92 × 38,5 cm",
+    weight: "19,7 kg (ultraligera)",
+    incline: "Hasta 12%",
+    highlights:
+      "Con solo 19,7 kg es la más fácil de apartar cuando terminas la jornada y quieres volver a sentarte. Soporta hasta 120 kg, llega a 10 km/h para trote ligero y añade inclinación.",
+    buyIf: "Alternas entre silla y cinta varias veces al día y necesitas un equipo liviano fácil de rodar con una mano.",
+    avoidIf: "Mides más de 1,85 m con zancada muy larga (su banda de 92 cm de largo es compacta, enfocada a caminar bajo mesa).",
+  },
+  {
+    name: "HomeFitnessCode Inclinación 7%",
+    badge: "Opción Económica (<120 €)",
+    asin: "B0CYLXSX47",
+    image: "https://m.media-amazon.com/images/I/61oKHhtyRZL._AC_SL1500_.jpg",
+    price: "109,99 €",
+    rating: "4,3",
+    reviews: 490,
+    speed: "1 – 8 km/h",
+    noiseAndMotor: "Motor 2,5 CV (<55 dB)",
+    loadCapacity: "130 kg",
+    beltSize: "100 × 40 cm (7 capas)",
+    weight: "23 kg",
+    incline: "Manual 7%",
+    highlights:
+      "La puerta de entrada más económica para montar un walking desk sin gastar más de 115 €. Incluye mando a distancia, pantalla LED, inclinación manual del 7% y 130 kg de carga.",
+    buyIf: "Quieres probar si te adaptas a caminar teletrabajando con la menor inversión posible y buena capacidad de carga (130 kg).",
+    avoidIf: "Tu prioridad absoluta es un silencio extremo en micrófono abierto (su motor ronda <55 dB frente a los <45 dB de motores brushless).",
+  },
+];
+
+const deskSongmics = getProductById("songmics-160x70");
+const deskErgear160 = getProductById("ergear-160x80-blanco");
+const deskErgear120 = getProductById("ergear-120x60-blanco");
+const compatibleDesks = [deskSongmics, deskErgear160, deskErgear120].filter(
+  (d): d is NonNullable<typeof d> => Boolean(d)
+);
+
+const linkFor = (asin: string) => `https://www.amazon.es/dp/${asin}?tag=eldeskops-21`;
+
+const faqs = [
+  {
+    question: "¿Qué altura necesita mi escritorio elevable para usar una cinta de andar?",
+    answer: "Debes sumar entre 10 y 14 cm (el grosor de la plataforma de la cinta) a tu altura ergonómica de pie normal. Por ejemplo, si normalmente trabajas de pie con la mesa a 110 cm, sobre una walking pad necesitarás subir el tablero hasta unos 122 cm para mantener los codos a 90°.",
+  },
+  {
+    question: "¿Cabe cualquier cinta de andar debajo de una mesa de 120 cm?",
+    answer: "Sí, en anchura casi todas las walking pads miden entre 50 y 58 cm de ancho total, así que caben holgadamente entre las patas de un escritorio de 120 cm (cuyo hueco interior suele rondar 95–105 cm). Donde debes prestar atención es en la profundidad: si la mesa tiene solo 60 cm de fondo, la parte trasera de la cinta sobresaldrá por detrás de la silla cuando no la uses salvo que la apartes.",
+  },
+  {
+    question: "¿Se puede programar, escribir código o tener reuniones mientras caminas?",
+    answer: "Sí, pero ajustando la velocidad a la tarea: entre 1,5 y 2,2 km/h tus manos permanecen estables sobre el teclado para escribir código o usar el ratón con precisión. Para leer documentación o escuchar reuniones puedes subir a 2,5–3,5 km/h. Si tienes que hablar con micrófono abierto, prioriza modelos con motor sin escobillas (<45 dB como la WalkingPad Z1) y usa una alfombrilla de goma debajo.",
+  },
+  {
+    question: "¿Cuántos decibelios hacen y molestan a los vecinos de abajo?",
+    answer: "Caminando a 2 km/h el ruido mecánico de una cinta brushless ronda los 42–48 dB (similar a una conversación tranquila). Lo que más puede transmitirse al vecino es la vibración del paso; colocar una alfombrilla de caucho o esterilla de fitness de 6–10 mm debajo reduce notablemente las vibraciones.",
+  },
+  {
+    question: "¿Cómo evitar que la cinta se desgaste o haga ruido con el tiempo?",
+    answer: "El mantenimiento clave en todas las cintas bajo escritorio es lubricar debajo de la banda con aceite de silicona cada 25–30 horas de uso (o una vez al mes si caminas una hora diaria) y centrar la banda con la llave Allen incluida si se desvía ligeramente hacia un lado.",
+  },
+];
+
+const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Mejores Cintas de Andar para Escritorio Elevable [Guía 2026]",
+  description: "Comparativa de las 4 mejores walking pads para teletrabajo y mesas elevables en Amazon España: ruido real, plegado, carga máxima y cálculo de altura.",
+  image: pads[0].image,
+  author: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    url: "https://www.eldeskops.com/sobre-nosotros",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    logo: { "@type": "ImageObject", url: "https://www.eldeskops.com/favicon.svg" },
+  },
+  datePublished: "2026-12-09",
+  dateModified: todayIso,
+};
+---
+
+<Layout
+  title="Mejores Cintas de Andar para Escritorio Elevable [Guía 2026]"
+  description="¿Trabajas desde casa y buscas una walking pad para tu mesa elevable? Comparamos las 4 mejores cintas bajo escritorio (desde 109 €), ruido, plegado y altura exacta."
+  ogImage={pads[0].image}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div class="doc space-y-12">
+    <nav>
+      <Breadcrumbs
+        items={[
+          { label: "Guías", href: "/guias" },
+          { label: "Cintas de andar para escritorio", href: "/guias/cintas-de-andar-escritorio-elevable" },
+        ]}
+      />
+    </nav>
+
+    <header class="space-y-4">
+      <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+        Guía Teletrabajo Activo · Walking Pads 2026
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        Las mejores cintas de andar para escritorios elevables
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        Pasar 8 horas en casa frente al ordenador pasa factura incluso con buena silla. Combinar tu
+        <a href="/escritorios-elevables" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">mesa elevable</a>
+        con una <strong>cinta de andar bajo escritorio (walking pad)</strong> te permite sumar entre 6.000 y 10.000 pasos al día mientras revisas correo, lees documentación o asistes a reuniones.
+      </p>
+    </header>
+
+    <KeyTakeaways
+      title="Veredicto rápido: qué cinta elegir según tu despacho"
+      points={[
+        { label: "Más silenciosa (<45 dB)", text: "WalkingPad Z1 (297,00 €): motor sin escobillas silencioso para videollamadas y plegado a la mitad (180°) para pisos pequeños." },
+        { label: "Más contrastada (5.100+ opiniones)", text: "CITYSPORTS Plegable (209,99 €): pasamanos abatible para ocultarla bajo la mesa, app móvil y respaldo masivo en Amazon.es." },
+        { label: "Más ligera (19,7 kg) y 2 en 1", text: "UREVO Plegable (259,99 €): fácil de apartar con una mano cuando cambias a la silla, hasta 10 km/h e inclinación del 12%." },
+        { label: "Más barata para empezar", text: "HomeFitnessCode (109,99 €): soporta hasta 130 kg, añade inclinación manual del 7% y cuesta menos de la mitad que las gamas medias." },
+      ]}
+      note="Recuerda sumar entre +10 y +14 cm a la altura de pie recomendada de tu escritorio para compensar el grosor de la cinta."
+    />
+
+    <!-- Herramienta exclusiva: Calculadora de altura Mesa + Walking Pad -->
+    <section
+      id="wp-calculator"
+      class="rounded-2xl border border-sky-200 dark:border-sky-900/60 bg-slate-50 dark:bg-slate-800/70 p-6 sm:p-8 space-y-6"
+    >
+      <div class="space-y-2">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-600 text-white">
+          Comprobador Ergonómico
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 m-0">
+          ¿Sube suficiente tu mesa elevable? Calcula tu altura real con cinta
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 m-0">
+          El error nº 1 al comprar una walking pad es olvidar que la plataforma te eleva del suelo unos 10–14 cm. Ajusta tu estatura y comprueba a cuántos centímetros debe subir tu escritorio:
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 items-center">
+        <div class="space-y-2">
+          <label for="wp-height" class="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+            Tu estatura: <strong id="wp-height-val" class="text-slate-900 dark:text-white">175 cm</strong>
+          </label>
+          <input
+            type="range"
+            id="wp-height"
+            min="150"
+            max="205"
+            step="1"
+            value="175"
+            class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer accent-sky-600"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label for="wp-deck" class="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+            Altura de la base de la cinta:
+          </label>
+          <select
+            id="wp-deck"
+            class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+          >
+            <option value="10">10 cm — Cinta ultracompacta plana</option>
+            <option value="12" selected>12 cm — Walking pad estándar (WalkingPad / UREVO)</option>
+            <option value="14">14 cm — Cinta con inclinación o doble amortiguación</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4">
+          <span class="block text-xs text-slate-500">Escritorio de pie normal</span>
+          <p class="text-2xl font-bold text-slate-900 dark:text-slate-50 mt-1 font-metric">
+            <span id="wp-res-stand">110</span> cm
+          </p>
+        </div>
+        <div class="rounded-xl bg-white dark:bg-slate-900/90 border-2 border-sky-500/60 p-4">
+          <span class="block text-xs font-semibold text-sky-700 dark:text-sky-400">Altura necesaria CON cinta</span>
+          <p class="text-2xl font-bold text-sky-700 dark:text-sky-300 mt-1 font-metric">
+            <span id="wp-res-walk">122</span> cm
+          </p>
+        </div>
+        <div class="rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4">
+          <span class="block text-xs text-slate-500">Distancia recomendada al monitor</span>
+          <p class="text-2xl font-bold text-slate-900 dark:text-slate-50 mt-1 font-metric">
+            <span id="wp-res-screen">63</span> cm
+          </p>
+        </div>
+      </div>
+
+      <p id="wp-warning" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-amber-500/10 border border-amber-500/25 rounded-lg p-3 leading-relaxed">
+        Comprueba en la ficha de tu escritorio que la altura máxima supere los <strong>122 cm</strong> (la mayoría de mesas elevables estándar llegan entre 118 y 122 cm).
+      </p>
+    </section>
+
+    <!-- Top 4 comparadas en detalle -->
+    <section class="wide space-y-6">
+      <div class="space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-50">
+          Las 4 mejores cintas bajo escritorio para teletrabajar
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 max-w-3xl">
+          Seleccionadas contrastando especificaciones de motor, decibelios, capacidad de carga, facilidad de plegado y valoraciones verificadas en Amazon España.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        {pads.map((pad) => (
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="relative bg-white rounded-xl p-4 flex items-center justify-center border border-slate-100 dark:border-slate-800 h-52">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900 text-white text-[11px] font-bold">
+                  {pad.badge}
+                </span>
+                <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                  ★ {pad.rating} ({pad.reviews.toLocaleString("es-ES")})
+                </span>
+                <img
+                  src={resizeAmazonImage(pad.image, 500)}
+                  alt={pad.name}
+                  class="max-h-40 w-auto object-contain"
+                  loading="lazy"
+                  width="300"
+                  height="300"
+                />
+              </div>
+
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">{pad.name}</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                  {pad.highlights}
+                </p>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-2 text-xs bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3.5">
+                <div>
+                  <dt class="text-slate-500">Velocidad</dt>
+                  <dd class="font-semibold text-slate-900 dark:text-slate-100">{pad.speed}</dd>
+                </div>
+                <div>
+                  <dt class="text-slate-500">Motor / Ruido</dt>
+                  <dd class="font-semibold text-slate-900 dark:text-slate-100">{pad.noiseAndMotor}</dd>
+                </div>
+                <div>
+                  <dt class="text-slate-500">Superficie útil</dt>
+                  <dd class="font-semibold text-slate-900 dark:text-slate-100">{pad.beltSize}</dd>
+                </div>
+                <div>
+                  <dt class="text-slate-500">Carga máx. / Peso</dt>
+                  <dd class="font-semibold text-slate-900 dark:text-slate-100">{pad.loadCapacity} · {pad.weight}</dd>
+                </div>
+              </dl>
+
+              <div class="space-y-1.5 text-xs leading-relaxed">
+                <p class="text-emerald-800 dark:text-emerald-300">
+                  <strong>✓ Cómprala si:</strong> {pad.buyIf}
+                </p>
+                <p class="text-slate-600 dark:text-slate-400">
+                  <strong>✕ Evítala si:</strong> {pad.avoidIf}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[11px] text-slate-500">Precio orientativo Amazon</span>
+                <span class="text-xl font-bold text-slate-900 dark:text-slate-50 font-metric">{pad.price}</span>
+              </div>
+              <a
+                href={linkFor(pad.asin)}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors"
+              >
+                <span>Ver precio en Amazon</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Tabla comparativa rápida -->
+    <section class="wide space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Tabla comparativa rápida de especificaciones
+      </h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 dark:bg-slate-800/90">
+            <tr>
+              <th class="p-3.5 font-semibold text-slate-900 dark:text-slate-50">Modelo</th>
+              <th class="p-3.5 font-semibold text-slate-900 dark:text-slate-50">Precio</th>
+              <th class="p-3.5 font-semibold text-slate-900 dark:text-slate-50">Velocidad</th>
+              <th class="p-3.5 font-semibold text-slate-900 dark:text-slate-50">Carga máx.</th>
+              <th class="p-3.5 font-semibold text-slate-900 dark:text-slate-50">Banda</th>
+              <th class="p-3.5 font-semibold text-slate-900 dark:text-slate-50">Inclinación / Plus</th>
+              <th class="p-3.5"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            {pads.map((pad) => (
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                <td class="p-3.5 font-semibold text-slate-900 dark:text-slate-50">
+                  {pad.name}
+                  <span class="block text-xs font-normal text-slate-500">★ {pad.rating} ({pad.reviews.toLocaleString("es-ES")})</span>
+                </td>
+                <td class="p-3.5 font-bold text-slate-900 dark:text-slate-50 whitespace-nowrap font-metric">{pad.price}</td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">{pad.speed}</td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">{pad.loadCapacity}</td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">{pad.beltSize}</td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">{pad.incline} · {pad.noiseAndMotor}</td>
+                <td class="p-3.5 text-right">
+                  <a
+                    href={linkFor(pad.asin)}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold whitespace-nowrap hover:opacity-90"
+                  >
+                    Ver oferta
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Guía práctica: velocidades y compatibilidad con escritorio -->
+    <section class="space-y-8">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Cómo trabajar andando sin marearte ni fastidiar el escritorio
+      </h2>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-1.5">
+          <span class="text-xs font-bold text-sky-600 dark:text-cyan-400">1,5 – 2,2 km/h</span>
+          <h3 class="text-base font-bold text-slate-900 dark:text-slate-50">Programar y escribir</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Ritmo casi imperceptible. Mantiene la cadera activa y los antebrazos apoyados para teclear código o redactar sin mover el ratón de sitio.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-1.5">
+          <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">2,5 – 3,5 km/h</span>
+          <h3 class="text-base font-bold text-slate-900 dark:text-slate-50">Correos y reuniones</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Paseo ligero ideal para leer documentación, responder tickets o entrar a videollamadas en las que apenas necesitas escribir.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-1.5">
+          <span class="text-xs font-bold text-amber-600 dark:text-amber-400">4,0 – 6,0 km/h</span>
+          <h3 class="text-base font-bold text-slate-900 dark:text-slate-50">Pausas activas</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Caminata rápida de 15 minutos después de comer o al terminar la jornada escuchando un podcast, sin tocar el teclado.
+          </p>
+        </div>
+      </div>
+
+      {compatibleDesks.length > 0 && (
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-6 space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-slate-50">
+            Escritorios elevables recomendados para colocar una cinta debajo
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Si aún no tienes mesa regulable o vas a montar el set completo, busca tableros con hueco amplio entre patas (mínimo 120 cm de ancho, ideal 160 cm si quieres tener silla y cinta lado a lado sin mover nada):
+          </p>
+          <div class="grid sm:grid-cols-3 gap-4">
+            {compatibleDesks.map((d) => (
+              <div class="rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-semibold text-sky-600 dark:text-cyan-400">{d.ajuste}</span>
+                  <h4 class="font-bold text-sm text-slate-900 dark:text-slate-50 mt-0.5">
+                    <a href={`/escritorios-elevables/${d.id}`} class="hover:underline">{d.nombre}</a>
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-1">Valoración {d.valoracion_amazon}/5 · {d.precio_aproximado}</p>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <a href={`/escritorios-elevables/${d.id}`} class="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:underline">
+                    Ver análisis
+                  </a>
+                  <a href={d.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                    Amazon →
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+
+    <FaqAccordion heading="Preguntas frecuentes sobre walking pads y mesas elevables" items={faqs} />
+
+    <ShareBar title="¿Conoces a alguien que teletrabaje muchas horas? Comparte esta guía" />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      bio="Comparamos especificaciones públicas de cada fabricante (decibelios, carga máxima, dimensiones de banda y altura de plataforma) y valoraciones verificadas en Amazon.es sin patrocinios de marca."
+      updatedAt={todayEs}
+    />
+  </div>
+</Layout>
+
+<script>
+  (function () {
+    const root = document.getElementById("wp-calculator");
+    if (!root) return;
+
+    const slider = root.querySelector<HTMLInputElement>("#wp-height");
+    const deckSelect = root.querySelector<HTMLSelectElement>("#wp-deck");
+    const heightVal = root.querySelector<HTMLElement>("#wp-height-val");
+    const resStand = root.querySelector<HTMLElement>("#wp-res-stand");
+    const resWalk = root.querySelector<HTMLElement>("#wp-res-walk");
+    const resScreen = root.querySelector<HTMLElement>("#wp-res-screen");
+    const warning = root.querySelector<HTMLElement>("#wp-warning");
+
+    if (!slider || !deckSelect || !heightVal || !resStand || !resWalk || !resScreen || !warning) return;
+
+    function update() {
+      const h = Number(slider.value);
+      const deck = Number(deckSelect.value);
+      const stand = Math.round(h * 0.65 - 4);
+      const walk = stand + deck;
+      const screen = Math.round(h * 0.36);
+
+      heightVal.textContent = `${h} cm`;
+      resStand.textContent = String(stand);
+      resWalk.textContent = String(walk);
+      resScreen.textContent = String(screen);
+
+      if (walk > 122) {
+        warning.innerHTML = `Atención: para tu estatura con esta cinta necesitas que la mesa suba a <strong>${walk} cm</strong>. Muchos escritorios baratos hacen tope en 118–120 cm; revisa la cota máxima de las patas (o usa soportes elevadores de goma) para no encorvarte.`;
+      } else {
+        warning.innerHTML = `Con <strong>${walk} cm</strong> de altura recomendada entras dentro del rango de la mayoría de escritorios elevables estándar (suelen alcanzar entre 118 y 124 cm).`;
+      }
+    }
+
+    slider.addEventListener("input", update);
+    deckSelect.addEventListener("change", update);
+    update();
+  })();
+</script>
