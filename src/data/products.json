@@ -467,8 +467,8 @@
       "marca": "OffiGo",
       "asin": "B0DZSTBMQW",
       "imagen": "https://m.media-amazon.com/images/I/61bav-boWOL._AC_SL1500_.jpg",
-      "precio_aproximado": "161,49 €",
-      "precio_raw": "161.49",
+      "precio_aproximado": "159,99 €",
+      "precio_raw": "159.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DZSTBMQW?tag=eldeskops-21",
       "insignia": "Top Gama",
       "capacidad_carga": "N/D",
@@ -510,7 +510,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "179,99 €",
-      "badge_oferta": "-10%"
+      "badge_oferta": "-11%"
     },
     {
       "id": "homall-gestion-cables",
@@ -1052,8 +1052,8 @@
       "marca": "Samsung",
       "asin": "B0DSG3H6Y1",
       "imagen": "https://m.media-amazon.com/images/I/61U4zUws9BL._AC_SL1500_.jpg",
-      "precio_aproximado": "88,62 €",
-      "precio_raw": "88.62",
+      "precio_aproximado": "119,90 €",
+      "precio_raw": "119.90",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DSG3H6Y1?tag=eldeskops-21",
       "insignia": "Marca de Confianza",
       "capacidad_carga": "27\" Full HD",
@@ -1084,9 +1084,7 @@
           "respuesta": "Si valoras el soporte postventa, la disponibilidad de piezas y la garantía de una marca establecida, sí; si solo te importan las specs puras, hay alternativas más baratas con números similares."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "119,90 €",
-      "badge_oferta": "-26%"
+      "en_oferta": false
     },
     {
       "id": "asus-vy279hgr",
@@ -1317,8 +1315,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "169,99 €",
-      "precio_raw": "169.99",
+      "precio_aproximado": "195,82 €",
+      "precio_raw": "195.82",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
