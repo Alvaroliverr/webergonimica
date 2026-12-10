@@ -1315,8 +1315,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "195,82 €",
-      "precio_raw": "195.82",
+      "precio_aproximado": "169,99 €",
+      "precio_raw": "169.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
@@ -1347,7 +1347,9 @@
           "respuesta": "Sí, notablemente: puedes ver más líneas de código y más ventanas simultáneas sin reducir el tamaño de fuente, lo que reduce el scroll y el cambio de contexto."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "195,82 €",
+      "badge_oferta": "-13%"
     }
   ]
 }
