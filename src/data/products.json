@@ -968,8 +968,8 @@
       "marca": "Acer",
       "asin": "B0DM67XBD3",
       "imagen": "https://m.media-amazon.com/images/I/71ZbOtqLveL._AC_SL1500_.jpg",
-      "precio_aproximado": "89,90 €",
-      "precio_raw": "89.90",
+      "precio_aproximado": "87,40 €",
+      "precio_raw": "87.40",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DM67XBD3?tag=eldeskops-21",
       "insignia": "Panel IPS 120Hz",
       "capacidad_carga": "27\" IPS · 1920×1080",
@@ -1002,7 +1002,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "99,90 €",
-      "badge_oferta": "-10%"
+      "badge_oferta": "-13%"
     },
     {
       "id": "lenovo-l27-4c",
@@ -1093,8 +1093,8 @@
       "marca": "ASUS",
       "asin": "B0DJTDVCVT",
       "imagen": "https://m.media-amazon.com/images/I/81Q+eTtM-CL._AC_SL1500_.jpg",
-      "precio_aproximado": "89,90 €",
-      "precio_raw": "89.90",
+      "precio_aproximado": "80,99 €",
+      "precio_raw": "80.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DJTDVCVT?tag=eldeskops-21",
       "insignia": "Más Opiniones",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1127,7 +1127,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "108,98 €",
-      "badge_oferta": "-18%"
+      "badge_oferta": "-26%"
     },
     {
       "id": "aoc-27b36x",
@@ -1229,8 +1229,8 @@
       "marca": "BONTEC",
       "asin": "B0CKPC6YM3",
       "imagen": "https://m.media-amazon.com/images/I/61HISZA4U+L._AC_SL1500_.jpg",
-      "precio_aproximado": "24,69 €",
-      "precio_raw": "24.69",
+      "precio_aproximado": "26,99 €",
+      "precio_raw": "26.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CKPC6YM3?tag=eldeskops-21",
       "insignia": "Opción Económica",
       "capacidad_carga": "Compatible 13-32\"",
@@ -1261,9 +1261,7 @@
           "respuesta": "Permite girar el monitor 90° para usarlo en formato vertical, útil para leer documentos largos, código con muchas líneas, o redes sociales sin scroll horizontal constante."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "25,99 €",
-      "badge_oferta": "-5%"
+      "en_oferta": false
     },
     {
       "id": "koorui-e2711f",
@@ -1315,8 +1313,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "195,82 €",
-      "precio_raw": "195.82",
+      "precio_aproximado": "175,31 €",
+      "precio_raw": "175.31",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
@@ -1347,7 +1345,9 @@
           "respuesta": "Sí, notablemente: puedes ver más líneas de código y más ventanas simultáneas sin reducir el tamaño de fuente, lo que reduce el scroll y el cambio de contexto."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "195,82 €",
+      "badge_oferta": "-10%"
     }
   ]
 }
