@@ -153,11 +153,27 @@ const jsonLd = {
   datePublished: "2026-09-01",
   dateModified: todayIso,
 };
+const seoOverrides: Record<string, { title: string; description: string }> = {
+  "offigo-cajon-usb": {
+    title: "OffiGo Escritorio Elevable con Cajón y USB [2026]: Opiniones y Precio",
+    description: `Análisis del escritorio elevable con cajón OffiGo (${product.precio_aproximado}): memoria de altura, tomas USB, valoración (${product.valoracion_amazon}/5 en ${product.num_opiniones} opiniones) y pros reales.`,
+  },
+  "songmics-160x70": {
+    title: "SONGMICS 160×70 Escritorio Elevable Opiniones [2026]: Motor y Precio",
+    description: `Opiniones reales del escritorio elevable SONGMICS 160×70 cm (${product.precio_aproximado}): tablero amplio para dos monitores, motor silencioso y ${product.valoracion_amazon}/5 (${product.num_opiniones} valoraciones).`,
+  },
+};
+
+const activeSeo = seoOverrides[product.id];
+const pageTitle = activeSeo?.title ?? `${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`;
+const pageDescription =
+  activeSeo?.description ??
+  `${product.nombre}: opiniones reales, estabilidad del motor, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`;
 ---
 
 <Layout
-  title={`${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`}
-  description={`${product.nombre}: opiniones reales, estabilidad del motor, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`}
+  title={pageTitle}
+  description={pageDescription}
   ogImage={product.imagen}
 >
   <Fragment slot="head">
