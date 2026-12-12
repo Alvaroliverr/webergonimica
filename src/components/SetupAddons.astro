@@ -25,14 +25,23 @@ const relevantAddons = [
 ---
 
 <section class="my-14 rounded-2xl border border-[var(--line)] bg-[var(--field-2)] p-6 sm:p-8 transition-colors duration-200">
-  <div class="mb-8">
-    <span class="text-sm font-medium text-[var(--muted)]">Accesorios imprescindibles</span>
-    <h3 class="text-xl sm:text-2xl font-bold text-[var(--field-2-ink)] mt-1">
-      {heading}
-    </h3>
-    <p class="mt-2 text-sm sm:text-base text-[var(--muted)] max-w-2xl leading-relaxed">
-      {subheading}
-    </p>
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <span class="text-sm font-medium text-[var(--muted)]">Accesorios imprescindibles</span>
+      <h3 class="text-xl sm:text-2xl font-bold text-[var(--field-2-ink)] mt-1">
+        {heading}
+      </h3>
+      <p class="mt-2 text-sm sm:text-base text-[var(--muted)] max-w-2xl leading-relaxed">
+        {subheading}
+      </p>
+    </div>
+
+    <a
+      href="/guias/accesorios-ergonomicos-menos-60-euros"
+      class="text-xs sm:text-sm font-semibold text-sky-700 dark:text-cyan-400 hover:underline whitespace-nowrap"
+    >
+      Ver guía de accesorios &lt; 60 € →
+    </a>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-5">

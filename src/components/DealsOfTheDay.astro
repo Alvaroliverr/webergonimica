@@ -121,10 +121,10 @@ const deals = getAllProducts()
             <a
               href={p.amazon_affiliate_link}
               target="_blank"
-              rel="sponsored nofollow"
+              rel="sponsored nofollow noopener"
               class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition-transform duration-150 hover:scale-[1.02]"
             >
-              <span>Ver oferta en Amazon.es</span>
+              <span>Ver oferta ({p.precio_aproximado}{p.badge_oferta ? ` · ${p.badge_oferta}` : ""})</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>

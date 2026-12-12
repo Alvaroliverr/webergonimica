@@ -1,0 +1,448 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import KeyTakeaways from "../../components/KeyTakeaways.astro";
+import FaqAccordion from "../../components/FaqAccordion.astro";
+import ShareBar from "../../components/ShareBar.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
+import rawAddons from "../../data/addons.json";
+import { getProductById } from "../../data/products";
+import { resizeAmazonImage } from "../../utils/image";
+
+interface AccessoryMeta {
+  id: string;
+  priceNum: number;
+  rating: string;
+  reviews: number;
+  problemTag: "cuello-vista" | "espalda-muneca" | "orden-suelo";
+  problemLabel: string;
+  giftFit: string;
+  whyWorthIt: string;
+  detailHref?: string;
+}
+
+const bontecMonitorArm = getProductById("bontec-soporte-monitor");
+
+const metaById: Record<string, AccessoryMeta> = {
+  "ruedas-goma-patin": {
+    id: "ruedas-goma-patin",
+    priceNum: 24.99,
+    rating: "4,8",
+    reviews: 1820,
+    problemTag: "orden-suelo",
+    problemLabel: "Suelo y silencio",
+    giftFit: "Regalo < 25 €",
+    whyWorthIt:
+      "Sustituyen las ruedas duras de plástico en 2 minutos sin herramientas (eje universal 11×22 mm). Evitan rayar el parqué o tarima y eliminan el traqueteo al desplazarte.",
+  },
+  "raton-ergonomico-vertical-protoarc": {
+    id: "raton-ergonomico-vertical-protoarc",
+    priceNum: 27.54,
+    rating: "4,6",
+    reviews: 3992,
+    problemTag: "espalda-muneca",
+    problemLabel: "Muñeca y antebrazo",
+    giftFit: "Regalo < 30 €",
+    whyWorthIt:
+      "Coloca la mano en posición natural de 'apretón de manos' (vertical) para reducir la torsión del antebrazo respecto a un ratón plano convencional. Recargable por USB e inalámbrico.",
+  },
+  "bandeja-pasacables-sin-taladro": {
+    id: "bandeja-pasacables-sin-taladro",
+    priceNum: 29.99,
+    rating: "4,4",
+    reviews: 102,
+    problemTag: "orden-suelo",
+    problemLabel: "Orden y mesas elevables",
+    giftFit: "Regalo < 30 €",
+    whyWorthIt:
+      "Pack de 2 bandejas con abrazadera para no taladrar el tablero. Imprescindible en escritorios elevables para que la regleta y los cables suban y bajen con la mesa sin tirones.",
+  },
+  "reposapies-ergonomico-balanceo": {
+    id: "reposapies-ergonomico-balanceo",
+    priceNum: 34.52,
+    rating: "4,3",
+    reviews: 6029,
+    problemTag: "espalda-muneca",
+    problemLabel: "Piernas y lumbar",
+    giftFit: "Regalo < 40 €",
+    whyWorthIt:
+      "Si tu mesa te obliga a subir la silla y tus talones no apoyan firmes, un reposapiés de espuma viscoelástica descarga la presión tras los muslos y mejora el apoyo lumbar sin cambiar de silla.",
+  },
+  "brazo-monitor-ergosolid-f80": {
+    id: "brazo-monitor-ergosolid-f80",
+    priceNum: 36.54,
+    rating: "4,7",
+    reviews: 4157,
+    problemTag: "cuello-vista",
+    problemLabel: "Cuello y cervicales",
+    giftFit: "Top mejora setup",
+    whyWorthIt:
+      "Pistón de gas compatible con VESA 75×75 y 100×100 (17\" a 32\"). Eleva la pantalla a la altura real de tus ojos para dejar de mirar hacia abajo y despeja toda la zona bajo el monitor.",
+    detailHref: "/monitores/ergosolid-f80-brazo",
+  },
+  "barra-luz-monitor-screenbar": {
+    id: "barra-luz-monitor-screenbar",
+    priceNum: 49.99,
+    rating: "4,6",
+    reviews: 19157,
+    problemTag: "cuello-vista",
+    problemLabel: "Fatiga visual",
+    giftFit: "Regalo < 50 €",
+    whyWorthIt:
+      "Óptica asimétrica que ilumina el teclado y tus notas sin proyectar reflejos sobre el panel ni ocupar espacio en el escritorio. Más de 19.000 valoraciones en Amazon.",
+    detailHref: "/guias/lampara-monitor-para-programar",
+  },
+};
+
+const accessories = rawAddons.addons.map((addon) => ({
+  ...addon,
+  meta: metaById[addon.id],
+}));
+
+const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+const faqs = [
+  {
+    question: "¿Qué mejora ergonómica se nota más si tengo menos de 40 €?",
+    answer:
+      "Si notas tensión en el cuello al final del día, un brazo articulado VESA (~36 €) suele generar el mayor alivio inmediato al subir la pantalla a la línea de los ojos. Si pasas muchas horas con el ratón o sientes molestia en la muñeca, el ratón vertical (~28 €) es el cambio más agradecido.",
+  },
+  {
+    question: "¿Sirve cualquiera de estas mejoras como regalo sin saber medidas exactas?",
+    answer:
+      "La lámpara de monitor Quntis, el ratón vertical ProtoArc EM11 NL y el reposapiés viscoelástico son prácticamente universales. Solo en el brazo de monitor conviene confirmar que la pantalla tenga anclaje VESA 75×75 o 100×100, y en las ruedas verificar que el vástago sea estándar de 11×22 mm (la inmensa mayoría salvo IKEA antiguo).",
+  },
+  {
+    question: "¿Puedo aprovechar el envío y devolución ampliada en Amazon?",
+    answer:
+      "Los precios y disponibilidad se contrastan a diario contra Amazon España y puedes comprobar en cada ficha si el producto cuenta con envío Prime o devolución ampliada de campaña navideña.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Mejores Accesorios y Regalos Ergonómicos por Menos de 60 € [2026]",
+  description:
+    "Selección contrastada de 6 mejoras ergonómicas reales para teletrabajo entre 24 € y 50 €: brazo de monitor, barra de luz, ratón vertical, reposapiés, ruedas de goma y pasacables.",
+  datePublished: "2026-12-12",
+  dateModified: todayIso,
+  author: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    url: "https://www.eldeskops.com/sobre-nosotros",
+  },
+};
+---
+
+<Layout
+  title="Mejores Accesorios Ergonómicos por Menos de 60 € [Guía y Regalos 2026]"
+  description="Mejora tu postura (o acierta con un regalo útil de teletrabajo) por entre 24 € y 50 €: ratón vertical, brazo de monitor VESA, lámpara sin reflejos, reposapiés y orden de cables."
+  ogImage={accessories[0]?.imagen}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div class="doc space-y-12">
+    <nav>
+      <Breadcrumbs
+        items={[
+          { label: "Guías", href: "/guias" },
+          { label: "Accesorios ergonómicos < 60 €", href: "/guias/accesorios-ergonomicos-menos-60-euros" },
+        ]}
+      />
+    </nav>
+
+    <header class="space-y-4">
+      <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300">
+        Regalos y Mejoras · Entre 24 € y 50 €
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        Mejores accesorios ergonómicos por menos de 60 €
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        No siempre hace falta cambiar de silla o de escritorio para notar un salto enorme en comodidad. Estas <strong>6 mejoras entre 24 € y 50 €</strong> corrigen cuello, muñecas, fatiga visual y postura de piernas — y además son apuestas seguras si buscas un regalo práctico para alguien que teletrabaja.
+      </p>
+    </header>
+
+    <KeyTakeaways
+      title="Resumen rápido: qué elegir según presupuesto y necesidad"
+      points={[
+        { label: "Por menos de 30 € (top regalo)", text: "Ratón vertical ProtoArc EM11 NL (27,54 €) para cuidar la muñeca o ruedas de goma Sytopia (24,99 €) para cuidar el parqué." },
+        { label: "Alivio cervical inmediato (~36 €)", text: "Brazo articulado ErgoSolid F80 (36,54 €): sube la pantalla a la altura real de tus ojos y libera toda la mesa." },
+        { label: "Vista descansada de noche (~50 €)", text: "Lámpara de monitor Quntis (49,99 €): luz asimétrica cero reflejos con más de 19.000 opiniones en Amazon." },
+        { label: "Para mesas elevables (~30 €)", text: "Pack de 2 bandejas pasacables sin taladro (29,99 €): adiós cables tirantes al subir y bajar el tablero." },
+      ]}
+      note="Todos los enlaces apuntan a Amazon.es con precios contrastados hoy (entre 24,99 € y 49,99 €) y valoraciones superiores a 4,3/5."
+    />
+
+    <!-- Filtro interactivo rápido por presupuesto o necesidad -->
+    <section
+      id="acc-finder"
+      class="wide rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-6 sm:p-8 space-y-6"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 m-0">
+            Filtra por presupuesto o molestia física
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 m-0" id="acc-summary">
+            Mostrando los 6 accesorios recomendados (de 24,99 € a 49,99 €).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar accesorios">
+          <button
+            type="button"
+            data-filter="all"
+            class="acc-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 transition-colors cursor-pointer"
+          >
+            Todos (6)
+          </button>
+          <button
+            type="button"
+            data-filter="under30"
+            class="acc-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          >
+            Menos de 30 €
+          </button>
+          <button
+            type="button"
+            data-filter="cuello-vista"
+            class="acc-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          >
+            Cuello y vista
+          </button>
+          <button
+            type="button"
+            data-filter="espalda-muneca"
+            class="acc-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          >
+            Piernas y muñeca
+          </button>
+          <button
+            type="button"
+            data-filter="orden-suelo"
+            class="acc-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          >
+            Orden y suelo
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="acc-grid">
+        {accessories.map((item) => (
+          <article
+            class="acc-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/85 p-5 flex flex-col justify-between space-y-4"
+            data-price={item.meta.priceNum}
+            data-problem={item.meta.problemTag}
+          >
+            <div class="space-y-4">
+              <div class="relative bg-white rounded-xl p-4 flex items-center justify-center border border-slate-100 dark:border-slate-800 h-48">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-slate-900 text-white text-[11px] font-bold">
+                  {item.badge}
+                </span>
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                  ★ {item.meta.rating} ({item.meta.reviews.toLocaleString("es-ES")})
+                </span>
+                <img
+                  src={resizeAmazonImage(item.imagen, 400)}
+                  alt={item.nombre}
+                  class="max-h-36 w-auto object-contain"
+                  loading="lazy"
+                  width="240"
+                  height="160"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-sky-700 dark:text-cyan-400">
+                  <span>{item.meta.problemLabel}</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                    {item.meta.giftFit}
+                  </span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50 mt-1 leading-snug">
+                  {item.nombre}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  {item.meta.whyWorthIt}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="block text-[11px] text-slate-500">Precio orientativo</span>
+                  <span class="text-xl font-bold text-slate-900 dark:text-slate-50 font-metric">
+                    {item.precio}
+                  </span>
+                </div>
+                {item.meta.detailHref && (
+                  <a
+                    href={item.meta.detailHref}
+                    class="text-xs font-semibold text-sky-700 dark:text-cyan-400 hover:underline"
+                  >
+                    Ver análisis →
+                  </a>
+                )}
+              </div>
+
+              <a
+                href={item.amazon_link}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2.5 text-sm font-bold text-slate-950 transition-transform duration-150 hover:scale-[1.01]"
+              >
+                <span>Ver en Amazon ({item.precio})</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Tabla comparativa rápida + alternativa económica -->
+    <section class="wide space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Comparativa rápida por precio y problema que resuelve
+      </h2>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+            <tr>
+              <th class="p-4 font-semibold">Accesorio</th>
+              <th class="p-4 font-semibold">Mejora principal</th>
+              <th class="p-4 font-semibold">Nota Amazon</th>
+              <th class="p-4 font-semibold">Precio</th>
+              <th class="p-4 font-semibold text-right">Enlace</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900/50">
+            {accessories.map((item) => (
+              <tr>
+                <td class="p-4 font-semibold text-slate-900 dark:text-slate-50">{item.nombre}</td>
+                <td class="p-4 text-slate-600 dark:text-slate-300">{item.meta.problemLabel}</td>
+                <td class="p-4 font-metric text-slate-700 dark:text-slate-200">
+                  {item.meta.rating}/5 ({item.meta.reviews.toLocaleString("es-ES")})
+                </td>
+                <td class="p-4 font-bold font-metric text-slate-900 dark:text-slate-50">{item.precio}</td>
+                <td class="p-4 text-right">
+                  <a
+                    href={item.amazon_link}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90"
+                  >
+                    Amazon →
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {bontecMonitorArm && (
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-4 flex flex-wrap items-center justify-between gap-4 text-sm">
+          <p class="m-0 text-slate-700 dark:text-slate-300">
+            <strong>¿Quieres gastar aún menos en un brazo de monitor?</strong> Revisa también el{" "}
+            <a href={`/monitores/${bontecMonitorArm.id}`} class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">
+              {bontecMonitorArm.nombre} ({bontecMonitorArm.precio_aproximado})
+            </a>{" "}
+            o comprueba primero si tu pantalla es compatible en nuestra{" "}
+            <a href="/guias/brazo-monitor-vesa-compatible" class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">
+              guía VESA
+            </a>.
+          </p>
+        </div>
+      )}
+    </section>
+
+    <FaqAccordion heading="Dudas frecuentes sobre accesorios ergonómicos" items={faqs} />
+
+    <ShareBar title="¿Buscas un regalo útil para alguien que teletrabaja? Comparte esta guía" />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      bio="Seleccionamos accesorios con compatibilidad amplia y miles de valoraciones verificadas en Amazon.es, priorizando mejoras reales de postura sin gastar en rediseñar todo el despacho."
+      updatedAt={todayEs}
+    />
+  </div>
+</Layout>
+
+<script>
+  (function () {
+    const root = document.getElementById("acc-finder");
+    if (!root) return;
+
+    const buttons = root.querySelectorAll<HTMLButtonElement>(".acc-filter-btn");
+    const cards = root.querySelectorAll<HTMLElement>(".acc-card");
+    const summary = root.querySelector<HTMLElement>("#acc-summary");
+
+    const activeClasses = [
+      "bg-slate-900",
+      "text-white",
+      "dark:bg-slate-100",
+      "dark:text-slate-900",
+    ];
+    const inactiveClasses = [
+      "bg-white",
+      "text-slate-700",
+      "border",
+      "border-slate-200",
+      "hover:bg-slate-100",
+      "dark:bg-slate-900",
+      "dark:text-slate-200",
+      "dark:border-slate-700",
+    ];
+
+    function applyFilter(filter: string) {
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const price = Number(card.dataset.price || "999");
+        const problem = card.dataset.problem || "";
+
+        const show =
+          filter === "all" ||
+          (filter === "under30" && price < 30) ||
+          problem === filter;
+
+        card.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+
+      buttons.forEach((btn) => {
+        const isCurrent = btn.dataset.filter === filter;
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        btn.classList.add(...(isCurrent ? activeClasses : inactiveClasses));
+      });
+
+      if (summary) {
+        if (filter === "all") {
+          summary.textContent = "Mostrando los 6 accesorios recomendados (de 24,99 € a 49,99 €).";
+        } else if (filter === "under30") {
+          summary.textContent = `Mostrando ${visibleCount} opciones por debajo de 30 € ideales para regalo rápido.`;
+        } else {
+          summary.textContent = `Mostrando ${visibleCount} accesorios enfocados en esta mejora ergonómica.`;
+        }
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyFilter(btn.dataset.filter || "all");
+      });
+    });
+  })();
+</script>

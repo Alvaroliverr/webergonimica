@@ -109,8 +109,12 @@ const sub = [brand, badge].filter(Boolean).join(" · ");
     </div>
 
     <p class="vb-note">{priceNote}</p>
-    <a class="btn vb-cta" href={amazonUrl} target="_blank" rel="sponsored nofollow">
-      Consultar disponibilidad en Amazon
+    <a class="btn vb-cta" href={amazonUrl} target="_blank" rel="sponsored nofollow noopener">
+      {onSale && price
+        ? `Ver oferta en Amazon (${price}${saleBadge ? ` · ${saleBadge}` : ""})`
+        : price
+          ? `Ver precio actual en Amazon (${price})`
+          : "Consultar disponibilidad en Amazon"}
     </a>
   </div>
 </section>

@@ -158,11 +158,23 @@ const jsonLd = {
   datePublished: "2026-09-01",
   dateModified: todayIso,
 };
+const seoOverrides: Record<string, { title: string; description: string }> = {
+  "protoarc-ec200": {
+    title: "ProtoArc EC200 Opiniones [2026]: Asiento Deslizante, Pros y Precio",
+    description: `Análisis real de la ProtoArc EC200 (${product.precio_aproximado}): asiento deslizante con espuma 55D, ${product.valoracion_amazon}/5 en ${product.num_opiniones} opiniones y frente a SIHOO M18.`,
+  },
+};
+
+const activeSeo = seoOverrides[product.id];
+const pageTitle = activeSeo?.title ?? `${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`;
+const pageDescription =
+  activeSeo?.description ??
+  `${product.nombre}: opiniones reales, análisis de ergonomía, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`;
 ---
 
 <Layout
-  title={`${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`}
-  description={`${product.nombre}: opiniones reales, análisis de ergonomía, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`}
+  title={pageTitle}
+  description={pageDescription}
   ogImage={product.imagen}
 >
   <Fragment slot="head">
