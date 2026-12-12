@@ -110,8 +110,8 @@
       "marca": "HOLLUDLE",
       "asin": "B0BLNHPM3P",
       "imagen": "https://m.media-amazon.com/images/I/71Gt43giOPL._AC_SL1500_.jpg",
-      "precio_aproximado": "189,99 €",
-      "precio_raw": "189.99",
+      "precio_aproximado": "209,99 €",
+      "precio_raw": "209.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0BLNHPM3P?tag=eldeskops-21",
       "insignia": "Asiento Regulable",
       "capacidad_carga": "N/D",
@@ -142,9 +142,7 @@
           "respuesta": "Según la ficha, se mueven de izquierda a derecha, arriba y abajo, adelante y atrás, y giran 15°."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "209,99 €",
-      "badge_oferta": "-10%"
+      "en_oferta": false
     },
     {
       "id": "ticova-respaldo-alto",
@@ -968,8 +966,8 @@
       "marca": "Acer",
       "asin": "B0DM67XBD3",
       "imagen": "https://m.media-amazon.com/images/I/71ZbOtqLveL._AC_SL1500_.jpg",
-      "precio_aproximado": "87,40 €",
-      "precio_raw": "87.40",
+      "precio_aproximado": "89,90 €",
+      "precio_raw": "89.90",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DM67XBD3?tag=eldeskops-21",
       "insignia": "Panel IPS 120Hz",
       "capacidad_carga": "27\" IPS · 1920×1080",
@@ -1002,7 +1000,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "99,90 €",
-      "badge_oferta": "-13%"
+      "badge_oferta": "-10%"
     },
     {
       "id": "lenovo-l27-4c",
@@ -1313,8 +1311,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "175,31 €",
-      "precio_raw": "175.31",
+      "precio_aproximado": "224,61 €",
+      "precio_raw": "224.61",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
@@ -1345,9 +1343,7 @@
           "respuesta": "Sí, notablemente: puedes ver más líneas de código y más ventanas simultáneas sin reducir el tamaño de fuente, lo que reduce el scroll y el cambio de contexto."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "195,82 €",
-      "badge_oferta": "-10%"
+      "en_oferta": false
     }
   ]
 }
