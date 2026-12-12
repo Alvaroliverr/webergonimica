@@ -120,7 +120,7 @@ const jsonLd = {
 
   <!-- 1. Portada: campo oscuro y una tira iluminada -->
   <section class="hero" aria-labelledby="titulo">
-    <h1 id="titulo" data-reveal>Sillas ergonómicas, escritorios elevables y monitores para teletrabajo</h1>
+    <h1 id="titulo" data-reveal>Mejores sillas ergonómicas, escritorios elevables y monitores [Guía 2026]</h1>
 
     <div class="strip-wrap">
       <div class="strip no-scrollbar" data-strip tabindex="0" role="group" aria-label="Productos mejor puntuados. Desliza hacia los lados.">
@@ -208,7 +208,7 @@ const jsonLd = {
       <div class="run">
         <div class="run-head">
           <h3>{r.name}</h3>
-          <a href={r.href}>Ver comparativa →</a>
+          <a href={r.href}>Ver comparativa de {r.name.toLowerCase()} →</a>
         </div>
         <ContactStrip products={r.products} />
       </div>
@@ -224,12 +224,12 @@ const jsonLd = {
           <p class="group-name">{g.group}</p>
           <ul>
             {g.items.map((it) => (
-              <li>
-                <a href={it.href}>
-                  <img src={g.img} alt="" width="16" height="16" loading="lazy" />
+              <li class="flex items-center gap-2.5 min-h-[38px]">
+                <a href={it.href} class="min-w-0 flex-1">
+                  <img src={g.img} alt={`Guía: ${it.title}`} width="16" height="16" loading="lazy" />
                   <span class="t">{it.title}</span>
-                  <span class="v">{it.value}</span>
                 </a>
+                <span class="v shrink-0">{it.value}</span>
               </li>
             ))}
           </ul>

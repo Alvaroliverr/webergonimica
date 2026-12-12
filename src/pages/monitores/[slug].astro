@@ -168,11 +168,27 @@ const jsonLd = {
   datePublished: "2026-09-01",
   dateModified: todayIso,
 };
+const seoOverrides: Record<string, { title: string; description: string }> = {
+  "ergosolid-f80-brazo": {
+    title: "ErgoSolid F80 Opiniones [2026]: Brazo VESA con Pistón de Gas y Precio",
+    description: `Análisis del brazo de monitor ErgoSolid F80 (${product.precio_aproximado}): compatibilidad VESA 75/100 (17-32"), ${product.valoracion_amazon}/5 en ${product.num_opiniones} opiniones, pros y montaje.`,
+  },
+  "koorui-e2711f": {
+    title: "KOORUI E2711F Opiniones [2026]: ¿Es Buena Marca de Monitores?",
+    description: `Opiniones reales del monitor KOORUI E2711F de 27" (${product.precio_aproximado}): panel IPS 100Hz, ${product.valoracion_amazon}/5 en ${product.num_opiniones} valoraciones, pros y alternativas.`,
+  },
+};
+
+const activeSeo = seoOverrides[product.id];
+const pageTitle = activeSeo?.title ?? `${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`;
+const pageDescription =
+  activeSeo?.description ??
+  `${product.nombre}: opiniones reales, nitidez para leer código, ergonomía visual y precio (${product.precio_aproximado}). ¿Vale la pena?`;
 ---
 
 <Layout
-  title={`${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`}
-  description={`${product.nombre}: opiniones reales, nitidez para leer código, ergonomía visual y precio (${product.precio_aproximado}). ¿Vale la pena?`}
+  title={pageTitle}
+  description={pageDescription}
   ogImage={product.imagen}
 >
   <Fragment slot="head">

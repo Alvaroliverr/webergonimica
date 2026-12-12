@@ -9,6 +9,7 @@ import KeyTakeaways from "../../components/KeyTakeaways.astro";
 import { getProductsByCategory } from "../../data/products";
 
 const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
 const topPicks = getProductsByCategory("sillas-ergonomicas")
   .sort((a, b) => b.puntuacion_setuppro - a.puntuacion_setuppro)
@@ -30,6 +31,10 @@ const faqs = [
   {
     question: "¿Es mejor reposabrazos 3D/4D o reposabrazos abatibles a 90°?",
     answer: "Depende de tu prioridad: los reposabrazos 3D o 4D (como en la Ticova o Sihoo) son superiores para ergonomía postural continuada porque alinean los codos con el teclado sin tensar los hombros. Por contra, los reposabrazos abatibles a 90° (como en la naspaluro o Yaheetech) son la mejor solución para habitaciones y despachos pequeños, ya que se levantan para deslizar la silla por completo debajo del escritorio y ahorrar espacio.",
+  },
+  {
+    question: "¿A qué altura debe estar una silla de escritorio ergonómica?",
+    answer: "Con los pies apoyados por completo en el suelo, los muslos deben quedar paralelos al suelo o ligeramente inclinados hacia abajo (rodillas en ángulo de 90° a 100°). En términos numéricos, el asiento suele ajustarse entre 41 cm (estaturas ~1,60 m) y 52 cm (~1,90 m). Si no llegas al suelo al alinear los codos con la mesa, añade un reposapiés.",
   },
   {
     question: "¿Qué medidas debe tener una silla ergonómica?",
@@ -63,8 +68,8 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
 ---
 
 <Layout
-  title="Cómo elegir una silla ergonómica: guía práctica"
-  description="Los 5 puntos clave para elegir silla ergonómica según tu altura, horas de trabajo y presupuesto. Con ejemplos reales de producto."
+  title="Cómo Elegir Silla Ergonómica [2026]: Altura, Medidas y Soporte Lumbar"
+  description="¿A qué altura debe estar una silla de escritorio? Guía 2026 con tabla de medidas por estatura (40-54 cm), soporte lumbar y qué silla ergonómica elegir sin dolor."
   ogImage={topPicks[0].imagen}
 >
   <Fragment slot="head">
@@ -139,11 +144,31 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
       </section>
 
       <section>
-        <h2 class="mb-4">Qué medidas debe tener una silla ergonómica</h2>
+        <h2 class="mb-4">¿A qué altura debe estar una silla de escritorio? (Tabla de medidas)</h2>
         <p class="leading-relaxed mb-4">
-          Estos valores son orientativos y varían según tu altura y el fabricante. Úsalos para
-          comparar con la ficha técnica antes de comprar:
+          Una de las dudas más repetidas al ajustar o comprar silla es la altura exacta del asiento.
+          La regla práctica: pies apoyados planos en el suelo y rodillas formando entre <strong>90° y 100°</strong>.
+          Estos valores orientativos te ayudan a comparar la carrera del pistón antes de comprar o usar nuestra{" "}
+          <a href="/calculadora-ergonomica/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">calculadora ergonómica</a>:
         </p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 mb-6">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+              <tr>
+                <th class="p-3 font-semibold">Tu estatura</th>
+                <th class="p-3 font-semibold">Altura de asiento recomendada</th>
+                <th class="p-3 font-semibold">Altura de mesa ideal (sentado)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900/50">
+              <tr><td class="p-3 font-medium">1,55 – 1,65 m</td><td class="p-3 font-metric">41 – 44 cm</td><td class="p-3 font-metric">64 – 68 cm (o usar reposapiés)</td></tr>
+              <tr><td class="p-3 font-medium">1,66 – 1,75 m</td><td class="p-3 font-metric">44 – 47 cm</td><td class="p-3 font-metric">69 – 73 cm</td></tr>
+              <tr><td class="p-3 font-medium">1,76 – 1,85 m</td><td class="p-3 font-metric">47 – 50 cm</td><td class="p-3 font-metric">73 – 76 cm</td></tr>
+              <tr><td class="p-3 font-medium">Más de 1,85 m</td><td class="p-3 font-metric">50 – 54 cm</td><td class="p-3 font-metric">76 – 80 cm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="text-lg font-semibold mb-3">Otras medidas clave de la silla ergonómica</h3>
         <ul class="list-disc pl-5 space-y-2 leading-relaxed mb-4">
           <li><strong>Altura del asiento:</strong> regulable en un rango aproximado de 40 a 52 cm, para que los pies queden apoyados y las rodillas a 90-100°.</li>
           <li><strong>Anchura del asiento:</strong> en torno a 40-50 cm. Si eres corpulento, mira modelos con asiento ancho.</li>
@@ -184,8 +209,7 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
         name="Equipo ElDeskOps"
         role="Redacción · Análisis de producto"
         bio="Esta guía se elabora contrastando especificaciones técnicas del fabricante, valoraciones verificadas de compradores reales en Amazon y criterios ergonómicos estándar (ángulos de rodilla y codo, soporte lumbar)."
-        avatarSrc="https://placehold.co/112x112/e2e8f0/475569?text=SP"
-        updatedAt="9 de octubre de 2026"
+        updatedAt={todayEs}
       />
     </article>
   </div>
