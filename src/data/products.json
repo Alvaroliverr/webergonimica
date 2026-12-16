@@ -657,8 +657,8 @@
       "marca": "ErGear",
       "asin": "B0D9MGDDHD",
       "imagen": "https://m.media-amazon.com/images/I/61lAmcbUAjL._AC_SL1500_.jpg",
-      "precio_aproximado": "94,99 €",
-      "precio_raw": "94.99",
+      "precio_aproximado": "99,99 €",
+      "precio_raw": "99.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0D9MGDDHD?tag=eldeskops-21",
       "insignia": "Equilibrada",
       "capacidad_carga": "N/D",
@@ -700,7 +700,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "151,99 €",
-      "badge_oferta": "-38%"
+      "badge_oferta": "-34%"
     },
     {
       "id": "vasagle-100x60",
@@ -1140,8 +1140,8 @@
       "marca": "AOC",
       "asin": "B0FKGY4XLH",
       "imagen": "https://m.media-amazon.com/images/I/71qUakaUMxL._AC_SL1500_.jpg",
-      "precio_aproximado": "90,08 €",
-      "precio_raw": "90.08",
+      "precio_aproximado": "98,99 €",
+      "precio_raw": "98.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0FKGY4XLH?tag=eldeskops-21",
       "insignia": "Mejor Valorado",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1174,7 +1174,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "106,00 €",
-      "badge_oferta": "-15%"
+      "badge_oferta": "-7%"
     },
     {
       "id": "ergosolid-f80-brazo",
