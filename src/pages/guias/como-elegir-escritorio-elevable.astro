@@ -41,7 +41,7 @@ const jsonLd = {
   author: {
     "@type": "Organization",
     name: "ElDeskOps",
-    url: "https://www.eldeskops.com/sobre-nosotros",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
   },
   publisher: {
     "@type": "Organization",
@@ -65,7 +65,7 @@ const __strip = [...__byCat("escritorios-elevables")].sort((a, b) => b.puntuacio
 
   <div class="doc">
     <nav>
-      <Breadcrumbs items={[{ label: "Guías", href: "/guias" }, { label: "Cómo elegir un escritorio elevable", href: "/guias/como-elegir-escritorio-elevable" }]} />
+      <Breadcrumbs items={[{ label: "Guías", href: "/guias/" }, { label: "Cómo elegir un escritorio elevable", href: "/guias/como-elegir-escritorio-elevable/" }]} />
     </nav>
 
     <article class="space-y-10">
@@ -127,7 +127,7 @@ const __strip = [...__byCat("escritorios-elevables")].sort((a, b) => b.puntuacio
         <div class="grid sm:grid-cols-3 gap-4">
           {topPicks.map((p) => (
             <a
-              href={`/escritorios-elevables/${p.id}`}
+              href={`/escritorios-elevables/${p.id}/`}
               class="bg-slate-50 dark:bg-slate-800 p-4 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors duration-150"
             >
               <img src={p.imagen} alt={p.nombre} class="h-24 w-full object-contain bg-slate-50 dark:bg-slate-900 rounded-lg mb-3" loading="lazy" />
@@ -137,7 +137,7 @@ const __strip = [...__byCat("escritorios-elevables")].sort((a, b) => b.puntuacio
             </a>
           ))}
         </div>
-        <a href="/escritorios-elevables" class="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-brand-600 dark:text-cyan-400 hover:underline">
+        <a href="/escritorios-elevables/" class="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-brand-600 dark:text-cyan-400 hover:underline">
           Ver la comparativa completa de los 10 mejores →
         </a>
       </section>

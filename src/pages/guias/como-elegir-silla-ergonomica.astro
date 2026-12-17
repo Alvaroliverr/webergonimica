@@ -54,7 +54,7 @@ const jsonLd = {
   author: {
     "@type": "Organization",
     name: "ElDeskOps",
-    url: "https://www.eldeskops.com/sobre-nosotros",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
   },
   publisher: {
     "@type": "Organization",
@@ -78,7 +78,7 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
 
   <div class="doc">
     <nav>
-      <Breadcrumbs items={[{ label: "Guías", href: "/guias" }, { label: "Cómo elegir una silla ergonómica", href: "/guias/como-elegir-silla-ergonomica" }]} />
+      <Breadcrumbs items={[{ label: "Guías", href: "/guias/" }, { label: "Cómo elegir una silla ergonómica", href: "/guias/como-elegir-silla-ergonomica/" }]} />
     </nav>
 
     <article class="space-y-10">
@@ -118,14 +118,14 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
           Con los pies apoyados en el suelo, las rodillas deben quedar a 90-100°. Revisa el rango de
           altura del asiento en la ficha técnica (normalmente entre 42 y 54 cm) — si mides menos de
           1,65 m o más de 1,85 m, este dato es más importante que cualquier otra característica
-          (si eres alto, mira la <a href="/guias/silla-ergonomica-personas-altas" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de sillas para personas altas</a>).
+          (si eres alto, mira la <a href="/guias/silla-ergonomica-personas-altas/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de sillas para personas altas</a>).
         </p>
 
         <h2 class="mb-4">3. Reposabrazos ajustables en altura y anchura (o abatibles para espacios pequeños)</h2>
         <p class="leading-relaxed mb-6">
           Los codos deben formar un ángulo de 90-110° respecto al teclado. Reposabrazos fijos rara vez
           encajan con la altura de tu escritorio; los ajustables en varias direcciones (2D, 3D o 4D)
-          se adaptan a tu postura para relajar trapecios y cuello. Si tu prioridad es ahorrar espacio en una habitación o despacho reducido, busca <strong>reposabrazos abatibles a 90°</strong> (como en la <a href="/sillas-ergonomicas/naspaluro-gris" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">naspaluro</a> o la <a href="/sillas-ergonomicas/yaheetech-ergonomica" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">Yaheetech</a>): podrás levantarlos hacia arriba y esconder la silla por completo bajo el tablero al terminar el día.
+          se adaptan a tu postura para relajar trapecios y cuello. Si tu prioridad es ahorrar espacio en una habitación o despacho reducido, busca <strong>reposabrazos abatibles a 90°</strong> (como en la <a href="/sillas-ergonomicas/naspaluro-gris/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">naspaluro</a> o la <a href="/sillas-ergonomicas/yaheetech-ergonomica/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">Yaheetech</a>): podrás levantarlos hacia arriba y esconder la silla por completo bajo el tablero al terminar el día.
         </p>
 
         <h2 class="mb-4">4. Material transpirable si programas muchas horas</h2>
@@ -139,7 +139,7 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
         <p class="leading-relaxed">
           Revisa siempre el límite de peso del fabricante y no lo fuerces al límite de forma sostenida
           — una silla que soporta justo tu peso se degrada antes que una con margen de sobra. Si
-          pesas 100 kg o más, mira la <a href="/guias/silla-ergonomica-para-100-kg" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de sillas con 150 kg de capacidad</a>.
+          pesas 100 kg o más, mira la <a href="/guias/silla-ergonomica-para-100-kg/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de sillas con 150 kg de capacidad</a>.
         </p>
       </section>
 
@@ -188,7 +188,7 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
         <div class="grid sm:grid-cols-3 gap-4">
           {topPicks.map((p) => (
             <a
-              href={`/sillas-ergonomicas/${p.id}`}
+              href={`/sillas-ergonomicas/${p.id}/`}
               class="bg-slate-50 dark:bg-slate-800 p-4 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors duration-150"
             >
               <img src={p.imagen} alt={p.nombre} class="h-24 w-full object-contain bg-slate-50 dark:bg-slate-900 rounded-lg mb-3" loading="lazy" />
@@ -198,7 +198,7 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
             </a>
           ))}
         </div>
-        <a href="/sillas-ergonomicas" class="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-brand-600 dark:text-cyan-400 hover:underline">
+        <a href="/sillas-ergonomicas/" class="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-brand-600 dark:text-cyan-400 hover:underline">
           Ver la comparativa completa de las 10 mejores →
         </a>
       </section>

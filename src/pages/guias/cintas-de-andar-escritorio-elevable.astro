@@ -150,7 +150,7 @@ const jsonLd = {
   author: {
     "@type": "Organization",
     name: "ElDeskOps",
-    url: "https://www.eldeskops.com/sobre-nosotros",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
   },
   publisher: {
     "@type": "Organization",
@@ -175,8 +175,8 @@ const jsonLd = {
     <nav>
       <Breadcrumbs
         items={[
-          { label: "Guías", href: "/guias" },
-          { label: "Cintas de andar para escritorio", href: "/guias/cintas-de-andar-escritorio-elevable" },
+          { label: "Guías", href: "/guias/" },
+          { label: "Cintas de andar para escritorio", href: "/guias/cintas-de-andar-escritorio-elevable/" },
         ]}
       />
     </nav>
@@ -190,7 +190,7 @@ const jsonLd = {
       </h1>
       <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
         Pasar 8 horas en casa frente al ordenador pasa factura incluso con buena silla. Combinar tu
-        <a href="/escritorios-elevables" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">mesa elevable</a>
+        <a href="/escritorios-elevables/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">mesa elevable</a>
         con una <strong>cinta de andar bajo escritorio (walking pad)</strong> te permite sumar entre 6.000 y 10.000 pasos al día mientras revisas correo, lees documentación o asistes a reuniones.
       </p>
     </header>
@@ -459,12 +459,12 @@ const jsonLd = {
                 <div>
                   <span class="text-[11px] font-semibold text-sky-600 dark:text-cyan-400">{d.ajuste}</span>
                   <h4 class="font-bold text-sm text-slate-900 dark:text-slate-50 mt-0.5">
-                    <a href={`/escritorios-elevables/${d.id}`} class="hover:underline">{d.nombre}</a>
+                    <a href={`/escritorios-elevables/${d.id}/`} class="hover:underline">{d.nombre}</a>
                   </h4>
                   <p class="text-xs text-slate-500 mt-1">Valoración {d.valoracion_amazon}/5 · {d.precio_aproximado}</p>
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <a href={`/escritorios-elevables/${d.id}`} class="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:underline">
+                  <a href={`/escritorios-elevables/${d.id}/`} class="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:underline">
                     Ver análisis
                   </a>
                   <a href={d.amazon_affiliate_link} target="_blank" rel="sponsored nofollow" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">

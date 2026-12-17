@@ -7,9 +7,9 @@ import DecisionHub from "../components/DecisionHub.astro";
 import DealsOfTheDay from "../components/DealsOfTheDay.astro";
 
 const cats = [
-  { id: "sillas-ergonomicas", name: "Sillas ergonómicas", short: "Sillas", href: "/sillas-ergonomicas" },
-  { id: "escritorios-elevables", name: "Escritorios elevables", short: "Escritorios", href: "/escritorios-elevables" },
-  { id: "monitores", name: "Monitores y accesorios", short: "Monitores", href: "/monitores" },
+  { id: "sillas-ergonomicas", name: "Sillas ergonómicas", short: "Sillas", href: "/sillas-ergonomicas/" },
+  { id: "escritorios-elevables", name: "Escritorios elevables", short: "Escritorios", href: "/escritorios-elevables/" },
+  { id: "monitores", name: "Monitores y accesorios", short: "Monitores", href: "/monitores/" },
 ];
 
 const all = getAllProducts();
@@ -47,38 +47,38 @@ const stats = [
 
 const guides = [
   { group: "Destacado", cat: "sillas-ergonomicas", items: [
-    { title: "Ofertas Navidad y Post-Black Friday 2026", href: "/guias/black-friday-setups-ergonomia", value: "diciembre" },
-    { title: "Calculadora de setup ergonómico", href: "/calculadora-ergonomica", value: "interactiva" },
-    { title: "SIHOO M18 vs Ticova: comparativa 1 vs 1", href: "/guias/sihoo-m18-vs-ticova-respaldo-alto", value: "cara a cara" },
-    { title: "Silla ergonómica vs silla gaming", href: "/guias/silla-ergonomica-vs-silla-gaming", value: "comparativa" },
+    { title: "Ofertas Navidad y Post-Black Friday 2026", href: "/guias/black-friday-setups-ergonomia/", value: "diciembre" },
+    { title: "Calculadora de setup ergonómico", href: "/calculadora-ergonomica/", value: "interactiva" },
+    { title: "SIHOO M18 vs Ticova: comparativa 1 vs 1", href: "/guias/sihoo-m18-vs-ticova-respaldo-alto/", value: "cara a cara" },
+    { title: "Silla ergonómica vs silla gaming", href: "/guias/silla-ergonomica-vs-silla-gaming/", value: "comparativa" },
   ]},
   { group: "Sillas", cat: "sillas-ergonomicas", items: [
-    { title: "Alternativas baratas a Herman Miller", href: "/guias/alternativas-baratas-herman-miller", value: "menos de 250 €" },
-    { title: "ProtoArc EC200 vs SIHOO M18: comparativa", href: "/guias/protoarc-ec200-vs-sihoo-m18", value: "cara a cara" },
-    { title: "SIHOO M18 vs Hbada P5: comparativa", href: "/guias/sihoo-m18-vs-hbada-p5", value: "cara a cara" },
-    { title: "Amazon Basics vs naspaluro: cara a cara", href: "/guias/amazon-basics-vs-naspaluro", value: `desde ${minChairFloor} €` },
-    { title: "Cómo elegir una silla ergonómica", href: "/guias/como-elegir-silla-ergonomica", value: "5 criterios" },
-    { title: "Las 5 mejores sillas ergonómicas baratas", href: "/guias/sillas-ergonomicas-baratas", value: `desde ${minChairFloor} €` },
-    { title: "Silla ergonómica para 100 kg o más", href: "/guias/silla-ergonomica-para-100-kg", value: "150 kg de carga" },
-    { title: "Silla ergonómica para personas altas", href: "/guias/silla-ergonomica-personas-altas", value: "más de 1,85 m" },
+    { title: "Alternativas baratas a Herman Miller", href: "/guias/alternativas-baratas-herman-miller/", value: "menos de 250 €" },
+    { title: "ProtoArc EC200 vs SIHOO M18: comparativa", href: "/guias/protoarc-ec200-vs-sihoo-m18/", value: "cara a cara" },
+    { title: "SIHOO M18 vs Hbada P5: comparativa", href: "/guias/sihoo-m18-vs-hbada-p5/", value: "cara a cara" },
+    { title: "Amazon Basics vs naspaluro: cara a cara", href: "/guias/amazon-basics-vs-naspaluro/", value: `desde ${minChairFloor} €` },
+    { title: "Cómo elegir una silla ergonómica", href: "/guias/como-elegir-silla-ergonomica/", value: "5 criterios" },
+    { title: "Las 5 mejores sillas ergonómicas baratas", href: "/guias/sillas-ergonomicas-baratas/", value: `desde ${minChairFloor} €` },
+    { title: "Silla ergonómica para 100 kg o más", href: "/guias/silla-ergonomica-para-100-kg/", value: "150 kg de carga" },
+    { title: "Silla ergonómica para personas altas", href: "/guias/silla-ergonomica-personas-altas/", value: "más de 1,85 m" },
   ]},
   { group: "Escritorios", cat: "escritorios-elevables", items: [
-    { title: "Cintas de andar para escritorios elevables", href: "/guias/cintas-de-andar-escritorio-elevable", value: "desde 109 €" },
-    { title: "ErGear 120 vs SONGMICS 160: comparativa", href: "/guias/ergear-120-vs-songmics-160", value: "cara a cara" },
-    { title: "Cómo elegir un escritorio elevable", href: "/guias/como-elegir-escritorio-elevable", value: "motor y tablero" },
-    { title: "Escritorio elevable para dos monitores", href: "/guias/escritorio-elevable-dos-monitores", value: "120 a 160 cm" },
-    { title: "Escritorio elevable barato", href: "/guias/escritorio-elevable-barato", value: "menos de 100 €" },
+    { title: "Cintas de andar para escritorios elevables", href: "/guias/cintas-de-andar-escritorio-elevable/", value: "desde 109 €" },
+    { title: "ErGear 120 vs SONGMICS 160: comparativa", href: "/guias/ergear-120-vs-songmics-160/", value: "cara a cara" },
+    { title: "Cómo elegir un escritorio elevable", href: "/guias/como-elegir-escritorio-elevable/", value: "motor y tablero" },
+    { title: "Escritorio elevable para dos monitores", href: "/guias/escritorio-elevable-dos-monitores/", value: "120 a 160 cm" },
+    { title: "Escritorio elevable barato", href: "/guias/escritorio-elevable-barato/", value: "menos de 100 €" },
   ]},
   { group: "Monitores", cat: "monitores", items: [
-    { title: "ASUS VY279HGR vs Lenovo L27-4C: comparativa", href: "/guias/asus-vy279hgr-vs-lenovo-l27-4c", value: "cara a cara" },
-    { title: "Qué monitor elegir para programar", href: "/guias/que-monitor-elegir-para-programar", value: "27 pulgadas" },
-    { title: "Monitor para programar por menos de 100 €", href: "/guias/monitor-para-programar-barato", value: "27 pulgadas IPS" },
-    { title: "Cómo saber si un brazo es compatible (VESA)", href: "/guias/brazo-monitor-vesa-compatible", value: "75×75 y 100×100" },
+    { title: "ASUS VY279HGR vs Lenovo L27-4C: comparativa", href: "/guias/asus-vy279hgr-vs-lenovo-l27-4c/", value: "cara a cara" },
+    { title: "Qué monitor elegir para programar", href: "/guias/que-monitor-elegir-para-programar/", value: "27 pulgadas" },
+    { title: "Monitor para programar por menos de 100 €", href: "/guias/monitor-para-programar-barato/", value: "27 pulgadas IPS" },
+    { title: "Cómo saber si un brazo es compatible (VESA)", href: "/guias/brazo-monitor-vesa-compatible/", value: "75×75 y 100×100" },
   ]},
   { group: "Setup", cat: "monitores", items: [
-    { title: "Accesorios y regalos ergonómicos (< 60 €)", href: "/guias/accesorios-ergonomicos-menos-60-euros", value: "desde 24 €" },
-    { title: "Setup para programar por presupuesto", href: "/guias/setup-programador-por-presupuesto", value: "desde 250 €" },
-    { title: "Setup híbrido para desarrollo (Godot y Python)", href: "/guias/setup-godot-python", value: "disposición" },
+    { title: "Accesorios y regalos ergonómicos (< 60 €)", href: "/guias/accesorios-ergonomicos-menos-60-euros/", value: "desde 24 €" },
+    { title: "Setup para programar por presupuesto", href: "/guias/setup-programador-por-presupuesto/", value: "desde 250 €" },
+    { title: "Setup híbrido para desarrollo (Godot y Python)", href: "/guias/setup-godot-python/", value: "disposición" },
   ]},
 ].map((g) => ({ ...g, img: resizeAmazonImage(getProductsByCategory(g.cat)[0].imagen, 100) }));
 
@@ -94,7 +94,7 @@ const jsonLd = {
       url: "https://www.eldeskops.com/",
       logo: "https://www.eldeskops.com/favicon.svg",
       description: "Comparativas de sillas ergonómicas, escritorios elevables y monitores para teletrabajo y programadores, con datos públicos de Amazon.es.",
-      publishingPrinciples: "https://www.eldeskops.com/sobre-nosotros#metodologia",
+      publishingPrinciples: "https://www.eldeskops.com/sobre-nosotros/#metodologia",
       knowsAbout: ["Ergonomía de oficina", "Sillas ergonómicas", "Escritorios elevables", "Monitores de productividad", "Salud postural"],
     },
     {
@@ -126,7 +126,7 @@ const jsonLd = {
       <div class="strip no-scrollbar" data-strip tabindex="0" role="group" aria-label="Productos mejor puntuados. Desliza hacia los lados.">
         {strip.map((p, i) => (
           <a
-            href={`/${p.categoria}/${p.id}`}
+            href={`/${p.categoria}/${p.id}/`}
             class={`frame${i === 0 ? " is-lit" : ""}`}
             data-title={`${p.nombre} · ${p.precio_aproximado} · puntuación ${p.puntuacion_setuppro.toFixed(1)}`}
           >
@@ -152,7 +152,7 @@ const jsonLd = {
   <!-- Banner Ofertas Diciembre & Calculadora -->
   <div class="px-[var(--margin)] max-w-[1600px] mx-auto my-6 grid sm:grid-cols-2 gap-4">
     <a
-      href="/guias/black-friday-setups-ergonomia"
+      href="/guias/black-friday-setups-ergonomia/"
       class="flex items-center justify-between p-5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-slate-900 dark:text-slate-50 hover:bg-amber-500/15 transition-colors duration-150"
     >
       <div>
@@ -166,7 +166,7 @@ const jsonLd = {
     </a>
 
     <a
-      href="/calculadora-ergonomica"
+      href="/calculadora-ergonomica/"
       class="flex items-center justify-between p-5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-slate-900 dark:text-slate-50 hover:bg-sky-500/15 transition-colors duration-150"
     >
       <div>
@@ -261,7 +261,7 @@ const jsonLd = {
     <aside class="facts" data-reveal>
       <p><span>Fuente</span>Amazon.es</p>
       <p><span>Datos</span>precio, nota, opiniones y especificaciones</p>
-      <p><span>Escríbenos</span><a href="/contacto">Contacto</a></p>
+      <p><span>Escríbenos</span><a href="/contacto/">Contacto</a></p>
     </aside>
     <div class="about-text">
       <p class="lead" data-reveal style="--i:1">
@@ -272,7 +272,7 @@ const jsonLd = {
       <p class="soft-p" data-reveal style="--i:2">
         Si compras con nuestros enlaces recibimos una comisión sin coste para ti. No cambia el orden de
         las comparativas ni las puntuaciones, y no aceptamos pagos de marcas. El método completo está{" "}
-        <a href="/sobre-nosotros">Sobre nosotros</a>.
+        <a href="/sobre-nosotros/">Sobre nosotros</a>.
       </p>
     </div>
   </section>

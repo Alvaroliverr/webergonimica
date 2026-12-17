@@ -39,7 +39,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: "Calculadora de Setup Ergonómico ElDeskOps",
-  url: "https://www.eldeskops.com/calculadora-ergonomica",
+  url: "https://www.eldeskops.com/calculadora-ergonomica/",
   description: "Calcula al instante la altura ideal de tu escritorio sentado y de pie, altura del asiento de la silla y distancia al monitor según tu estatura.",
   applicationCategory: "HealthApplication",
   operatingSystem: "All",
@@ -67,8 +67,8 @@ const jsonLd = {
     <nav>
       <Breadcrumbs
         items={[
-          { label: "Herramientas", href: "/guias" },
-          { label: "Calculadora Ergonómica", href: "/calculadora-ergonomica" },
+          { label: "Herramientas", href: "/guias/" },
+          { label: "Calculadora Ergonómica", href: "/calculadora-ergonomica/" },
         ]}
       />
     </nav>
@@ -209,7 +209,7 @@ const jsonLd = {
       <div class="flex flex-col sm:flex-row gap-4 pt-2">
         <a
           id="cta-desk-link"
-          href="/escritorios-elevables"
+          href="/escritorios-elevables/"
           class="flex-1 flex items-center justify-between p-4 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-colors duration-150"
         >
           <div>
@@ -220,7 +220,7 @@ const jsonLd = {
         </a>
         <a
           id="cta-chair-link"
-          href="/sillas-ergonomicas"
+          href="/sillas-ergonomicas/"
           class="flex-1 flex items-center justify-between p-4 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-colors duration-150"
         >
           <div>
@@ -357,24 +357,24 @@ const jsonLd = {
 
       if (ctaChairLink && ctaChairTitle && ctaChairDesc) {
         if (heightCm >= 183) {
-          ctaChairLink.href = "/guias/silla-ergonomica-personas-altas";
+          ctaChairLink.href = "/guias/silla-ergonomica-personas-altas/";
           ctaChairTitle.textContent = "Sillas recomendadas para personas altas (>1,83 m)";
           ctaChairDesc.textContent = "Modelos con respaldo alto y reposacabezas extendido";
         } else {
-          ctaChairLink.href = "/sillas-ergonomicas";
+          ctaChairLink.href = "/sillas-ergonomicas/";
           ctaChairTitle.innerHTML = 'Sillas con ajuste a <span id="cta-chair-val">' + chair + '</span> cm';
           ctaChairDesc.textContent = "Ver sillas con pistón de gas y soporte lumbar";
         }
       }
 
       if (shareWa) {
-        const msg = `Mis medidas ergonómicas recomendadas (${heightCm} cm):\n- Silla: ${chair} cm\n- Mesa sentado: ${sit} cm\n- Mesa de pie: ${stand} cm\n- Monitor: ${screen} cm\nCalcula las tuyas en: https://www.eldeskops.com/calculadora-ergonomica`;
+        const msg = `Mis medidas ergonómicas recomendadas (${heightCm} cm):\n- Silla: ${chair} cm\n- Mesa sentado: ${sit} cm\n- Mesa de pie: ${stand} cm\n- Monitor: ${screen} cm\nCalcula las tuyas en: https://www.eldeskops.com/calculadora-ergonomica/`;
         shareWa.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
       }
     }
 
     copyBtn?.addEventListener("click", async () => {
-      const textToCopy = `Setup ergonómico recomendado para ${currentMetrics.height} cm de estatura:\n• Asiento de silla: ${currentMetrics.chair} cm\n• Escritorio sentado: ${currentMetrics.sit} cm\n• Escritorio de pie: ${currentMetrics.stand} cm\n• Distancia al monitor: ${currentMetrics.screen} cm\nCalculado en https://www.eldeskops.com/calculadora-ergonomica`;
+      const textToCopy = `Setup ergonómico recomendado para ${currentMetrics.height} cm de estatura:\n• Asiento de silla: ${currentMetrics.chair} cm\n• Escritorio sentado: ${currentMetrics.sit} cm\n• Escritorio de pie: ${currentMetrics.stand} cm\n• Distancia al monitor: ${currentMetrics.screen} cm\nCalculado en https://www.eldeskops.com/calculadora-ergonomica/`;
       try {
         await navigator.clipboard.writeText(textToCopy);
         if (copyText) copyText.textContent = "Copiado al portapapeles";

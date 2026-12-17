@@ -32,52 +32,52 @@ const guideBanners: Record<string, { title: string; desc: string; href: string }
   "asus-vy279hgr": {
     title: "¿ASUS VY279HGR o Lenovo L27-4C? Comparativa 1 vs 1",
     desc: "Comparamos Eye Care Plus (120Hz) frente a los 144Hz FreeSync de Lenovo por debajo de 100 €.",
-    href: "/guias/asus-vy279hgr-vs-lenovo-l27-4c",
+    href: "/guias/asus-vy279hgr-vs-lenovo-l27-4c/",
   },
   "philips-27e1n1100a": {
     title: "Monitores de 27\" IPS económicos (< 100 €)",
     desc: "Descubre cómo queda este Philips frente a Acer, Lenovo y KOORUI en relación calidad-precio.",
-    href: "/guias/monitor-para-programar-barato",
+    href: "/guias/monitor-para-programar-barato/",
   },
   "acer-ek271gbif": {
     title: "Monitores 27\" IPS baratos para programar",
     desc: "Comparamos paneles 100-120Hz con cuidado ocular por debajo de 100 €.",
-    href: "/guias/monitor-para-programar-barato",
+    href: "/guias/monitor-para-programar-barato/",
   },
   "koorui-e2711f": {
     title: "Monitores baratos de 27 pulgadas",
     desc: "Consulta qué modelos económicos cumplen mejor para texto nítido y código.",
-    href: "/guias/monitor-para-programar-barato",
+    href: "/guias/monitor-para-programar-barato/",
   },
   "aoc-27b36x": {
     title: "Monitores 27\" IPS para programar por menos de 100 €",
     desc: "Compara especificaciones reales de nitidez, refresco y contraste.",
-    href: "/guias/monitor-para-programar-barato",
+    href: "/guias/monitor-para-programar-barato/",
   },
   "lenovo-l27qe": {
     title: "¿Full HD o 2K (QHD) para trabajar con texto?",
     desc: "Te explicamos cuándo compensa el salto a 2560×1440 según tu distancia al monitor.",
-    href: "/guias/que-monitor-elegir-para-programar",
+    href: "/guias/que-monitor-elegir-para-programar/",
   },
   "lenovo-l27-4c": {
     title: "¿Lenovo L27-4C o ASUS VY279HGR? Cara a cara",
     desc: "Analizamos los 144Hz FreeSync frente al confort ocular Eye Care Plus de ASUS.",
-    href: "/guias/asus-vy279hgr-vs-lenovo-l27-4c",
+    href: "/guias/asus-vy279hgr-vs-lenovo-l27-4c/",
   },
   "samsung-s30dg": {
     title: "Guía para elegir monitor de productividad",
     desc: "Qué panel, resolución y tamaño elegir para evitar fatiga visual tras 8 horas.",
-    href: "/guias/que-monitor-elegir-para-programar",
+    href: "/guias/que-monitor-elegir-para-programar/",
   },
   "ergosolid-f80-brazo": {
     title: "¿Es tu monitor compatible con este brazo VESA?",
     desc: "Aprende a medir en 1 minuto si tu pantalla usa anclaje VESA 75×75 o 100×100.",
-    href: "/guias/brazo-monitor-vesa-compatible",
+    href: "/guias/brazo-monitor-vesa-compatible/",
   },
   "bontec-soporte-monitor": {
     title: "¿Es tu monitor compatible con soporte VESA?",
     desc: "Comprueba medidas y peso máximo antes de montar tu brazo o elevador.",
-    href: "/guias/brazo-monitor-vesa-compatible",
+    href: "/guias/brazo-monitor-vesa-compatible/",
   },
 };
 
@@ -158,7 +158,7 @@ const jsonLd = {
   author: {
     "@type": "Organization",
     name: "ElDeskOps",
-    url: "https://www.eldeskops.com/sobre-nosotros",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
   },
   reviewRating: {
     "@type": "Rating",
@@ -199,8 +199,8 @@ const pageDescription =
     <nav>
       <Breadcrumbs
         items={[
-          { label: "Monitores y accesorios", href: "/monitores" },
-          { label: product.nombre, href: `/monitores/${product.id}` },
+          { label: "Monitores y accesorios", href: "/monitores/" },
+          { label: product.nombre, href: `/monitores/${product.id}/` },
         ]}
       />
     </nav>
@@ -255,7 +255,7 @@ const pageDescription =
         <DecisionMatrix productName={product.nombre} buyIf={buyIf} avoidIf={avoidIf} />
       </section>
 
-      <ErgonomicsCalculator deskCategoryUrl="/escritorios-elevables" />
+      <ErgonomicsCalculator deskCategoryUrl="/escritorios-elevables/" />
 
       <section class="wide">
         <h2 class="mb-6">Alternativas a considerar</h2>

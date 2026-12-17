@@ -32,37 +32,37 @@ const guideBanners: Record<string, { title: string; desc: string; href: string }
   "ergear-120x60-blanco": {
     title: "¿ErGear 120×60 o SONGMICS 160×70?",
     desc: "Comparamos tamaño de tablero, espacio para 2 monitores, motor y precio real.",
-    href: "/guias/ergear-120-vs-songmics-160",
+    href: "/guias/ergear-120-vs-songmics-160/",
   },
   "songmics-160x70": {
     title: "¿SONGMICS 160×70 o ErGear 120×60?",
     desc: "Analizamos cuándo merece la pena el gran formato frente al tablero compacto.",
-    href: "/guias/ergear-120-vs-songmics-160",
+    href: "/guias/ergear-120-vs-songmics-160/",
   },
   "ergear-160x80-blanco": {
     title: "¿Buscas el mejor escritorio para dos monitores?",
     desc: "Revisa nuestra guía técnica de dimensiones mínimas para setups multipantalla.",
-    href: "/guias/escritorio-elevable-dos-monitores",
+    href: "/guias/escritorio-elevable-dos-monitores/",
   },
   "huanuo-memoria-altura": {
     title: "Escritorios elevables baratos (< 100 €)",
     desc: "Compara este modelo con el resto de mesas regulables económicas del catálogo.",
-    href: "/guias/escritorio-elevable-barato",
+    href: "/guias/escritorio-elevable-barato/",
   },
   "vasagle-100x60": {
     title: "Escritorios elevables baratos (< 100 €)",
     desc: "Descubre cómo queda frente a los modelos eléctricos con memoria más económicos.",
-    href: "/guias/escritorio-elevable-barato",
+    href: "/guias/escritorio-elevable-barato/",
   },
   "devoko-telescopico": {
     title: "Escritorios elevables baratos (< 100 €)",
     desc: "Compara esta estructura telescópica frente a escritorios completos económicos.",
-    href: "/guias/escritorio-elevable-barato",
+    href: "/guias/escritorio-elevable-barato/",
   },
   "woltu-80x48": {
     title: "Escritorios elevables baratos (< 100 €)",
     desc: "Compara las opciones ultracompactas y económicas disponibles hoy en Amazon.",
-    href: "/guias/escritorio-elevable-barato",
+    href: "/guias/escritorio-elevable-barato/",
   },
 };
 
@@ -143,7 +143,7 @@ const jsonLd = {
   author: {
     "@type": "Organization",
     name: "ElDeskOps",
-    url: "https://www.eldeskops.com/sobre-nosotros",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
   },
   reviewRating: {
     "@type": "Rating",
@@ -184,8 +184,8 @@ const pageDescription =
     <nav>
       <Breadcrumbs
         items={[
-          { label: "Escritorios elevables", href: "/escritorios-elevables" },
-          { label: product.nombre, href: `/escritorios-elevables/${product.id}` },
+          { label: "Escritorios elevables", href: "/escritorios-elevables/" },
+          { label: product.nombre, href: `/escritorios-elevables/${product.id}/` },
         ]}
       />
     </nav>
@@ -240,7 +240,7 @@ const pageDescription =
         <DecisionMatrix productName={product.nombre} buyIf={buyIf} avoidIf={avoidIf} />
       </section>
 
-      <ErgonomicsCalculator deskCategoryUrl="/escritorios-elevables" />
+      <ErgonomicsCalculator deskCategoryUrl="/escritorios-elevables/" />
 
       <section class="wide">
         <h2 class="mb-6">Alternativas a considerar</h2>

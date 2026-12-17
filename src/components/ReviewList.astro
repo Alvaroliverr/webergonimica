@@ -14,7 +14,7 @@ const { products } = Astro.props;
   {products.map((p) => (
     <li>
       <a
-        href={`/${p.categoria}/${p.id}`}
+        href={`/${p.categoria}/${p.id}/`}
         class="group flex items-center gap-4 min-h-[56px] py-2 text-slate-900 dark:text-slate-50 transition-transform duration-200 hover:translate-x-1"
       >
         <img

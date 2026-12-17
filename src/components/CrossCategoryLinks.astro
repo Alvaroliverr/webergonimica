@@ -6,9 +6,9 @@ interface Props {
 const { currentCategory } = Astro.props;
 
 const allCategories = [
-  { id: "sillas-ergonomicas", label: "Sillas ergonómicas", href: "/sillas-ergonomicas", desc: "Soporte lumbar y malla transpirable" },
-  { id: "escritorios-elevables", label: "Escritorios elevables", href: "/escritorios-elevables", desc: "Motor eléctrico y memoria de altura" },
-  { id: "monitores", label: "Monitores y accesorios", href: "/monitores", desc: "Paneles de 27\" y brazos articulados" },
+  { id: "sillas-ergonomicas", label: "Sillas ergonómicas", href: "/sillas-ergonomicas/", desc: "Soporte lumbar y malla transpirable" },
+  { id: "escritorios-elevables", label: "Escritorios elevables", href: "/escritorios-elevables/", desc: "Motor eléctrico y memoria de altura" },
+  { id: "monitores", label: "Monitores y accesorios", href: "/monitores/", desc: "Paneles de 27\" y brazos articulados" },
 ];
 
 const otherCategories = allCategories.filter((c) => c.id !== currentCategory);

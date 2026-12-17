@@ -17,7 +17,7 @@ const { products, hint = "Pasa el cursor por un fotograma para ver su precio y s
   <div class={`frames no-scrollbar ${size}`}>
     {products.map((p, i) => (
       <a
-        href={`/${p.categoria}/${p.id}`}
+        href={`/${p.categoria}/${p.id}/`}
         class={`frame ${size}`}
         data-price={p.precio_raw}
         data-info={`${p.nombre} · ${p.precio_aproximado} · ${p.valoracion_amazon.toString().replace(".", ",")} de 5 (${p.num_opiniones.toLocaleString("es-ES", { useGrouping: "always" })} opiniones) · puntuación ${p.puntuacion_setuppro.toFixed(1)}`}

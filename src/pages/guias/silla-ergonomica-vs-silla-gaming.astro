@@ -74,7 +74,7 @@ const jsonLd = {
   author: {
     "@type": "Organization",
     name: "ElDeskOps",
-    url: "https://www.eldeskops.com/sobre-nosotros",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
   },
   publisher: {
     "@type": "Organization",
@@ -99,8 +99,8 @@ const jsonLd = {
     <nav>
       <Breadcrumbs
         items={[
-          { label: "Guías", href: "/guias" },
-          { label: "Silla ergonómica vs gaming", href: "/guias/silla-ergonomica-vs-silla-gaming" },
+          { label: "Guías", href: "/guias/" },
+          { label: "Silla ergonómica vs gaming", href: "/guias/silla-ergonomica-vs-silla-gaming/" },
         ]}
       />
     </nav>
@@ -217,7 +217,7 @@ const jsonLd = {
               </div>
               <div class="mt-4 pt-3 flex items-center justify-between">
                 <span class="text-lg font-bold font-metric">{sihoo.precio_aproximado}</span>
-                <a href={`/sillas-ergonomicas/${sihoo.id}`} class="text-sm font-semibold underline underline-offset-4">Ver análisis →</a>
+                <a href={`/sillas-ergonomicas/${sihoo.id}/`} class="text-sm font-semibold underline underline-offset-4">Ver análisis →</a>
               </div>
             </div>
           )}
@@ -236,7 +236,7 @@ const jsonLd = {
               </div>
               <div class="mt-4 pt-3 flex items-center justify-between">
                 <span class="text-lg font-bold font-metric">{ticova.precio_aproximado}</span>
-                <a href={`/sillas-ergonomicas/${ticova.id}`} class="text-sm font-semibold underline underline-offset-4">Ver análisis →</a>
+                <a href={`/sillas-ergonomicas/${ticova.id}/`} class="text-sm font-semibold underline underline-offset-4">Ver análisis →</a>
               </div>
             </div>
           )}
@@ -255,7 +255,7 @@ const jsonLd = {
               </div>
               <div class="mt-4 pt-3 flex items-center justify-between">
                 <span class="text-lg font-bold font-metric">{basic.precio_aproximado}</span>
-                <a href={`/sillas-ergonomicas/${basic.id}`} class="text-sm font-semibold underline underline-offset-4">Ver análisis →</a>
+                <a href={`/sillas-ergonomicas/${basic.id}/`} class="text-sm font-semibold underline underline-offset-4">Ver análisis →</a>
               </div>
             </div>
           )}

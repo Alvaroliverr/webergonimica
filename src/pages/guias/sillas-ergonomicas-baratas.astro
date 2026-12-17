@@ -50,7 +50,7 @@ const jsonLd = {
   headline: "Las 5 mejores sillas ergonómicas baratas de 2026",
   description: "Sillas ergonómicas económicas reales, con precio, valoración y opiniones verificadas de Amazon.",
   image: cheapest[0].imagen,
-  author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros" },
+  author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros/" },
   publisher: {
     "@type": "Organization",
     name: "ElDeskOps",
@@ -73,7 +73,7 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
 
   <div class="doc">
     <nav>
-      <Breadcrumbs items={[{ label: "Guías", href: "/guias" }, { label: "Sillas ergonómicas baratas", href: "/guias/sillas-ergonomicas-baratas" }]} />
+      <Breadcrumbs items={[{ label: "Guías", href: "/guias/" }, { label: "Sillas ergonómicas baratas", href: "/guias/sillas-ergonomicas-baratas/" }]} />
     </nav>
 
     <article class="space-y-10">
@@ -111,7 +111,7 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
           (2D en vez de 4D/6D), un soporte lumbar integrado pero no siempre regulable en altura, y
           materiales algo menos duraderos a largo plazo. Para uso moderado (menos de 5-6h diarias)
           rara vez se nota; para jornadas más largas, revisa nuestra
-          <a href="/guias/como-elegir-silla-ergonomica" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía completa de cómo elegir silla ergonómica</a>.
+          <a href="/guias/como-elegir-silla-ergonomica/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía completa de cómo elegir silla ergonómica</a>.
         </p>
       </section>
 

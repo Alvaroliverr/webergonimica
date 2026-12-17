@@ -4,9 +4,9 @@ import ContactStrip from "../components/ContactStrip.astro";
 import { getAllProducts } from "../data/products";
 
 const categories = [
-  { name: "Sillas ergonómicas", href: "/sillas-ergonomicas", desc: "Soporte lumbar y malla transpirable" },
-  { name: "Escritorios elevables", href: "/escritorios-elevables", desc: "Motor eléctrico y memoria de altura" },
-  { name: "Monitores y accesorios", href: "/monitores", desc: "Paneles de 27\" y brazos articulados" },
+  { name: "Sillas ergonómicas", href: "/sillas-ergonomicas/", desc: "Soporte lumbar y malla transpirable" },
+  { name: "Escritorios elevables", href: "/escritorios-elevables/", desc: "Motor eléctrico y memoria de altura" },
+  { name: "Monitores y accesorios", href: "/monitores/", desc: "Paneles de 27\" y brazos articulados" },
 ];
 
 const strip = [...getAllProducts()].sort((a, b) => b.puntuacion_setuppro - a.puntuacion_setuppro).slice(0, 6);

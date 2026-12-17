@@ -81,7 +81,7 @@ const jsonLd = {
   headline: "Setup para programar por presupuesto: silla, escritorio elevable y monitor",
   description: "Qué silla ergonómica, escritorio elevable y monitor de 27 pulgadas combinar según tu presupuesto, calculado con los datos del catálogo.",
   image: top.chair.imagen,
-  author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros" },
+  author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros/" },
   publisher: { "@type": "Organization", name: "ElDeskOps", logo: { "@type": "ImageObject", url: "https://www.eldeskops.com/favicon.svg" } },
   datePublished: "2026-10-22",
   dateModified: new Date().toISOString().split("T")[0],
@@ -99,7 +99,7 @@ const jsonLd = {
 
   <div class="doc">
     <nav>
-      <Breadcrumbs items={[{ label: "Guías", href: "/guias" }, { label: "Setup por presupuesto", href: "/guias/setup-programador-por-presupuesto" }]} />
+      <Breadcrumbs items={[{ label: "Guías", href: "/guias/" }, { label: "Setup por presupuesto", href: "/guias/setup-programador-por-presupuesto/" }]} />
     </nav>
 
     <article class="space-y-12">
@@ -144,7 +144,7 @@ const jsonLd = {
                   <td class="px-4 py-5 font-metric text-2xl text-slate-900 dark:text-slate-50 whitespace-nowrap">{t.budget} €</td>
                   {[t.combo.chair, t.combo.desk, t.combo.monitor].map((p) => (
                     <td class="px-4 py-5">
-                      <a href={`/${p.categoria}/${p.id}`} class="text-slate-900 dark:text-slate-50 underline underline-offset-4">{p.nombre}</a>
+                      <a href={`/${p.categoria}/${p.id}/`} class="text-slate-900 dark:text-slate-50 underline underline-offset-4">{p.nombre}</a>
                       <span class="block font-metric text-slate-500">{p.precio_aproximado}</span>
                     </td>
                   ))}
@@ -170,7 +170,7 @@ const jsonLd = {
                 ].map((row) => (
                   <li class="py-2">
                     <span class="block text-slate-500">{row.role}</span>
-                    <a href={`/${row.p.categoria}/${row.p.id}`} class="text-slate-900 dark:text-slate-50 underline underline-offset-4">{row.p.nombre}</a>
+                    <a href={`/${row.p.categoria}/${row.p.id}/`} class="text-slate-900 dark:text-slate-50 underline underline-offset-4">{row.p.nombre}</a>
                     <span class="font-metric text-slate-500"> · {row.p.precio_aproximado}</span>
                   </li>
                 ))}
@@ -191,9 +191,9 @@ const jsonLd = {
 
       <p>
         Si prefieres elegir pieza a pieza, empieza por la
-        <a href="/guias/como-elegir-silla-ergonomica">guía para elegir silla</a>, la de
-        <a href="/guias/como-elegir-escritorio-elevable">escritorio elevable</a> y la de
-        <a href="/guias/que-monitor-elegir-para-programar">monitor para programar</a>.
+        <a href="/guias/como-elegir-silla-ergonomica/">guía para elegir silla</a>, la de
+        <a href="/guias/como-elegir-escritorio-elevable/">escritorio elevable</a> y la de
+        <a href="/guias/que-monitor-elegir-para-programar/">monitor para programar</a>.
       </p>
 
       <AuthorExpertiseBox

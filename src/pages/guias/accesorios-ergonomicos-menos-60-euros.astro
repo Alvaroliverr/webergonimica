@@ -78,7 +78,7 @@ const metaById: Record<string, AccessoryMeta> = {
     giftFit: "Top mejora setup",
     whyWorthIt:
       "Pistón de gas compatible con VESA 75×75 y 100×100 (17\" a 32\"). Eleva la pantalla a la altura real de tus ojos para dejar de mirar hacia abajo y despeja toda la zona bajo el monitor.",
-    detailHref: "/monitores/ergosolid-f80-brazo",
+    detailHref: "/monitores/ergosolid-f80-brazo/",
   },
   "barra-luz-monitor-screenbar": {
     id: "barra-luz-monitor-screenbar",
@@ -90,7 +90,7 @@ const metaById: Record<string, AccessoryMeta> = {
     giftFit: "Regalo < 50 €",
     whyWorthIt:
       "Óptica asimétrica que ilumina el teclado y tus notas sin proyectar reflejos sobre el panel ni ocupar espacio en el escritorio. Más de 19.000 valoraciones en Amazon.",
-    detailHref: "/guias/lampara-monitor-para-programar",
+    detailHref: "/guias/lampara-monitor-para-programar/",
   },
 };
 
@@ -135,7 +135,7 @@ const jsonLd = {
   author: {
     "@type": "Organization",
     name: "ElDeskOps",
-    url: "https://www.eldeskops.com/sobre-nosotros",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
   },
 };
 ---
@@ -153,8 +153,8 @@ const jsonLd = {
     <nav>
       <Breadcrumbs
         items={[
-          { label: "Guías", href: "/guias" },
-          { label: "Accesorios ergonómicos < 60 €", href: "/guias/accesorios-ergonomicos-menos-60-euros" },
+          { label: "Guías", href: "/guias/" },
+          { label: "Accesorios ergonómicos < 60 €", href: "/guias/accesorios-ergonomicos-menos-60-euros/" },
         ]}
       />
     </nav>
@@ -355,11 +355,11 @@ const jsonLd = {
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-4 flex flex-wrap items-center justify-between gap-4 text-sm">
           <p class="m-0 text-slate-700 dark:text-slate-300">
             <strong>¿Quieres gastar aún menos en un brazo de monitor?</strong> Revisa también el{" "}
-            <a href={`/monitores/${bontecMonitorArm.id}`} class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">
+            <a href={`/monitores/${bontecMonitorArm.id}/`} class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">
               {bontecMonitorArm.nombre} ({bontecMonitorArm.precio_aproximado})
             </a>{" "}
             o comprueba primero si tu pantalla es compatible en nuestra{" "}
-            <a href="/guias/brazo-monitor-vesa-compatible" class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">
+            <a href="/guias/brazo-monitor-vesa-compatible/" class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">
               guía VESA
             </a>.
           </p>

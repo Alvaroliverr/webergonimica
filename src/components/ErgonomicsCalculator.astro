@@ -3,7 +3,7 @@
 interface Props {
   deskCategoryUrl?: string;
 }
-const { deskCategoryUrl = "/escritorios-elevables" } = Astro.props;
+const { deskCategoryUrl = "/escritorios-elevables/" } = Astro.props;
 ---
 
 <section
@@ -120,7 +120,7 @@ const { deskCategoryUrl = "/escritorios-elevables" } = Astro.props;
     <span>¿Buscas una silla adaptada a tu altura?</span>
     <a
       id="calc-chair-link"
-      href="/sillas-ergonomicas"
+      href="/sillas-ergonomicas/"
       class="text-brand-600 dark:text-cyan-400 font-semibold hover:underline"
     >
       Ver sillas ergonómicas con ajuste de 45 cm →
@@ -173,21 +173,21 @@ const { deskCategoryUrl = "/escritorios-elevables" } = Astro.props;
       if (printCalcHeight) printCalcHeight.textContent = String(heightCm);
       if (chairLink) {
         if (heightCm >= 183) {
-          chairLink.href = "/guias/silla-ergonomica-personas-altas";
+          chairLink.href = "/guias/silla-ergonomica-personas-altas/";
           chairLink.textContent = "Ver sillas ergonómicas recomendadas para personas altas (>1,83 m) →";
         } else {
-          chairLink.href = "/sillas-ergonomicas";
+          chairLink.href = "/sillas-ergonomicas/";
           chairLink.textContent = "Ver sillas con asiento regulable a " + chairHeight + " cm →";
         }
       }
       if (shareWa) {
-        const msg = `Mis medidas ergonómicas recomendadas (${heightCm} cm):\n- Silla: ${chairHeight} cm\n- Mesa sentado: ${deskSitHeight} cm\n- Mesa de pie: ${deskStandHeight} cm\n- Monitor: ${monitorDistance} cm\nCalcula las tuyas en: https://www.eldeskops.com/calculadora-ergonomica`;
+        const msg = `Mis medidas ergonómicas recomendadas (${heightCm} cm):\n- Silla: ${chairHeight} cm\n- Mesa sentado: ${deskSitHeight} cm\n- Mesa de pie: ${deskStandHeight} cm\n- Monitor: ${monitorDistance} cm\nCalcula las tuyas en: https://www.eldeskops.com/calculadora-ergonomica/`;
         shareWa.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
       }
     }
 
     copyBtn?.addEventListener("click", async () => {
-      const textToCopy = `Setup ergonómico recomendado para ${currentMetrics.height} cm de estatura:\n• Asiento de silla: ${currentMetrics.chair} cm\n• Escritorio sentado: ${currentMetrics.deskSit} cm\n• Escritorio de pie: ${currentMetrics.deskStand} cm\n• Distancia al monitor: ${currentMetrics.monitor} cm\nCalculado en https://www.eldeskops.com/calculadora-ergonomica`;
+      const textToCopy = `Setup ergonómico recomendado para ${currentMetrics.height} cm de estatura:\n• Asiento de silla: ${currentMetrics.chair} cm\n• Escritorio sentado: ${currentMetrics.deskSit} cm\n• Escritorio de pie: ${currentMetrics.deskStand} cm\n• Distancia al monitor: ${currentMetrics.monitor} cm\nCalculado en https://www.eldeskops.com/calculadora-ergonomica/`;
       try {
         await navigator.clipboard.writeText(textToCopy);
         if (copyText) copyText.textContent = "Copiado al portapapeles";

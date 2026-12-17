@@ -56,7 +56,7 @@ const jsonLd = {
   headline: "Cómo saber si un brazo de monitor es compatible con tu pantalla (VESA)",
   description: "Qué es VESA, cómo comprobar si tu monitor de 27 pulgadas es compatible con un brazo y qué mirar antes de comprar.",
   image: arms[0]?.imagen,
-  author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros" },
+  author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros/" },
   publisher: {
     "@type": "Organization",
     name: "ElDeskOps",
@@ -79,7 +79,7 @@ const __strip = [...__byCat("monitores")].sort((a, b) => b.puntuacion_setuppro -
 
   <div class="doc">
     <nav>
-      <Breadcrumbs items={[{ label: "Guías", href: "/guias" }, { label: "Brazo de monitor: compatibilidad VESA", href: "/guias/brazo-monitor-vesa-compatible" }]} />
+      <Breadcrumbs items={[{ label: "Guías", href: "/guias/" }, { label: "Brazo de monitor: compatibilidad VESA", href: "/guias/brazo-monitor-vesa-compatible/" }]} />
     </nav>
 
     <article class="space-y-10">
@@ -120,7 +120,7 @@ const __strip = [...__byCat("monitores")].sort((a, b) => b.puntuacion_setuppro -
         <ul class="list-disc pl-5 space-y-2 leading-relaxed mb-3">
           {vesaMonitors.map((m) => (
             <li>
-              <a href={`/monitores/${m.id}`} class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">{m.nombre}</a>
+              <a href={`/monitores/${m.id}/`} class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">{m.nombre}</a>
               <span class="text-slate-500 dark:text-slate-400"> · {m.precio_aproximado} · {m.capacidad_carga}</span>
             </li>
           ))}
@@ -146,8 +146,8 @@ const __strip = [...__byCat("monitores")].sort((a, b) => b.puntuacion_setuppro -
 
       <p class="leading-relaxed">
         Si estás eligiendo también la pantalla, mira la
-        <a href="/guias/que-monitor-elegir-para-programar" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de qué monitor elegir para programar</a>
-        y la <a href="/monitores" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">comparativa de monitores y accesorios</a>.
+        <a href="/guias/que-monitor-elegir-para-programar/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de qué monitor elegir para programar</a>
+        y la <a href="/monitores/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">comparativa de monitores y accesorios</a>.
       </p>
 
       <AuthorExpertiseBox

@@ -32,42 +32,42 @@ const comparisonBanners: Record<string, { title: string; desc: string; href: str
   "hbada-p5": {
     title: "¿Dudas entre la Hbada P5 y la superventas SIHOO M18?",
     desc: "Comparamos el reposapiés retráctil frente al soporte lumbar con pomo de presión.",
-    href: "/guias/sihoo-m18-vs-hbada-p5",
+    href: "/guias/sihoo-m18-vs-hbada-p5/",
   },
   "protoarc-ec200": {
     title: "¿ProtoArc EC200 o SIHOO M18? Cara a cara",
     desc: "Analizamos el asiento deslizante y espuma 55D frente al soporte lumbar de la M18.",
-    href: "/guias/protoarc-ec200-vs-sihoo-m18",
+    href: "/guias/protoarc-ec200-vs-sihoo-m18/",
   },
   "sihoo-m18": {
     title: "¿SIHOO M18 o ProtoArc EC200? Comparativa 1 vs 1",
     desc: "Comparamos el pomo lumbar superventas frente al asiento deslizante de la EC200.",
-    href: "/guias/protoarc-ec200-vs-sihoo-m18",
+    href: "/guias/protoarc-ec200-vs-sihoo-m18/",
   },
   "ticova-respaldo-alto": {
     title: "¿Ticova Respaldo Alto o SIHOO M18? Cara a cara",
     desc: "Comparamos reposabrazos 3D, altura de respaldo y soporte lumbar según tu estatura.",
-    href: "/guias/sihoo-m18-vs-ticova-respaldo-alto",
+    href: "/guias/sihoo-m18-vs-ticova-respaldo-alto/",
   },
   "amazon-basics-ergonomica": {
     title: "¿Amazon Basics o naspaluro Gris?",
     desc: "Comparamos las dos opciones más baratas del catálogo (reposabrazos fijos vs abatibles).",
-    href: "/guias/amazon-basics-vs-naspaluro",
+    href: "/guias/amazon-basics-vs-naspaluro/",
   },
   "naspaluro-gris": {
     title: "¿naspaluro Gris o Amazon Basics?",
     desc: "Comparamos sus reposabrazos abatibles a 90° frente a la silla más barata de Amazon.",
-    href: "/guias/amazon-basics-vs-naspaluro",
+    href: "/guias/amazon-basics-vs-naspaluro/",
   },
   "clouvou-ergonomica": {
     title: "¿Alternativa económica a Herman Miller?",
     desc: "Compara la CLOUVOU con otras 3 sillas de menos de 250 € con ajustes premium.",
-    href: "/guias/alternativas-baratas-herman-miller",
+    href: "/guias/alternativas-baratas-herman-miller/",
   },
   "holludle-respaldo-adaptativo": {
     title: "¿Ajustes 4D sin pagar 1.400 €?",
     desc: "Mira cómo queda la HOLLUDLE en nuestra guía de alternativas a Herman Miller y Steelcase.",
-    href: "/guias/alternativas-baratas-herman-miller",
+    href: "/guias/alternativas-baratas-herman-miller/",
   },
 };
 
@@ -148,7 +148,7 @@ const jsonLd = {
   author: {
     "@type": "Organization",
     name: "ElDeskOps",
-    url: "https://www.eldeskops.com/sobre-nosotros",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
   },
   reviewRating: {
     "@type": "Rating",
@@ -193,8 +193,8 @@ const pageDescription =
     <nav>
       <Breadcrumbs
         items={[
-          { label: "Sillas ergonómicas", href: "/sillas-ergonomicas" },
-          { label: product.nombre, href: `/sillas-ergonomicas/${product.id}` },
+          { label: "Sillas ergonómicas", href: "/sillas-ergonomicas/" },
+          { label: product.nombre, href: `/sillas-ergonomicas/${product.id}/` },
         ]}
       />
     </nav>
@@ -253,7 +253,7 @@ const pageDescription =
         <DecisionMatrix productName={product.nombre} buyIf={buyIf} avoidIf={avoidIf} />
       </section>
 
-      <ErgonomicsCalculator deskCategoryUrl="/escritorios-elevables" />
+      <ErgonomicsCalculator deskCategoryUrl="/escritorios-elevables/" />
 
       <section class="wide">
         <h2 class="mb-6">Alternativas a considerar</h2>
