@@ -1017,8 +1017,8 @@
       "marca": "Lenovo",
       "asin": "B0FHKVWLV2",
       "imagen": "https://m.media-amazon.com/images/I/714MC5BRQoL._AC_SL1500_.jpg",
-      "precio_aproximado": "109,00 €",
-      "precio_raw": "109.00",
+      "precio_aproximado": "156,20 €",
+      "precio_raw": "156.20",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0FHKVWLV2?tag=eldeskops-21",
       "insignia": "Gama Alta",
       "capacidad_carga": "27\" IPS · 1920×1080",
@@ -1049,9 +1049,7 @@
           "respuesta": "El precio incluye el respaldo de marca y soporte postventa de Lenovo, que para muchos usuarios es un factor relevante frente a marcas menos conocidas con specs parecidas."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "119,00 €",
-      "badge_oferta": "-8%"
+      "en_oferta": false
     },
     {
       "id": "samsung-s30dg",
@@ -1101,8 +1099,8 @@
       "marca": "ASUS",
       "asin": "B0DJTDVCVT",
       "imagen": "https://m.media-amazon.com/images/I/81Q+eTtM-CL._AC_SL1500_.jpg",
-      "precio_aproximado": "89,90 €",
-      "precio_raw": "89.90",
+      "precio_aproximado": "95,00 €",
+      "precio_raw": "95.00",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DJTDVCVT?tag=eldeskops-21",
       "insignia": "Más Opiniones",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1135,7 +1133,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "108,98 €",
-      "badge_oferta": "-18%"
+      "badge_oferta": "-13%"
     },
     {
       "id": "aoc-27b36x",
@@ -1321,8 +1319,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "217,52 €",
-      "precio_raw": "217.52",
+      "precio_aproximado": "219,20 €",
+      "precio_raw": "219.20",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
