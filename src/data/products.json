@@ -826,8 +826,8 @@
       "marca": "SONGMICS",
       "asin": "B0CV4V22XL",
       "imagen": "https://m.media-amazon.com/images/I/718P+bB13yL._AC_SL1500_.jpg",
-      "precio_aproximado": "123,95 €",
-      "precio_raw": "123.95",
+      "precio_aproximado": "139,99 €",
+      "precio_raw": "139.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CV4V22XL?tag=eldeskops-21",
       "insignia": "Más Vendido",
       "capacidad_carga": "N/D",
@@ -858,9 +858,7 @@
           "respuesta": "El tablero de 160×70 cm es suficiente para tres monitores estándar o dos monitores más un portátil, aunque siempre depende del tamaño exacto de cada pantalla."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "139,99 €",
-      "badge_oferta": "-11%"
+      "en_oferta": false
     },
     {
       "id": "ergear-160x80-blanco",
@@ -910,8 +908,8 @@
       "marca": "PHILIPS",
       "asin": "B0CX9CVS9Q",
       "imagen": "https://m.media-amazon.com/images/I/71+5xZyoyFL._AC_SL1500_.jpg",
-      "precio_aproximado": "90,30 €",
-      "precio_raw": "90.30",
+      "precio_aproximado": "99,00 €",
+      "precio_raw": "99.00",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CX9CVS9Q?tag=eldeskops-21",
       "insignia": "Más Vendido",
       "capacidad_carga": "27\" IPS · 1920×1080",
@@ -953,7 +951,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "109,00 €",
-      "badge_oferta": "-17%"
+      "badge_oferta": "-9%"
     },
     {
       "id": "acer-ek271gbif",
@@ -1089,8 +1087,8 @@
       "marca": "ASUS",
       "asin": "B0DJTDVCVT",
       "imagen": "https://m.media-amazon.com/images/I/81Q+eTtM-CL._AC_SL1500_.jpg",
-      "precio_aproximado": "95,00 €",
-      "precio_raw": "95.00",
+      "precio_aproximado": "98,95 €",
+      "precio_raw": "98.95",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DJTDVCVT?tag=eldeskops-21",
       "insignia": "Más Opiniones",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1123,7 +1121,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "108,98 €",
-      "badge_oferta": "-13%"
+      "badge_oferta": "-9%"
     },
     {
       "id": "aoc-27b36x",
@@ -1309,8 +1307,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "224,27 €",
-      "precio_raw": "224.27",
+      "precio_aproximado": "225,89 €",
+      "precio_raw": "225.89",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
