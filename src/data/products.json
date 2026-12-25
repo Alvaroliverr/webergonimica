@@ -1046,8 +1046,8 @@
       "marca": "Samsung",
       "asin": "B0DSG3H6Y1",
       "imagen": "https://m.media-amazon.com/images/I/61U4zUws9BL._AC_SL1500_.jpg",
-      "precio_aproximado": "119,90 €",
-      "precio_raw": "119.90",
+      "precio_aproximado": "114,97 €",
+      "precio_raw": "114.97",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DSG3H6Y1?tag=eldeskops-21",
       "insignia": "Marca de Confianza",
       "capacidad_carga": "27\" Full HD",
@@ -1087,8 +1087,8 @@
       "marca": "ASUS",
       "asin": "B0DJTDVCVT",
       "imagen": "https://m.media-amazon.com/images/I/81Q+eTtM-CL._AC_SL1500_.jpg",
-      "precio_aproximado": "95,00 €",
-      "precio_raw": "95.00",
+      "precio_aproximado": "98,95 €",
+      "precio_raw": "98.95",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DJTDVCVT?tag=eldeskops-21",
       "insignia": "Más Opiniones",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1121,7 +1121,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "108,98 €",
-      "badge_oferta": "-13%"
+      "badge_oferta": "-9%"
     },
     {
       "id": "aoc-27b36x",
@@ -1223,8 +1223,8 @@
       "marca": "BONTEC",
       "asin": "B0CKPC6YM3",
       "imagen": "https://m.media-amazon.com/images/I/61HISZA4U+L._AC_SL1500_.jpg",
-      "precio_aproximado": "26,99 €",
-      "precio_raw": "26.99",
+      "precio_aproximado": "29,99 €",
+      "precio_raw": "29.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CKPC6YM3?tag=eldeskops-21",
       "insignia": "Opción Económica",
       "capacidad_carga": "Compatible 13-32\"",
@@ -1307,8 +1307,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "214,96 €",
-      "precio_raw": "214.96",
+      "precio_aproximado": "216,81 €",
+      "precio_raw": "216.81",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
@@ -1341,7 +1341,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "227,57 €",
-      "badge_oferta": "-6%"
+      "badge_oferta": "-5%"
     }
   ]
 }
