@@ -1,0 +1,219 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqAccordion from "../../components/FaqAccordion.astro";
+import ShareBar from "../../components/ShareBar.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
+import { getProductById } from "../../data/products";
+import { resizeAmazonImage } from "../../utils/image";
+
+const protoarc = getProductById("protoarc-ec200");
+const ticova = getProductById("ticova-respaldo-alto");
+
+const comparisonPoints = [
+  {
+    feature: "Asiento y profundidad",
+    protoarc: "Asiento deslizante sobre raíl con espuma moldeada de alta densidad 55D: permite adaptar el fondo del cojín al largo de tus piernas.",
+    ticova: "Asiento de espuma firme de alta densidad sin carril deslizante, pensado para ofrecer soporte estable y evitar hundimientos.",
+  },
+  {
+    feature: "Respaldo y estatura recomendada",
+    protoarc: "Respaldo de malla transpirable con soporte lumbar adaptativo acolchado, ideal para estaturas medias (aprox. 1,65 m – 1,85 m).",
+    ticova: "Respaldo de malla de gran altura que cubre toda la zona dorsal y cervical; destaca especialmente para personas de más de 1,80 m.",
+  },
+  {
+    feature: "Reposacabezas y reposabrazos",
+    protoarc: "Reposabrazos regulables con ajuste cómodo para alternar escritura y ratón; reposacabezas ajustable en altura.",
+    ticova: "Reposabrazos 3D acolchados (altura, profundidad y giro) y reposacabezas grande curvado regulable en altura e inclinación.",
+  },
+  {
+    feature: "Reclinación y mecanismo",
+    protoarc: "Basculación ergonómica equilibrada para acompañar la jornada laboral sin perder tensión lumbar.",
+    ticova: "Mecanismo basculante suave (función mecedora) con bloqueo de reclinación hasta 130° para pausas cortas.",
+  },
+  {
+    feature: "Precio y valoraciones en Amazon.es",
+    protoarc: `${protoarc?.precio_aproximado ?? "179,99 €"} · ${String(protoarc?.valoracion_amazon ?? 4.6).replace(".", ",")} / 5 (${protoarc?.num_opiniones ?? 592} opiniones verificadas).`,
+    ticova: `${ticova?.precio_aproximado ?? "149,99 €"} · ${String(ticova?.valoracion_amazon ?? 4.4).replace(".", ",")} / 5 (${(ticova?.num_opiniones ?? 2011).toLocaleString("es-ES")} opiniones verificadas).`,
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Qué diferencia práctica hay entre ProtoArc EC200 y Ticova Respaldo Alto?",
+    answer: "La ProtoArc EC200 destaca por su asiento deslizante en profundidad (te permite adelantar o atrasar el cojín según tus piernas) y espuma de 55D; la Ticova sobresale por su respaldo más alto, reposacabezas grande curvado, brazos 3D y un precio habitualmente 20–30 € más bajo.",
+  },
+  {
+    question: "¿Cuál es mejor si mido más de 1,82 m?",
+    answer: "Para personas altas suele encajar mejor la Ticova Respaldo Alto gracias a la altura de su respaldo y su reposacabezas extensible, aunque si necesitas adaptar el fondo del asiento porque te queda corto bajo los muslos, la ProtoArc EC200 compensa con su raíl deslizante.",
+  },
+  {
+    question: "¿Cuál tiene mejor relación calidad-precio en teletrabajo diario?",
+    answer: "Si quieres gastar alrededor de 150 € y tener brazos 3D + más de 2.000 valoraciones contrastadas, la Ticova es difícil de batir. Si prefieres invertir ~180 € en un cojín de espuma 55D más denso y ajuste deslizante de asiento, la ProtoArc EC200 marca la diferencia.",
+  },
+];
+
+const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "ProtoArc EC200 vs Ticova Respaldo Alto [2026]: ¿Cuál Elegir?",
+  description:
+    "Comparativa directa entre ProtoArc EC200 y Ticova: asiento deslizante 55D frente a respaldo extra alto con brazos 3D, estatura ideal, pros y precios reales.",
+  image: protoarc?.imagen,
+  author: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    logo: { "@type": "ImageObject", url: "https://www.eldeskops.com/favicon.svg" },
+  },
+  datePublished: "2026-12-27",
+  dateModified: todayIso,
+};
+---
+
+<Layout
+  title="ProtoArc EC200 vs Ticova Respaldo Alto [2026]: ¿Cuál Comprar?"
+  description={`Comparamos ProtoArc EC200 (${protoarc?.precio_aproximado ?? "179,99 €"}) vs Ticova (${ticova?.precio_aproximado ?? "149,99 €"}): asiento deslizante 55D frente a respaldo alto y brazos 3D.`}
+  ogImage={protoarc?.imagen}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div class="doc space-y-12">
+    <nav>
+      <Breadcrumbs
+        items={[
+          { label: "Guías", href: "/guias/" },
+          { label: "ProtoArc EC200 vs Ticova", href: "/guias/protoarc-ec200-vs-ticova/" },
+        ]}
+      />
+    </nav>
+
+    <header class="space-y-4">
+      <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">
+        Comparativa Sillas Ergonómicas (150 - 180 €)
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        ProtoArc EC200 vs Ticova Respaldo Alto: ¿cuál encaja mejor contigo?
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        Dos de las sillas ergonómicas más buscadas en Amazon España por debajo de 190 €. La <strong>ProtoArc EC200</strong> apuesta por el ajuste milimétrico del asiento (raíl deslizante y espuma 55D), mientras la <strong>Ticova</strong> prioriza respaldo alto, brazos 3D y más de 2.000 opiniones contrastadas.
+      </p>
+    </header>
+
+    <!-- Veredicto rápido con enlaces a ficha y Amazon -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-6 sm:p-8 space-y-6">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-50 m-0">
+        Veredicto en 30 segundos: cuál elegir según tu cuerpo
+      </h2>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            {protoarc && (
+              <div class="bg-white rounded-lg p-3 h-36 flex items-center justify-center">
+                <img src={resizeAmazonImage(protoarc.imagen, 300)} alt={protoarc.nombre} class="max-h-28 w-auto object-contain" loading="lazy" width="180" height="120" />
+              </div>
+            )}
+            <p class="font-bold text-slate-900 dark:text-slate-50 text-base m-0">Elige ProtoArc EC200 si:</p>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <li>• Necesitas <strong>asiento deslizante</strong> para ajustar el fondo a tus piernas.</li>
+              <li>• Quieres espuma de densidad <strong>55D</strong> que no se hunda con 8h de uso.</li>
+              <li>• Buscas una valoración muy alta (<strong>4,6 / 5</strong>).</li>
+            </ul>
+          </div>
+          {protoarc && (
+            <div class="flex flex-wrap gap-2 pt-2">
+              <a href={protoarc.amazon_affiliate_link} target="_blank" rel="sponsored nofollow noopener" class="inline-flex items-center px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold">
+                Ver en Amazon ({protoarc.precio_aproximado}) →
+              </a>
+              <a href="/sillas-ergonomicas/protoarc-ec200/" class="inline-flex items-center px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:underline">
+                Análisis completo
+              </a>
+            </div>
+          )}
+        </div>
+
+        <div class="rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            {ticova && (
+              <div class="bg-white rounded-lg p-3 h-36 flex items-center justify-center">
+                <img src={resizeAmazonImage(ticova.imagen, 300)} alt={ticova.nombre} class="max-h-28 w-auto object-contain" loading="lazy" width="180" height="120" />
+              </div>
+            )}
+            <p class="font-bold text-slate-900 dark:text-slate-50 text-base m-0">Elige Ticova Respaldo Alto si:</p>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <li>• Mides más de 1,80 m o priorizas un <strong>respaldo alto</strong> con reposacabezas grande.</li>
+              <li>• Quieres <strong>reposabrazos 3D</strong> regulables y función mecedora hasta 130°.</li>
+              <li>• Prefieres pagar menos (~150 €) con <strong>2.000+ opiniones</strong> reales.</li>
+            </ul>
+          </div>
+          {ticova && (
+            <div class="flex flex-wrap gap-2 pt-2">
+              <a href={ticova.amazon_affiliate_link} target="_blank" rel="sponsored nofollow noopener" class="inline-flex items-center px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold">
+                Ver en Amazon ({ticova.precio_aproximado}) →
+              </a>
+              <a href="/sillas-ergonomicas/ticova-respaldo-alto/" class="inline-flex items-center px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:underline">
+                Análisis completo
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla comparativa punto por punto -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        Comparativa técnica punto por punto
+      </h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 dark:bg-slate-800/90 text-left">
+            <tr>
+              <th class="p-4 font-semibold text-slate-900 dark:text-slate-50 w-1/4">Característica</th>
+              <th class="p-4 font-semibold text-slate-900 dark:text-slate-50 w-1/3">ProtoArc EC200</th>
+              <th class="p-4 font-semibold text-slate-900 dark:text-slate-50 w-1/3">Ticova Respaldo Alto</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            {comparisonPoints.map((row) => (
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                <td class="p-4 font-semibold text-slate-900 dark:text-slate-50">{row.feature}</td>
+                <td class="p-4 text-slate-600 dark:text-slate-300 leading-relaxed">{row.protoarc}</td>
+                <td class="p-4 text-slate-600 dark:text-slate-300 leading-relaxed">{row.ticova}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        ¿También dudas con la superventas de Amazon? Revisa las comparativas{" "}
+        <a href="/guias/protoarc-ec200-vs-sihoo-m18/" class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">ProtoArc EC200 vs SIHOO M18</a>{" "}
+        y <a href="/guias/sihoo-m18-vs-ticova-respaldo-alto/" class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">SIHOO M18 vs Ticova</a>.
+      </p>
+    </section>
+
+    <FaqAccordion heading="Preguntas frecuentes sobre ProtoArc EC200 y Ticova" items={faqs} />
+
+    <ShareBar title="¿Conoces a alguien dudando entre estas dos sillas? Comparte la comparativa" />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      bio="Comparamos especificaciones públicas de cada fabricante, precios diarios de Amazon.es y opiniones verificadas de compradores reales sin patrocinios de marca."
+      updatedAt={todayEs}
+    />
+  </div>
+</Layout>

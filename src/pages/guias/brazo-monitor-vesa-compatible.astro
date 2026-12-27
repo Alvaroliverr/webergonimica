@@ -145,8 +145,10 @@ const __strip = [...__byCat("monitores")].sort((a, b) => b.puntuacion_setuppro -
       <FaqAccordion heading="Preguntas frecuentes" items={faqs} />
 
       <p class="leading-relaxed">
-        Si estás eligiendo también la pantalla, mira la
-        <a href="/guias/que-monitor-elegir-para-programar/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de qué monitor elegir para programar</a>
+        Si ya sabes qué VESA usa tu pantalla y buscas modelos para 1 o 2 pantallas, revisa nuestra{" "}
+        <a href="/guias/mejores-brazos-monitor-vesa/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">comparativa de brazos de monitor simples, dobles y ultrawide</a>.{" "}
+        Si estás eligiendo también la pantalla, mira la{" "}
+        <a href="/guias/que-monitor-elegir-para-programar/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de qué monitor elegir para programar</a>{" "}
         y la <a href="/monitores/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">comparativa de monitores y accesorios</a>.
       </p>
 
@@ -154,8 +156,7 @@ const __strip = [...__byCat("monitores")].sort((a, b) => b.puntuacion_setuppro -
         name="Equipo ElDeskOps"
         role="Redacción · Análisis de producto"
         bio="Esta guía combina el estándar VESA con los datos de compatibilidad que declaran las fichas de nuestro catálogo, sin estimar los valores que no aparecen."
-        avatarSrc="https://placehold.co/112x112/e2e8f0/475569?text=SP"
-        updatedAt="12 de octubre de 2026"
+        updatedAt={new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}
       />
     </article>
   </div>

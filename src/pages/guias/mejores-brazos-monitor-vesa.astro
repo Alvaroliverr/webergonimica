@@ -1,0 +1,357 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import KeyTakeaways from "../../components/KeyTakeaways.astro";
+import FaqAccordion from "../../components/FaqAccordion.astro";
+import ShareBar from "../../components/ShareBar.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
+import { getProductById } from "../../data/products";
+import { resizeAmazonImage } from "../../utils/image";
+
+const ergosolidF80 = getProductById("ergosolid-f80-brazo");
+const bontecSingle = getProductById("bontec-soporte-monitor");
+
+interface ArmItem {
+  name: string;
+  badge: string;
+  type: "single" | "dual" | "ultrawide";
+  typeLabel: string;
+  asin: string;
+  image: string;
+  price: string;
+  rating: string;
+  reviews: number;
+  sizeRange: string;
+  vesa: string;
+  highlights: string;
+  detailHref?: string;
+}
+
+const arms: ArmItem[] = [
+  {
+    name: ergosolidF80?.nombre ?? "ErgoSolid F80",
+    badge: "Equilibrado (1 Monitor)",
+    type: "single",
+    typeLabel: "1 monitor · 17\"–32\"",
+    asin: ergosolidF80?.asin ?? "B091D2CKC7",
+    image: ergosolidF80?.imagen ?? "https://m.media-amazon.com/images/I/611nuahs6+L._AC_SL1500_.jpg",
+    price: ergosolidF80?.precio_aproximado ?? "35,99 €",
+    rating: String(ergosolidF80?.valoracion_amazon ?? "4.7").replace(".", ","),
+    reviews: ergosolidF80?.num_opiniones ?? 4157,
+    sizeRange: "17\" a 32\"",
+    vesa: "75×75 / 100×100",
+    highlights:
+      "Pistón de gas muy estable para subir la pantalla a la altura exacta de tus ojos, rotación 360° (modo vertical para código) y gestión de cables oculta.",
+    detailHref: "/monitores/ergosolid-f80-brazo/",
+  },
+  {
+    name: "Invision MX200 Brazo de Gas (19\"–32\")",
+    badge: "Más Opiniones (10.000+)",
+    type: "single",
+    typeLabel: "1 monitor · 19\"–32\"",
+    asin: "B09963RQ6Y",
+    image: "https://m.media-amazon.com/images/I/71jG7aG2wuL._AC_SL1500_.jpg",
+    price: "29,99 €",
+    rating: "4,7",
+    reviews: 10196,
+    sizeRange: "19\" a 32\"",
+    vesa: "75×75 / 100×100",
+    highlights:
+      "Uno de los brazos simples más vendidos de Amazon España por debajo de 30 € con más de 10.000 valoraciones. Incluye abrazadera de borde u ojal pasacables.",
+  },
+  {
+    name: "ErgoSolid F160-G Soporte Doble Monitor",
+    badge: "Top 2 Monitores (17\"–32\")",
+    type: "dual",
+    typeLabel: "2 monitores · 17\"–32\"",
+    asin: "B0GMX3QTML",
+    image: "https://m.media-amazon.com/images/I/51li+EApCAL._AC_SL1500_.jpg",
+    price: "49,99 €",
+    rating: "4,6",
+    reviews: 2184,
+    sizeRange: "Dos de 17\" a 32\"",
+    vesa: "75×75 / 100×100",
+    highlights:
+      "Doble brazo independiente con muelle de gas en una sola abrazadera de mesa. Permite alinear dos pantallas de 27\" o poner una en vertical sin peanas estorbando.",
+  },
+  {
+    name: "BONTEC Soporte Doble A Gas (24\"–34\")",
+    badge: "Pantallas Grandes (2×34\")",
+    type: "dual",
+    typeLabel: "2 monitores · 24\"–34\"",
+    asin: "B0FJDG6FB7",
+    image: "https://m.media-amazon.com/images/I/61vDjJH77wL._AC_SL1500_.jpg",
+    price: "59,99 €",
+    rating: "4,5",
+    reviews: 276,
+    sizeRange: "Dos de 24\" a 34\"",
+    vesa: "75×75 / 100×100",
+    highlights:
+      "Pensado si tus pantallas superan las 27–32 pulgadas y necesitas mayor alcance de brazo para evitar que choquen los marcos entre sí.",
+  },
+  {
+    name: "Invision Brazo Alta Carga (24\"–40\")",
+    badge: "Para Ultrawide / Curvos",
+    type: "ultrawide",
+    typeLabel: "Ultrawide · 24\"–40\"",
+    asin: "B08B8X4KBV",
+    image: "https://m.media-amazon.com/images/I/71jv-B1gVJL._AC_SL1500_.jpg",
+    price: "59,99 €",
+    rating: "4,7",
+    reviews: 7919,
+    sizeRange: "24\" a 40\"",
+    vesa: "75×75 / 100×100",
+    highlights:
+      "Pistón reforzado con casi 8.000 valoraciones diseñado para monitores ultrapanorámicos o curvos pesados donde un brazo básico de 30 € cede hacia abajo.",
+  },
+];
+
+const linkFor = (asin: string) => `https://www.amazon.es/dp/${asin}?tag=eldeskops-21`;
+
+const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+const faqs = [
+  {
+    question: "¿Brazo doble en una sola base o dos brazos individuales?",
+    answer:
+      "Un brazo doble (como el ErgoSolid F160-G) ahorra dinero y deja todo sujeto a un único punto. Sin embargo, si tienes un escritorio poco profundo (60 cm) y quieres mover dos pantallas de 27\" con total libertad sin que los codos del brazo choquen contra la pared, dos brazos individuales suelen dar más margen de colocación.",
+  },
+  {
+    question: "¿Aguantan bien los escritorios elevables con tablero fino o de melamina?",
+    answer:
+      "La mayoría de tableros de 18–25 mm soportan sin problema un brazo VESA por abrazadera. En escritorios con tablero de cartón nido de abeja hueco (como algunos modelos muy baratos de IKEA tipo Lagkapten/Linnmon) o mesas muy finas, conviene poner una pequeña chapa metálica o madera de refuerzo para repartir la presión.",
+  },
+  {
+    question: "¿Cómo compruebo si mi monitor sirve antes de comprarlo?",
+    answer:
+      "Mira detrás de tu pantalla si tiene 4 agujeros cuadrados separados 75×75 mm o 100×100 mm y comprueba el peso del monitor SIN su peana original. Si tienes dudas, revisa nuestra guía paso a paso de compatibilidad VESA.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Mejores Brazos de Monitor VESA Simples y Dobles [Guía 2026]",
+  description:
+    "Comparamos los 5 mejores brazos de monitor con pistón de gas en Amazon.es: opciones para 1 pantalla (ErgoSolid F80, Invision), 2 monitores (F160-G, BONTEC) y ultrawide hasta 40\".",
+  image: arms[0].image,
+  datePublished: "2026-12-27",
+  dateModified: todayIso,
+  author: {
+    "@type": "Organization",
+    name: "ElDeskOps",
+    url: "https://www.eldeskops.com/sobre-nosotros/",
+  },
+};
+---
+
+<Layout
+  title="Mejores Brazos de Monitor VESA (1, 2 Pantallas y Ultrawide) [2026]"
+  description='Comparativa de brazos articulados de gas para monitor: ErgoSolid F80, Invision 19-32", brazos dobles F160-G/BONTEC y soporte ultrawide hasta 40" (desde 29 €).'
+  ogImage={arms[0].image}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div class="doc space-y-12">
+    <nav>
+      <Breadcrumbs
+        items={[
+          { label: "Guías", href: "/guias/" },
+          { label: "Mejores brazos de monitor VESA", href: "/guias/mejores-brazos-monitor-vesa/" },
+        ]}
+      />
+    </nav>
+
+    <header class="space-y-4">
+      <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-sky-500/10 text-sky-700 dark:text-cyan-300">
+        Ergonomía Cervical · VESA 75/100
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        Mejores brazos de monitor VESA: simples, dobles y para ultrawide
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        Las peanas de fábrica casi siempre dejan la pantalla demasiado baja. Un <strong>brazo articulado con pistón de gas</strong> sitúa el monitor exactamente a la altura de tus ojos, libera espacio para teclado o portátil y te permite girar la pantalla 90° en vertical. Antes de comprar, confirma tu anclaje en nuestra{" "}
+        <a href="/guias/brazo-monitor-vesa-compatible/" class="text-sky-700 dark:text-cyan-400 font-medium hover:underline">guía rápida VESA</a>.
+      </p>
+    </header>
+
+    <KeyTakeaways
+      title="Veredicto rápido: qué brazo elegir según tus pantallas"
+      points={[
+        { label: "1 monitor estándar (17\"–32\")", text: `${ergosolidF80?.nombre ?? "ErgoSolid F80"} (${ergosolidF80?.precio_aproximado ?? "35,99 €"}) o Invision MX200 (29,99 €): pistón suave, giro vertical y miles de valoraciones.` },
+        { label: "2 monitores (hasta 32\")", text: "ErgoSolid F160-G Doble (49,99 €): dos brazos independientes en una sola abrazadera para setups de programación." },
+        { label: "2 monitores grandes (24\"–34\")", text: "BONTEC Doble A Gas (59,99 €): mayor alcance lateral si usas dos pantallas anchas." },
+        { label: "Monitor ultrawide / curvo (hasta 40\")", text: "Invision Alta Carga (59,99 €): pistón reforzado para evitar que pantallas pesadas se inclinen hacia delante." },
+      ]}
+      note={bontecSingle ? `¿Buscas la opción individual más barata sin pistón de gas de alta carga? Revisa también el ${bontecSingle.nombre} (${bontecSingle.precio_aproximado}).` : undefined}
+    />
+
+    <!-- Filtro interactivo por configuración -->
+    <section
+      id="arm-finder"
+      class="wide rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-6 sm:p-8 space-y-6"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 m-0">
+            Filtra por número de monitores
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 m-0" id="arm-summary">
+            Mostrando las 5 configuraciones verificadas en Amazon.es (desde 29,99 €).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar brazos">
+          <button type="button" data-filter="all" class="arm-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 cursor-pointer">
+            Todos (5)
+          </button>
+          <button type="button" data-filter="single" class="arm-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 cursor-pointer">
+            1 Monitor
+          </button>
+          <button type="button" data-filter="dual" class="arm-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 cursor-pointer">
+            2 Monitores (Doble)
+          </button>
+          <button type="button" data-filter="ultrawide" class="arm-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 cursor-pointer">
+            Ultrawide / 34"+
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {arms.map((arm) => (
+          <article
+            class="arm-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/85 p-5 flex flex-col justify-between space-y-4"
+            data-type={arm.type}
+          >
+            <div class="space-y-4">
+              <div class="relative bg-white rounded-xl p-4 flex items-center justify-center border border-slate-100 dark:border-slate-800 h-48">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-slate-900 text-white text-[11px] font-bold">
+                  {arm.badge}
+                </span>
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                  ★ {arm.rating} ({arm.reviews.toLocaleString("es-ES")})
+                </span>
+                <img
+                  src={resizeAmazonImage(arm.image, 400)}
+                  alt={arm.name}
+                  class="max-h-36 w-auto object-contain"
+                  loading="lazy"
+                  width="240"
+                  height="160"
+                />
+              </div>
+
+              <div>
+                <span class="text-[11px] font-semibold text-sky-700 dark:text-cyan-400">
+                  {arm.typeLabel} · VESA {arm.vesa}
+                </span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50 mt-1 leading-snug">
+                  {arm.name}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  {arm.highlights}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="block text-[11px] text-slate-500">Precio orientativo</span>
+                  <span class="text-xl font-bold text-slate-900 dark:text-slate-50 font-metric">
+                    {arm.price}
+                  </span>
+                </div>
+                {arm.detailHref && (
+                  <a href={arm.detailHref} class="text-xs font-semibold text-sky-700 dark:text-cyan-400 hover:underline">
+                    Ver ficha →
+                  </a>
+                )}
+              </div>
+
+              <a
+                href={linkFor(arm.asin)}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2.5 text-sm font-bold text-slate-950 transition-transform duration-150 hover:scale-[1.01]"
+              >
+                <span>Ver en Amazon ({arm.price})</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="wide space-y-3 text-sm text-slate-700 dark:text-slate-300">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
+        ¿Buscas también escritorio amplio o monitor nuevo?
+      </h2>
+      <p class="leading-relaxed">
+        Si vas a montar dos pantallas sobre un brazo doble, comprueba el ancho ideal del tablero en nuestra{" "}
+        <a href="/guias/escritorio-elevable-dos-monitores/" class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">guía de escritorio elevable para dos monitores</a>, revisa nuestra selección de{" "}
+        <a href="/monitores/" class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">monitores de 27 pulgadas recomendados</a> o añade una{" "}
+        <a href="/guias/lampara-monitor-para-programar/" class="text-sky-700 dark:text-cyan-400 font-semibold hover:underline">lámpara de monitor sin reflejos</a>.
+      </p>
+    </section>
+
+    <FaqAccordion heading="Preguntas frecuentes sobre brazos de monitor" items={faqs} />
+
+    <ShareBar title="¿Conoces a alguien que trabaje mirando hacia abajo al portátil o monitor? Comparte esta guía" />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      bio="Comparamos especificaciones VESA, rangos de pulgadas y miles de opiniones verificadas en Amazon.es para ayudarte a colocar tus pantallas sin tensión cervical."
+      updatedAt={todayEs}
+    />
+  </div>
+</Layout>
+
+<script>
+  (function () {
+    const root = document.getElementById("arm-finder");
+    if (!root) return;
+
+    const buttons = root.querySelectorAll<HTMLButtonElement>(".arm-filter-btn");
+    const cards = root.querySelectorAll<HTMLElement>(".arm-card");
+    const summary = root.querySelector<HTMLElement>("#arm-summary");
+
+    const activeClasses = ["bg-slate-900", "text-white", "dark:bg-slate-100", "dark:text-slate-900"];
+    const inactiveClasses = ["bg-white", "text-slate-700", "border", "border-slate-200", "dark:bg-slate-900", "dark:text-slate-200", "dark:border-slate-700"];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter || "all";
+        let shown = 0;
+
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.type === filter;
+          card.classList.toggle("hidden", !match);
+          if (match) shown++;
+        });
+
+        buttons.forEach((b) => {
+          const current = (b.dataset.filter || "all") === filter;
+          b.classList.remove(...activeClasses, ...inactiveClasses);
+          b.classList.add(...(current ? activeClasses : inactiveClasses));
+        });
+
+        if (summary) {
+          summary.textContent =
+            filter === "all"
+              ? "Mostrando las 5 configuraciones verificadas en Amazon.es (desde 29,99 €)."
+              : `Mostrando ${shown} modelo(s) compatibles con tu configuración.`;
+        }
+      });
+    });
+  })();
+</script>
