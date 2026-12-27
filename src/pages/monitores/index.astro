@@ -6,7 +6,11 @@ import CrossCategoryLinks from "../../components/CrossCategoryLinks.astro";
 import ContactStrip from "../../components/ContactStrip.astro";
 import ReviewList from "../../components/ReviewList.astro";
 import FaqAccordion from "../../components/FaqAccordion.astro";
+import KeyTakeaways from "../../components/KeyTakeaways.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
 import { getProductsByCategory } from "../../data/products";
+
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
 const faqs = [
   {
@@ -14,8 +18,12 @@ const faqs = [
     answer: "27 pulgadas es el estándar recomendado para programar: ofrece suficiente espacio vertical para tener dos archivos de código abiertos en paralelo o documentación al lado sin ocupar tanto como un ultrapanorámico.",
   },
   {
+    question: "¿Cuál es el mejor monitor para trabajar muchas horas sin fatiga visual?",
+    answer: "Busca un panel IPS de 27 pulgadas con protección antiparpadeo y filtro de luz azul como el ASUS VY279HGR, el PHILIPS 27E1N1100A o el Lenovo L27qe si prefieres resolución QHD más nítida para leer código.",
+  },
+  {
     question: "¿Merece la pena un brazo de monitor en vez del pie original?",
-    answer: "Rotundamente sí. Un brazo de gas permite ajustar la altura exacta a tu línea de visión (evitando doblar el cuello) y libera todo el espacio de debajo en el escritorio para el teclado o el portátil.",
+    answer: "Rotundamente sí. Un brazo de gas como el ErgoSolid F80 permite ajustar la altura exacta a tu línea de visión (evitando doblar el cuello) y libera todo el espacio de debajo en el escritorio para el teclado o el portátil.",
   },
 ];
 
@@ -47,7 +55,7 @@ const jsonLd = {
   itemListElement: products.map((p, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    url: `https://www.eldeskops.com/${p.categoria}/${p.id}`,
+    url: `https://www.eldeskops.com/${p.categoria}/${p.id}/`,
     name: p.nombre,
     image: p.imagen,
   })),
@@ -84,6 +92,17 @@ const jsonLd = {
 
     <ContactStrip products={products.slice(0, 6)} size="md" eager />
 
+    <KeyTakeaways
+      title="Veredicto rápido: mejores monitores para trabajar y soportes"
+      points={[
+        { label: "Mejor calidad-precio (IPS 27\")", text: "PHILIPS 27E1N1100A y ASUS VY279HGR: opciones muy contrastadas por menos de 100 € para jornadas de oficina." },
+        { label: "Más nítido para programar (QHD)", text: "Lenovo L27qe (2560×1440): un 78 % más de píxeles que Full HD para ver más líneas de código." },
+        { label: "Fluidez y marca", text: "Lenovo L27-4C (144 Hz): excelente alternativa para alternar programación, diseño y ocio." },
+        { label: "Salud cervical imprescindible", text: "Brazo ErgoSolid F80 (~36 €): sube cualquier pantalla VESA a la altura exacta de tus ojos." },
+      ]}
+      note="Completa la ergonomía visual revisando también nuestra guía de accesorios por menos de 60 € (lámpara sin reflejos + brazo)."
+    />
+
     <section class="wide mb-10">
       <h2 class="mb-6">Comparativa de los {products.length} mejores modelos</h2>
       <ComparisonTable rows={rows} loadCapacityLabel="Panel / Resolución" heightRangeLabel="Refresco / Ajuste" />
@@ -98,8 +117,27 @@ const jsonLd = {
       <ReviewList products={products} />
     </section>
 
-    <FaqAccordion heading="Preguntas frecuentes sobre monitores para programar" items={faqs} />
+    <section class="wide space-y-4">
+      <h2>Cómo montar un puesto de monitor ergonómico sin dolor cervical</h2>
+      <p class="leading-relaxed text-slate-700 dark:text-slate-300 max-w-3xl">
+        Más del 70 % de las molestias cervicales frente al ordenador vienen de tener la pantalla demasiado baja sobre la base de fábrica. Combinar un panel de 27 pulgadas como el{" "}
+        <a href="/monitores/philips-27e1n1100a/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">PHILIPS 27E1N1100A</a> o el{" "}
+        <a href="/monitores/lenovo-l27-4c/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">Lenovo L27-4C</a> con un{" "}
+        <a href="/monitores/ergosolid-f80-brazo/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">brazo articulado ErgoSolid F80</a> y{" "}
+        <a href="/guias/accesorios-ergonomicos-menos-60-euros/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">accesorios ergonómicos de bajo presupuesto</a>{" "}
+        corrige la altura visual en menos de 10 minutos.
+      </p>
+    </section>
+
+    <FaqAccordion heading="Preguntas frecuentes sobre monitores para trabajar y programar" items={faqs} />
 
     <CrossCategoryLinks currentCategory="monitores" />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      bio="Comparativa actualizada diariamente con precios reales de Amazon.es, especificaciones de panel y opiniones verificadas de compradores."
+      updatedAt={todayEs}
+    />
   </div>
 </Layout>

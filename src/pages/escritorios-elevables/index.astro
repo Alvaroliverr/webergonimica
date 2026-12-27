@@ -6,9 +6,17 @@ import CrossCategoryLinks from "../../components/CrossCategoryLinks.astro";
 import ContactStrip from "../../components/ContactStrip.astro";
 import ReviewList from "../../components/ReviewList.astro";
 import FaqAccordion from "../../components/FaqAccordion.astro";
+import KeyTakeaways from "../../components/KeyTakeaways.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
 import { getProductsByCategory } from "../../data/products";
 
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+
 const faqs = [
+  {
+    question: "¿Qué escritorios elevables son mejores para teletrabajar con dos monitores?",
+    answer: "Si usas dos pantallas de 24 o 27 pulgadas, prioriza tableros amplios de 140 a 160 cm como el SONGMICS 160×70 cm o el ErGear 160×80 cm. Si tu habitación es más compacta, modelos como el HUANUO o ErGear 120×60 cm aprovechan mejor el espacio.",
+  },
   {
     question: "¿Es mejor un escritorio elevable con motor simple o doble?",
     answer: "Para tableros estándar de hasta 140 cm y peso moderado (monitor y portátil), un motor simple es suficiente y más económico. El motor doble ofrece mayor capacidad de carga (>80 kg), más velocidad y mejor estabilidad en alturas máximas, recomendable si usas dos monitores pesados.",
@@ -47,7 +55,7 @@ const jsonLd = {
   itemListElement: products.map((p, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    url: `https://www.eldeskops.com/${p.categoria}/${p.id}`,
+    url: `https://www.eldeskops.com/${p.categoria}/${p.id}/`,
     name: p.nombre,
     image: p.imagen,
   })),
@@ -87,6 +95,17 @@ const jsonLd = {
 
     <ContactStrip products={products.slice(0, 6)} size="md" eager />
 
+    <KeyTakeaways
+      title="Veredicto rápido: mejores escritorios elevables para teletrabajo"
+      points={[
+        { label: "Con almacenaje y USB", text: "OffiGo Elevable con Cajón: memorias de altura, cajón integrado y puertos de carga para mantener el tablero limpio." },
+        { label: "Tablero gigante (160×80 / 160×70)", text: "ErGear 160×80 Blanco y SONGMICS 160×70: ideales para dos monitores y setups de programación." },
+        { label: "Calidad-precio (< 100 €)", text: "HUANUO Memoria de Altura y Devoko Telescópico: motores eléctricos con memorias sin disparar el presupuesto." },
+        { label: "Setup activo (caminar trabajando)", text: "Combínalo con una cinta de andar bajo escritorio revisando la altura máxima en nuestra guía de walking pads." },
+      ]}
+      note="Usa la calculadora ergonómica para conocer tu cota exacta sentado y de pie antes de elegir medidas de tablero."
+    />
+
     <section class="wide mb-10">
       <h2 class="mb-6">Comparativa de los {products.length} mejores modelos</h2>
       <ComparisonTable rows={rows} />
@@ -101,8 +120,25 @@ const jsonLd = {
       <ReviewList products={products} />
     </section>
 
+    <section class="wide space-y-4">
+      <h2>Cómo acertar con el tamaño y altura de tu escritorio regulable</h2>
+      <p class="leading-relaxed text-slate-700 dark:text-slate-300 max-w-3xl">
+        Antes de decidir entre un modelo amplio como el{" "}
+        <a href="/escritorios-elevables/ergear-160x80-blanco/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">ErGear 160×80 Blanco</a> o una alternativa compacta como el{" "}
+        <a href="/escritorios-elevables/devoko-telescopico/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">Devoko Telescópico</a>, mide dos cosas: el ancho de tus pantallas y la cota máxima de subida si piensas usar una{" "}
+        <a href="/guias/cintas-de-andar-escritorio-elevable/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">cinta de andar bajo escritorio</a>.
+      </p>
+    </section>
+
     <FaqAccordion heading="Preguntas frecuentes sobre escritorios elevables" items={faqs} />
 
     <CrossCategoryLinks currentCategory="escritorios-elevables" />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      bio="Comparativa actualizada diariamente con precios reales de Amazon.es, especificaciones de motor/tablero y opiniones verificadas de compradores."
+      updatedAt={todayEs}
+    />
   </div>
 </Layout>

@@ -6,12 +6,21 @@ import CrossCategoryLinks from "../../components/CrossCategoryLinks.astro";
 import ContactStrip from "../../components/ContactStrip.astro";
 import ReviewList from "../../components/ReviewList.astro";
 import FaqAccordion from "../../components/FaqAccordion.astro";
-import { getProductsByCategory } from "../../data/products";
+import KeyTakeaways from "../../components/KeyTakeaways.astro";
+import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
+import { getProductsByCategory, getMinCategoryPriceFloor } from "../../data/products";
+
+const minChairFloor = getMinCategoryPriceFloor("sillas-ergonomicas");
+const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
 const faqs = [
   {
-    question: "¿Cuál es la mejor silla ergonómica para trabajar muchas horas?",
-    answer: "Depende de tu presupuesto y postura, pero en nuestra comparativa la CLOUVOU Ergonomica (9.6/10) y la ProtoArc EC200 (8.7/10) destacan por su valoración y su número de opiniones en Amazon.es.",
+    question: "¿Cuál es la mejor silla para teletrabajo si paso 8 horas al día?",
+    answer: "Si teletrabajas 8 horas diarias en casa, prioriza un soporte lumbar ajustable independiente y reposabrazos regulables. En nuestro ranking lideran la CLOUVOU Ergonómica (9,6/10) en gama media-alta, la ProtoArc EC200 (8,7/10, con asiento deslizante) y la SIHOO M18 como superventas equilibrada.",
+  },
+  {
+    question: "¿Qué sillas de oficina aguantan hasta 150 kg de carga?",
+    answer: "Según las fichas técnicas del fabricante, destacan la SIHOO M18, la SONGMICS Altura Ajustable y la Yaheetech Ergonómica con 150 kg declarados. Puedes usar el filtro 'Carga 150 kg' de esta misma tabla o consultar nuestra guía específica para 100 kg o más.",
   },
   {
     question: "¿Qué silla ergonómica es buena para programar o estudiar?",
@@ -65,7 +74,7 @@ const jsonLd = {
   itemListElement: products.map((p, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    url: `https://www.eldeskops.com/${p.categoria}/${p.id}`,
+    url: `https://www.eldeskops.com/${p.categoria}/${p.id}/`,
     name: p.nombre,
     image: p.imagen,
   })),
@@ -73,8 +82,8 @@ const jsonLd = {
 ---
 
 <Layout
-  title="10 Mejores Sillas Ergonómicas para Teletrabajo [Guía 2026]"
-  description="Ranking de las mejores sillas ergonómicas para teletrabajo y dolor lumbar en 2026. Comparativa real de Sihoo, Ticova, Hbada y opciones calidad-precio de Amazon."
+  title="10 Mejores Sillas para Teletrabajo y Oficina [Guía Ergonómica 2026]"
+  description={`¿Buscas silla de teletrabajo para 8 horas? Comparamos las 10 mejores sillas ergonómicas de oficina (desde ${minChairFloor} € y hasta 150 kg) por soporte lumbar, precios y opiniones.`}
   ogImage={products[0].imagen}
 >
   <Fragment slot="head">
@@ -87,17 +96,29 @@ const jsonLd = {
     </nav>
 
     <header>
-      <h1>Las 10 mejores sillas ergonómicas de oficina y teletrabajo</h1>
+      <h1>Las 10 mejores sillas de oficina y teletrabajo</h1>
       <p>
-        Pasar más de seis horas sentado programando o en videollamadas pasa factura a la zona lumbar
-        y las cervicales. Analizamos y comparamos las sillas que realmente marcan la diferencia,
-        priorizando soporte lumbar ajustable, materiales transpirables y durabilidad frente a la
-        estética. ¿Primera vez comprando una?
-        <a href="/guias/como-elegir-silla-ergonomica/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">Lee antes nuestra guía de compra</a>,
-        o si el presupuesto manda,
-        <a href="/guias/sillas-ergonomicas-baratas/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">mira nuestras opciones más económicas</a>.
+        Pasar más de seis horas sentado teletrabajando desde casa o programando pasa factura a la zona
+        lumbar y las cervicales. Analizamos y comparamos las mejores sillas para teletrabajo que
+        realmente marcan la diferencia, priorizando soporte lumbar ajustable, malla transpirable y
+        capacidad de hasta 150 kg frente a la estética. ¿Primera vez comprando una?
+        <a href="/guias/como-elegir-silla-ergonomica/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">Lee antes nuestra guía de altura y medidas</a>,
+        <a href="/guias/sillas-ergonomicas-baratas/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">mira las más baratas</a>
+        o si mides más de 1,85 m revisa la
+        <a href="/guias/silla-ergonomica-personas-altas/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía para personas altas</a>.
       </p>
     </header>
+
+    <KeyTakeaways
+      title="Veredicto rápido: qué silla de teletrabajo elegir"
+      points={[
+        { label: "Mejor en general (9,6/10)", text: "CLOUVOU Ergonómica: ajustes 4D completos y soporte lumbar adaptable para jornadas intensivas de 8-10 horas." },
+        { label: "Más adaptable por piernas (8,7/10)", text: "ProtoArc EC200: destaca por su asiento deslizante y espuma de 55D con 4,6/5 en Amazon." },
+        { label: "Superventas equilibrada (150 kg)", text: "SIHOO M18: más de 15.600 opiniones contrastadas, soporte lumbar regulable y 150 kg de carga." },
+        { label: "Económicas y de estudio", text: `naspaluro Gris y SONGMICS Altura Ajustable (150 kg): opciones accesibles desde ${minChairFloor} € con envío rápido.` },
+      ]}
+      note="Usa los botones de filtro de la tabla inferior para ver solo sillas por debajo de 100 €, con brazos abatibles o de 150 kg."
+    />
 
     <ContactStrip products={products.slice(0, 6)} size="md" eager />
 
@@ -115,8 +136,27 @@ const jsonLd = {
       <ReviewList products={products} />
     </section>
 
-    <FaqAccordion heading="Preguntas frecuentes sobre sillas ergonómicas" items={faqs} />
+    <section class="wide space-y-4">
+      <h2>Guía rápida de sillas para teletrabajo en casa</h2>
+      <p class="leading-relaxed text-slate-700 dark:text-slate-300 max-w-3xl">
+        No hace falta gastar más de 300 € para trabajar cómodo en casa, pero sí evitar sillas de diseño fijo sin soporte lumbar regulable. Para un setup completo de teletrabajo, puedes revisar nuestras fichas de{" "}
+        <a href="/sillas-ergonomicas/clouvou-ergonomica/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">CLOUVOU Ergonómica</a>,{" "}
+        <a href="/sillas-ergonomicas/sihoo-m18/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">SIHOO M18</a> y{" "}
+        <a href="/sillas-ergonomicas/protoarc-ec200/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">ProtoArc EC200</a>, consultar nuestra selección de{" "}
+        <a href="/guias/silla-ergonomica-para-100-kg/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">sillas de oficina hasta 150 kg</a>, o completar la postura con{" "}
+        <a href="/guias/accesorios-ergonomicos-menos-60-euros/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">accesorios ergonómicos por menos de 60 €</a>.
+      </p>
+    </section>
+
+    <FaqAccordion heading="Preguntas frecuentes sobre sillas ergonómicas y teletrabajo" items={faqs} />
 
     <CrossCategoryLinks currentCategory="sillas-ergonomicas" />
+
+    <AuthorExpertiseBox
+      name="Equipo ElDeskOps"
+      role="Redacción y análisis de ergonomía"
+      bio="Ranking actualizado diariamente con precios reales de Amazon.es, especificaciones oficiales de carga/ajustes y miles de opiniones verificadas de compradores."
+      updatedAt={todayEs}
+    />
   </div>
 </Layout>
