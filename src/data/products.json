@@ -606,8 +606,8 @@
       "marca": "JUMMICO",
       "asin": "B0BMG8XJ4W",
       "imagen": "https://m.media-amazon.com/images/I/61LMPLW+MEL._AC_SL1500_.jpg",
-      "precio_aproximado": "89,99 €",
-      "precio_raw": "89.99",
+      "precio_aproximado": "90,88 €",
+      "precio_raw": "90.88",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0BMG8XJ4W?tag=eldeskops-21",
       "insignia": "Más Vendido",
       "capacidad_carga": "N/D",
@@ -640,7 +640,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "108,19 €",
-      "badge_oferta": "-17%"
+      "badge_oferta": "-16%"
     },
     {
       "id": "ergear-120x60-blanco",
@@ -1307,8 +1307,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "209,41 €",
-      "precio_raw": "209.41",
+      "precio_aproximado": "200,63 €",
+      "precio_raw": "200.63",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
@@ -1341,7 +1341,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "227,57 €",
-      "badge_oferta": "-8%"
+      "badge_oferta": "-12%"
     }
   ]
 }
