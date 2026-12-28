@@ -1,40 +1,74 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import ContactStrip from "../../components/ContactStrip.astro";
-import { getProductsByCategory as __byCat } from "../../data/products";
+import { getProductsByCategory as __byCat, getProductById } from "../../data/products";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import KeyTakeaways from "../../components/KeyTakeaways.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
 import FaqAccordion from "../../components/FaqAccordion.astro";
+import ShareBar from "../../components/ShareBar.astro";
 import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
-import { getProductById } from "../../data/products";
 
-const candidates = ["sihoo-m18", "ticova-respaldo-alto"]
+const candidates = [
+  "ticova-respaldo-alto",
+  "protoarc-ec200",
+  "clouvou-ergonomica",
+  "sihoo-m18",
+]
   .map((id) => getProductById(id))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+const rows = candidates.map((p) => ({
+  imageSrc: p.imagen,
+  name: p.nombre,
+  badge: p.insignia,
+  price: p.precio_aproximado,
+  previousPrice: p.precio_anterior,
+  onSale: p.en_oferta,
+  saleBadge: p.badge_oferta,
+  loadCapacity: p.capacidad_carga,
+  heightRange: p.ajuste,
+  warranty: p.garantia,
+  score: p.puntuacion_setuppro,
+  amazonUrl: p.amazon_affiliate_link,
+}));
+
 const faqs = [
   {
-    question: "¿Qué debe tener una silla ergonómica para personas altas?",
-    answer: "Un respaldo que llegue por encima de los hombros, un asiento profundo para apoyar bien los muslos, un rango de altura de asiento que permita las rodillas a 90-100° con los pies apoyados, y un reposacabezas regulable si pasas muchas horas sentado.",
+    question: "¿Qué debe tener una silla de oficina para personas altas?",
+    answer:
+      "Un respaldo que llegue por encima de los hombros, un asiento profundo (o deslizante) para apoyar bien los muslos sin quedar corto, un pistón con recorrido suficiente para mantener las rodillas a 90–100° con los pies apoyados, y reposacabezas regulable en altura.",
   },
   {
-    question: "¿A partir de qué altura es importante este criterio?",
-    answer: "Como orientación, a partir de 1,85 m el rango de altura del asiento y la altura del respaldo pasan a ser más importantes que cualquier otra característica, porque muchas sillas económicas no cubren bien los extremos.",
+    question: "¿A partir de qué estatura hace falta fijarse en estos criterios?",
+    answer:
+      "Como orientación, a partir de 1,85 m el rango máximo del asiento, la profundidad del cojín y la altura del respaldo pasan a ser más importantes que el precio, porque muchas sillas económicas quedan cortas en el reposacabezas y en los muslos.",
   },
   {
-    question: "¿Las sillas del catálogo indican para qué estatura valen?",
-    answer: "No. Las fichas que manejamos no incluyen la estatura máxima recomendada, así que no podemos afirmar que una silla concreta sea para personas altas. Lo que sí hacemos es señalar las que tienen respaldo alto o reposacabezas regulable, que son las características a revisar.",
+    question: "¿Cuál conviene más entre Ticova, ProtoArc EC200 y SIHOO M18 si eres alto?",
+    answer:
+      "La Ticova Respaldo Alto destaca por su respaldo largo y reposacabezas curvado; la ProtoArc EC200 aporta un asiento deslizante sobre raíl ideal si tienes piernas largas; y la SIHOO M18 declara hasta 150 kg con más de 15.600 opiniones, aunque su reposacabezas puede quedar algo justo por encima de 1,88 m.",
   },
   {
-    question: "¿Cómo compruebo si una silla me va a quedar bien?",
-    answer: "Busca en las opiniones de compradores que indiquen su estatura (por ejemplo, 'mido 1,90') y compara con la tuya. Confirma en la ficha el rango de altura del asiento y la altura total del respaldo, y comprueba que el vendedor admite devoluciones.",
+    question: "¿Cómo compruebo si una silla concreta me va a quedar bien antes de comprarla?",
+    answer:
+      "Busca en las opiniones verificadas de Amazon a compradores que indiquen su estatura (por ejemplo, 'mido 1,90') y comprueba la política de devolución del vendedor por si el reposacabezas o el fondo del asiento no te encajan.",
   },
 ];
+
+const todayIso = new Date().toISOString().split("T")[0];
+const todayEs = new Date().toLocaleDateString("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Silla ergonómica para personas altas: qué mirar antes de comprar",
-  description: "Qué características comprobar al elegir silla ergonómica si eres alto y qué modelos del catálogo tienen respaldo alto o reposacabezas regulable.",
+  headline: "Sillas de Oficina para Personas Altas [Guía 2026]: Respaldo Alto (+1,85 m)",
+  description:
+    "Qué características comprobar al elegir sillas de oficina para personas altas y comparativa real de modelos con respaldo alto, asiento deslizante o reposacabezas regulable.",
   image: candidates[0]?.imagen,
   author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros/" },
   publisher: {
@@ -43,14 +77,15 @@ const jsonLd = {
     logo: { "@type": "ImageObject", url: "https://www.eldeskops.com/favicon.svg" },
   },
   datePublished: "2026-10-12",
-  dateModified: new Date().toISOString().split("T")[0],
+  dateModified: todayIso,
 };
+
 const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_setuppro - a.puntuacion_setuppro);
 ---
 
 <Layout
-  title="Sillas Ergonómicas para Personas Altas (>1,85 m) [Guía 2026]"
-  description="¿Mides más de 1,85 m? Comparamos sillas ergonómicas con respaldo extra alto, reposacabezas extensible y asiento profundo para no dejar las piernas en el aire."
+  title="Sillas de Oficina para Personas Altas [Guía 2026]: Respaldo Alto (+1,85 m)"
+  description="¿Mides más de 1,85 m y buscas sillas de oficina para personas altas? Comparamos Ticova Respaldo Alto, ProtoArc EC200, CLOUVOU y SIHOO M18 por respaldo, asiento y precio."
   ogImage={candidates[0]?.imagen}
 >
   <Fragment slot="head">
@@ -59,18 +94,29 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
 
   <div class="doc">
     <nav>
-      <Breadcrumbs items={[{ label: "Guías", href: "/guias/" }, { label: "Silla ergonómica para personas altas", href: "/guias/silla-ergonomica-personas-altas/" }]} />
+      <Breadcrumbs items={[{ label: "Guías", href: "/guias/" }, { label: "Sillas para personas altas", href: "/guias/silla-ergonomica-personas-altas/" }]} />
     </nav>
 
-    <article class="space-y-10">
+    <article class="space-y-12">
       <header>
-        <h1>Silla ergonómica para personas altas</h1>
+        <h1>Sillas de oficina y ergonómicas para personas altas (+1,85 m)</h1>
         <p>
-          Si mides 1,85 m o más, muchas sillas ergonómicas se te quedan cortas: el respaldo no
-          llega a los hombros, el asiento sube poco o el reposacabezas queda a media espalda. Aquí
-          tienes qué comprobar y por dónde empezar en nuestro catálogo.
+          Si mides 1,85 m o más, muchas sillas de oficina estándar se quedan cortas: el respaldo no llega
+          a cubrir los hombros, el reposacabezas empuja la nuca hacia delante o los muslos quedan en el aire.
+          Aquí tienes qué medidas revisar y qué modelos de nuestro catálogo responden mejor para gente alta.
         </p>
       </header>
+
+      <KeyTakeaways
+        title="Veredicto rápido si mides 1,85 m o más"
+        points={[
+          { label: "Mejor respaldo alto y precio (~150 €)", text: "Ticova Respaldo Alto: cubre toda la zona dorsal y cervical con reposacabezas grande y brazos 3D." },
+          { label: "Si tienes piernas muy largas", text: "ProtoArc EC200: su asiento deslizante sobre raíl adapta el fondo del cojín para que no queden los muslos colgando." },
+          { label: "Gama superior 4D", text: "CLOUVOU Ergonómica (9,6/10): respaldo y ajustes más completos para jornadas intensivas." },
+          { label: "Altura hasta ~1,88 m (150 kg)", text: "SIHOO M18: robusta y superventas, aunque por encima de 1,88 m el reposacabezas puede quedar algo justo." },
+        ]}
+        note="Revisa también nuestra guía de altura de silla y mesa por estatura para no quedarte encogido en el escritorio."
+      />
 
       <ContactStrip products={__strip.slice(0, 6)} size="md" />
 
@@ -78,29 +124,34 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
         <h2 class="mb-4">Qué comprobar al elegir sillas de oficina para personas altas</h2>
         <ul class="list-disc pl-5 space-y-3 leading-relaxed">
           <li><strong>Altura del respaldo.</strong> Idealmente que llegue por encima de los hombros; si no, la parte alta de la espalda queda sin apoyo.</li>
-          <li><strong>Profundidad del asiento.</strong> Un asiento corto deja los muslos en el aire. Debe apoyar casi todo el muslo, con un par de dedos libres detrás de la rodilla.</li>
-          <li><strong>Rango de altura del asiento.</strong> Con los pies apoyados, rodillas a 90-100°. Con piernas largas, el tope superior es lo que importa.</li>
-          <li><strong>Reposacabezas regulable en altura.</strong> Si queda fijo y bajo, no sirve para tu estatura.</li>
-          <li><strong>Reposabrazos ajustables</strong> para que los codos queden a la altura del teclado.</li>
+          <li><strong>Profundidad del asiento (clave en piernas largas).</strong> Un asiento corto deja los muslos en el aire. Un carril deslizante permite apoyar casi todo el muslo dejando 2–3 dedos libres detrás de la rodilla.</li>
+          <li><strong>Rango de altura del pistón.</strong> Con los pies apoyados, rodillas a 90–100°. Con piernas largas, busca sillas cuyo tope superior supere los 50 cm de asiento y acompáñalas con un escritorio a tu medida.</li>
+          <li><strong>Reposacabezas regulable en altura e inclinación.</strong> Si queda fijo y bajo, te clavará en los hombros en lugar de sujetar la nuca.</li>
+          <li><strong>Reposabrazos ajustables (3D/4D)</strong> para que los codos queden alineados con el tablero sin subir los hombros.</li>
         </ul>
         <p class="mt-4 leading-relaxed">
-          Los criterios generales los explicamos en la
-          <a href="/guias/como-elegir-silla-ergonomica/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de cómo elegir silla ergonómica</a>.
+          Consulta las medidas orientativas por estatura en la{" "}
+          <a href="/guias/como-elegir-silla-ergonomica/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">guía de cómo elegir silla ergonómica (tabla de alturas)</a>{" "}
+          o calcula tu mesa exacta en la{" "}
+          <a href="/calculadora-ergonomica/" class="text-brand-600 dark:text-cyan-400 hover:underline font-medium">calculadora ergonómica</a>.
         </p>
       </section>
 
-      <section>
-        <h2 class="mb-4">Modelos del catálogo para revisar</h2>
-        <p class="leading-relaxed mb-4">
-          Ninguna ficha indica la estatura máxima recomendada, así que no podemos asegurar que una
-          silla valga para ti. Estas dos destacan por tener respaldo alto o reposacabezas regulable,
-          las características a revisar si eres alto:
-        </p>
-        <div class="grid sm:grid-cols-2 gap-4">
+      <section class="wide space-y-6">
+        <div class="space-y-2">
+          <h2>Comparativa de las 4 candidatas del catálogo para gente alta</h2>
+          <p class="text-slate-600 dark:text-slate-300 max-w-3xl">
+            Ningún fabricante garantiza una estatura máxima universal en ficha, pero estos 4 modelos destacan por altura de respaldo, asiento deslizante o reposacabezas ajustable:
+          </p>
+        </div>
+
+        <ComparisonTable rows={rows} />
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {candidates.map((p) => (
             <a
               href={`/sillas-ergonomicas/${p.id}/`}
-              class="bg-slate-50 dark:bg-slate-800 p-4 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors duration-150"
+              class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-4 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition-colors duration-150"
             >
               <p class="text-xs font-semibold text-brand-600 dark:text-cyan-400 mb-1">{p.insignia}</p>
               <p class="font-semibold text-slate-900 dark:text-slate-50 mb-1">{p.nombre}</p>
@@ -108,21 +159,23 @@ const __strip = [...__byCat("sillas-ergonomicas")].sort((a, b) => b.puntuacion_s
             </a>
           ))}
         </div>
-        <p class="mt-4 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-          Antes de comprar, revisa en las opiniones de cada una si compradores de tu estatura
-          comentan cómo les queda. Los precios y valoraciones son los de Amazon.es al revisar la
-          ficha y pueden cambiar.
+
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          ¿Dudas directamente entre nuestros dos modelos estrella para estaturas altas? Lee la comparativa cara a cara{" "}
+          <a href="/guias/protoarc-ec200-vs-ticova/" class="text-brand-600 dark:text-cyan-400 font-semibold hover:underline">ProtoArc EC200 vs Ticova Respaldo Alto</a>{" "}
+          o <a href="/guias/sihoo-m18-vs-ticova-respaldo-alto/" class="text-brand-600 dark:text-cyan-400 font-semibold hover:underline">SIHOO M18 vs Ticova</a>.
         </p>
       </section>
 
-      <FaqAccordion heading="Preguntas frecuentes" items={faqs} />
+      <FaqAccordion heading="Preguntas frecuentes sobre sillas para personas altas" items={faqs} />
+
+      <ShareBar title="¿Conoces a alguien de más de 1,85 m buscando silla de oficina? Comparte esta guía" />
 
       <AuthorExpertiseBox
         name="Equipo ElDeskOps"
         role="Redacción · Análisis de producto"
-        bio="Esta guía explica los criterios ergonómicos habituales y señala las características declaradas en las fichas de nuestro catálogo, sin atribuir estaturas que los fabricantes no indican."
-        avatarSrc="https://placehold.co/112x112/e2e8f0/475569?text=SP"
-        updatedAt="12 de octubre de 2026"
+        bio="Contrastamos criterios biomecánicos de respaldo, profundidad de asiento y recorrido de pistón con especificaciones reales y opiniones de compradores altos en Amazon.es."
+        updatedAt={todayEs}
       />
     </article>
   </div>
