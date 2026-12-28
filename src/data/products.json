@@ -8,8 +8,8 @@
       "marca": "SIHOO",
       "asin": "B07GNDDNMW",
       "imagen": "https://m.media-amazon.com/images/I/61nb9ErcVpL._AC_SL1500_.jpg",
-      "precio_aproximado": "199,99 €",
-      "precio_raw": "199.99",
+      "precio_aproximado": "179,99 €",
+      "precio_raw": "179.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B07GNDDNMW?tag=eldeskops-21",
       "insignia": "Elección Programadores",
       "capacidad_carga": "150 kg",
@@ -49,7 +49,9 @@
         "Mides más de 1,88 m (el reposacabezas te quedará algo bajo en los hombros).",
         "Necesitas reposabrazos regulables 3D o 4D con giro lateral para teclear en ángulo."
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "199,99 €",
+      "badge_oferta": "-10%"
     },
     {
       "id": "clouvou-ergonomica",
@@ -296,8 +298,8 @@
       "marca": "Yaheetech",
       "asin": "B07TDPZM2K",
       "imagen": "https://m.media-amazon.com/images/I/71+oORv6v8L._AC_SL1500_.jpg",
-      "precio_aproximado": "89,99 €",
-      "precio_raw": "89.99",
+      "precio_aproximado": "79,19 €",
+      "precio_raw": "79.19",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B07TDPZM2K?tag=eldeskops-21",
       "insignia": "Opción Económica",
       "capacidad_carga": "150 kg",
@@ -328,7 +330,9 @@
           "respuesta": "Usa materiales y mecanismos más simples (sin ajuste 3D/6D de reposabrazos), pero mantiene lo esencial: soporte lumbar, reposacabezas ajustable y una base estable de 70 cm."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "89,99 €",
+      "badge_oferta": "-12%"
     },
     {
       "id": "naspaluro-gris",
@@ -606,8 +610,8 @@
       "marca": "JUMMICO",
       "asin": "B0BMG8XJ4W",
       "imagen": "https://m.media-amazon.com/images/I/61LMPLW+MEL._AC_SL1500_.jpg",
-      "precio_aproximado": "90,88 €",
-      "precio_raw": "90.88",
+      "precio_aproximado": "91,99 €",
+      "precio_raw": "91.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0BMG8XJ4W?tag=eldeskops-21",
       "insignia": "Más Vendido",
       "capacidad_carga": "N/D",
@@ -640,7 +644,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "108,19 €",
-      "badge_oferta": "-16%"
+      "badge_oferta": "-15%"
     },
     {
       "id": "ergear-120x60-blanco",
@@ -1307,8 +1311,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "200,63 €",
-      "precio_raw": "200.63",
+      "precio_aproximado": "212,99 €",
+      "precio_raw": "212.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
@@ -1341,7 +1345,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "227,57 €",
-      "badge_oferta": "-12%"
+      "badge_oferta": "-6%"
     }
   ]
 }
