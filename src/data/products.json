@@ -110,8 +110,8 @@
       "marca": "HOLLUDLE",
       "asin": "B0BLNHPM3P",
       "imagen": "https://m.media-amazon.com/images/I/71Gt43giOPL._AC_SL1500_.jpg",
-      "precio_aproximado": "209,99 €",
-      "precio_raw": "209.99",
+      "precio_aproximado": "219,99 €",
+      "precio_raw": "219.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0BLNHPM3P?tag=eldeskops-21",
       "insignia": "Asiento Regulable",
       "capacidad_carga": "N/D",
@@ -339,8 +339,8 @@
       "marca": "naspaluro",
       "asin": "B0F2TF6VV9",
       "imagen": "https://m.media-amazon.com/images/I/81VzuM4bcCL._AC_SL1500_.jpg",
-      "precio_aproximado": "69,99 €",
-      "precio_raw": "69.99",
+      "precio_aproximado": "62,69 €",
+      "precio_raw": "62.69",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F2TF6VV9?tag=eldeskops-21",
       "insignia": "Precio Mínimo",
       "capacidad_carga": "N/D",
@@ -373,7 +373,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "75,99 €",
-      "badge_oferta": "-8%"
+      "badge_oferta": "-18%"
     },
     {
       "id": "hbada-p5",
@@ -655,8 +655,8 @@
       "marca": "ErGear",
       "asin": "B0D9MGDDHD",
       "imagen": "https://m.media-amazon.com/images/I/61lAmcbUAjL._AC_SL1500_.jpg",
-      "precio_aproximado": "105,99 €",
-      "precio_raw": "105.99",
+      "precio_aproximado": "99,99 €",
+      "precio_raw": "99.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0D9MGDDHD?tag=eldeskops-21",
       "insignia": "Equilibrada",
       "capacidad_carga": "N/D",
@@ -698,7 +698,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "151,99 €",
-      "badge_oferta": "-30%"
+      "badge_oferta": "-34%"
     },
     {
       "id": "vasagle-100x60",
@@ -914,8 +914,8 @@
       "marca": "PHILIPS",
       "asin": "B0CX9CVS9Q",
       "imagen": "https://m.media-amazon.com/images/I/71+5xZyoyFL._AC_SL1500_.jpg",
-      "precio_aproximado": "90,10 €",
-      "precio_raw": "90.10",
+      "precio_aproximado": "89,00 €",
+      "precio_raw": "89.00",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CX9CVS9Q?tag=eldeskops-21",
       "insignia": "Más Vendido",
       "capacidad_carga": "27\" IPS · 1920×1080",
@@ -957,7 +957,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "109,00 €",
-      "badge_oferta": "-17%"
+      "badge_oferta": "-18%"
     },
     {
       "id": "acer-ek271gbif",
@@ -966,8 +966,8 @@
       "marca": "Acer",
       "asin": "B0DM67XBD3",
       "imagen": "https://m.media-amazon.com/images/I/71ZbOtqLveL._AC_SL1500_.jpg",
-      "precio_aproximado": "89,90 €",
-      "precio_raw": "89.90",
+      "precio_aproximado": "89,00 €",
+      "precio_raw": "89.00",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DM67XBD3?tag=eldeskops-21",
       "insignia": "Panel IPS 120Hz",
       "capacidad_carga": "27\" IPS · 1920×1080",
@@ -1000,7 +1000,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "95,05 €",
-      "badge_oferta": "-5%"
+      "badge_oferta": "-6%"
     },
     {
       "id": "lenovo-l27-4c",
@@ -1313,8 +1313,8 @@
       "marca": "Lenovo",
       "asin": "B0F8DWCKQL",
       "imagen": "https://m.media-amazon.com/images/I/71ucSkH7voL._AC_SL1500_.jpg",
-      "precio_aproximado": "212,99 €",
-      "precio_raw": "212.99",
+      "precio_aproximado": "207,43 €",
+      "precio_raw": "207.43",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F8DWCKQL?tag=eldeskops-21",
       "insignia": "Mayor Resolución",
       "capacidad_carga": "27\" IPS · 2560×1440 QHD",
@@ -1347,7 +1347,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "227,57 €",
-      "badge_oferta": "-6%"
+      "badge_oferta": "-9%"
     }
   ]
 }
