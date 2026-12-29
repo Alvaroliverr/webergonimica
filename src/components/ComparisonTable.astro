@@ -144,7 +144,7 @@ const pillBtn =
                   {row.saleBadge ?? "Oferta"}
                 </span>
               )}
-              <span class={row.onSale ? "text-emerald-600 dark:text-emerald-400 font-bold" : "text-slate-900 dark:text-slate-50"}>
+              <span class={row.onSale ? "text-emerald-700 dark:text-emerald-300 font-bold" : "text-slate-900 dark:text-slate-50"}>
                 {row.price}
               </span>
               {row.previousPrice && (
@@ -188,7 +188,7 @@ const pillBtn =
                 {row.saleBadge ?? "Oferta"}
               </span>
             )}
-            <span class={row.onSale ? "text-emerald-600 dark:text-emerald-400 font-bold" : ""}>{row.price}</span>
+            <span class={row.onSale ? "text-emerald-700 dark:text-emerald-300 font-bold" : ""}>{row.price}</span>
             {row.previousPrice && <span class="line-through text-slate-400 text-xs ml-1">{row.previousPrice}</span>}
             {" · "}puntuación {row.score.toFixed(1)}
           </p>
