@@ -12,6 +12,7 @@ import CrossCategoryLinks from "../../components/CrossCategoryLinks.astro";
 import RelatedGuides from "../../components/RelatedGuides.astro";
 import ContactStrip from "../../components/ContactStrip.astro";
 import { getProductsByCategory, getDecisionPoints } from "../../data/products";
+import { buildProductReviewJsonLd } from "../../utils/schema";
 import DecisionMatrix from "../../components/DecisionMatrix.astro";
 import SetupAddons from "../../components/SetupAddons.astro";
 
@@ -101,67 +102,15 @@ const faqs = product.preguntas_frecuentes.map((f: { pregunta: string; respuesta:
 const todayIso = new Date().toISOString().split("T")[0];
 const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
-const positiveNotesList = {
-  "@type": "ItemList",
-  itemListElement: product.pros.map((pro: string, i: number) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    name: pro,
-  })),
-};
-
-const negativeNotesList = {
-  "@type": "ItemList",
-  itemListElement: product.contras.map((contra: string, i: number) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    name: contra,
-  })),
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Review",
-  itemReviewed: {
-    "@type": "Product",
-    name: product.nombre,
-    description: product.introduccion,
-    brand: { "@type": "Brand", name: product.marca },
-    image: product.imagen,
-    offers: {
-      "@type": "Offer",
-      url: product.amazon_affiliate_link,
-      priceCurrency: "EUR",
-      price: product.precio_raw,
-      availability: "https://schema.org/InStock",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.valoracion_amazon,
-      reviewCount: product.num_opiniones,
-    },
-    positiveNotes: positiveNotesList,
-    negativeNotes: negativeNotesList,
-  },
-  positiveNotes: positiveNotesList,
-  negativeNotes: negativeNotesList,
-  author: {
-    "@type": "Organization",
-    name: "ElDeskOps",
-    url: "https://www.eldeskops.com/sobre-nosotros/",
-  },
-  reviewRating: {
-    "@type": "Rating",
-    ratingValue: product.puntuacion_setuppro,
-    bestRating: 10,
-  },
-  datePublished: "2026-09-01",
-  dateModified: todayIso,
-};
+const jsonLd = buildProductReviewJsonLd(product, todayIso);
 const seoOverrides: Record<string, { title: string; description: string }> = {
   "protoarc-ec200": {
     title: "ProtoArc EC200 Opiniones [2026]: Asiento Deslizante, Pros y Precio",
     description: `Análisis real de la ProtoArc EC200 (${product.precio_aproximado}): asiento deslizante con espuma 55D, ${product.valoracion_amazon}/5 en ${product.num_opiniones} opiniones y frente a SIHOO M18.`,
+  },
+  "hbada-p5": {
+    title: "Hbada P5 Silla de Oficina con Reposapiés [2026]: Opiniones",
+    description: `Opiniones de la silla de oficina Hbada P5 (${product.precio_aproximado}): reposapiés retráctil, pros, contras (${product.valoracion_amazon}/5) y frente a P501 y SIHOO M18.`,
   },
   "songmics-altura-ajustable": {
     title: "SONGMICS Silla de Oficina y Estudio Opiniones [2026]: ¿Es Buena Marca?",

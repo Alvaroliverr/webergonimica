@@ -7,9 +7,11 @@ import ContactStrip from "../../components/ContactStrip.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import DealsOfTheDay from "../../components/DealsOfTheDay.astro";
 import SetupAddons from "../../components/SetupAddons.astro";
-import { getProductById, getDealSummary } from "../../data/products";
+import { getProductById, getDealSummary, getMinCategoryPriceFloor } from "../../data/products";
 
 const { maxDiscountPct } = getDealSummary();
+const minChairFloor = getMinCategoryPriceFloor("sillas-ergonomicas");
+const minDeskFloor = getMinCategoryPriceFloor("escritorios-elevables");
 
 // Selección contrastada para Black Friday
 const sihoo = getProductById("sihoo-m18");
@@ -29,16 +31,16 @@ const featuredProducts = [sihoo, ticova, ergear120, songmicsDesk, lenovo, asus, 
 
 const faqs = [
   {
-    question: "¿Siguen activas las rebajas tras Black Friday y en diciembre?",
-    answer: "Sí. Muchas marcas de ergonomía (Amazon Basics, ErGear, KOORUI, Philips) mantienen o rotan sus ofertas durante la campaña navideña de diciembre y hasta Reyes. Nuestro bot rastrea Amazon España dos veces al día para detectar qué bajadas siguen vigentes hoy.",
+    question: "¿Siguen activas las rebajas tras Black Friday, Navidad y en Reyes?",
+    answer: "Sí. Muchas marcas de ergonomía (Amazon Basics, ErGear, SONGMICS, naspaluro, Philips) mantienen o rotan sus ofertas entre Black Friday, Reyes y las rebajas de enero. Nuestro bot rastrea Amazon España dos veces al día para detectar qué bajadas siguen vigentes hoy.",
   },
   {
-    question: "¿Merece la pena comprar una silla ergonómica o escritorio en diciembre?",
+    question: "¿Merece la pena comprar una silla ergonómica o standing desk en Reyes?",
     answer: `Sí, sigue siendo una de las mejores épocas del año: varios modelos conservan descuentos de hasta el -${maxDiscountPct}% respecto a su precio habitual, o incluyen cupones canjeables en ficha antes de añadir al carrito.`,
   },
   {
-    question: "¿Cómo funciona la garantía y devoluciones en campaña navideña?",
-    answer: "Amazon amplía habitualmente su plazo de devolución durante las compras de final de año hasta el 31 de enero. Esto te permite montar la silla o escritorio y probar su comodidad y estabilidad durante varias semanas con total tranquilidad.",
+    question: "¿Cómo funciona la garantía y devoluciones en campaña navideña y Reyes?",
+    answer: "Amazon amplía habitualmente su plazo de devolución durante las compras de final de año hasta finales de enero o febrero. Esto te permite montar la silla o escritorio y probar su comodidad y estabilidad durante varias semanas con total tranquilidad.",
   },
   {
     question: "¿Cómo identificar si un descuento en Amazon es real?",
@@ -49,8 +51,8 @@ const faqs = [
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Ofertas Navidad y Post-Black Friday 2026: Sillas Ergonómicas y Escritorios",
-  description: `Guía actualizada hoy de ofertas en Amazon España: rebajas activas de hasta el -${maxDiscountPct}% en sillas ergonómicas, escritorios elevables y monitores para teletrabajo.`,
+  headline: "Ofertas Standing Desk y Sillas de Oficina: Reyes y Post-Black Friday 2026",
+  description: `Chollos activos hoy en Amazon España (hasta -${maxDiscountPct}%): standing desk desde ${minDeskFloor} € y sillas ergonómicas desde ${minChairFloor} € en Reyes y Black Friday 2026.`,
   image: "https://m.media-amazon.com/images/I/61nb9ErcVpL._AC_SL1500_.jpg",
   author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros/" },
   publisher: {
@@ -64,8 +66,8 @@ const jsonLd = {
 ---
 
 <Layout
-  title={`Ofertas Sillas de Oficina y Escritorios [Navidad y Black Friday 2026]`}
-  description={`Chollos activos hoy en Amazon España: rebajas de hasta el -${maxDiscountPct}% en sillas de oficina ergonómicas, escritorios elevables y monitores de teletrabajo.`}
+  title={`Ofertas Standing Desk y Sillas (-${maxDiscountPct}%): Black Friday y Reyes`}
+  description={`Chollos activos hoy en Amazon España (hasta -${maxDiscountPct}%): standing desk desde ${minDeskFloor} € y sillas de oficina desde ${minChairFloor} € en Reyes y Black Friday 2026.`}
   ogImage="https://m.media-amazon.com/images/I/61nb9ErcVpL._AC_SL1500_.jpg"
 >
   <Fragment slot="head">
@@ -77,27 +79,27 @@ const jsonLd = {
       <Breadcrumbs
         items={[
           { label: "Guías", href: "/guias/" },
-          { label: "Ofertas Navidad 2026", href: "/guias/black-friday-setups-ergonomia/" },
+          { label: "Ofertas Reyes y Black Friday 2026", href: "/guias/black-friday-setups-ergonomia/" },
         ]}
       />
     </nav>
 
     <header class="space-y-4">
       <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">
-        Campaña Navidad y Post-Black Friday 2026
+        Campaña Reyes, Fin de Año y Post-Black Friday 2026
       </span>
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-        Mejores ofertas hoy en sillas ergonómicas y escritorios elevables
+        Mejores ofertas hoy en standing desk y sillas de oficina (-{maxDiscountPct}%)
       </h1>
       <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-        Entre el final del Black Friday y la campaña de Navidad es cuando más rotan los precios en equipamiento de oficina y teletrabajo.
-        Monitorizamos cada 12 horas los modelos que merecen la pena por su construcción y fiabilidad para que aproveches las bajadas reales sin caer en falsos descuentos.
+        Entre el post-Black Friday, Reyes y las rebajas de enero es cuando más rotan los precios en equipamiento de oficina y teletrabajo.
+        Monitorizamos cada 12 horas los modelos que merecen la pena para que aproveches las bajadas reales (sillas desde {minChairFloor} € y escritorios desde {minDeskFloor} €) sin caer en falsos descuentos.
       </p>
     </header>
 
     <section class="space-y-6">
       <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
-        3 consejos clave para cazar chollos en diciembre sin equivocarte
+        3 consejos clave para cazar chollos en Reyes y rebajas sin equivocarte
       </h2>
       <div class="grid sm:grid-cols-3 gap-4">
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/80 p-5 space-y-2">

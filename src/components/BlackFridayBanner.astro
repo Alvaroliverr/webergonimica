@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {
-  targetDate = "2026-12-25T00:00:00+01:00",
+  targetDate = "2027-01-06T23:59:59+01:00",
 } = Astro.props;
 
 const { count: activeOffersCount, maxDiscountPct } = getDealSummary();
@@ -15,7 +15,7 @@ const { count: activeOffersCount, maxDiscountPct } = getDealSummary();
 
 <aside
   data-ui="bf-banner"
-  aria-label="Campaña de ofertas de diciembre 2026 en directo"
+  aria-label="Campaña de rebajas de Reyes y enero en directo"
   class="sticky top-0 z-50 bg-slate-950 text-white py-2 px-3 sm:px-6 transition-colors duration-200"
 >
   <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
@@ -28,7 +28,7 @@ const { count: activeOffersCount, maxDiscountPct } = getDealSummary();
         <span class="live-signal absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
         <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
       </span>
-      <span>OFERTAS NAVIDAD 2026</span>
+      <span>REBAJAS DE REYES</span>
     </a>
 
     <!-- Titular central + Cuenta atrás -->
@@ -99,7 +99,7 @@ const { count: activeOffersCount, maxDiscountPct } = getDealSummary();
     function initCountdown() {
       const el = document.querySelector("[data-bf-countdown='timer']");
       if (!el) return;
-      const targetStr = el.getAttribute("data-target") || "2026-12-25T00:00:00+01:00";
+      const targetStr = el.getAttribute("data-target") || "2027-01-06T23:59:59+01:00";
       const target = new Date(targetDateNormalize(targetStr)).getTime();
 
       function targetDateNormalize(s) { return s; }
@@ -108,14 +108,14 @@ const { count: activeOffersCount, maxDiscountPct } = getDealSummary();
         const now = Date.now();
         const diff = target - now;
         if (diff <= 0) {
-          el.textContent = "¡Ofertas activas hoy!";
+          el.textContent = "¡Rebajas activas hoy!";
           return;
         }
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
         const mins = Math.floor((diff / (1000 * 60)) % 60);
         const secs = Math.floor((diff / 1000) % 60);
-        el.textContent = "Navidad en " + days + "d " + hours + "h " + mins + "m";
+        el.textContent = "Reyes en " + days + "d " + hours + "h " + mins + "m";
       }
 
       update();
