@@ -1138,8 +1138,8 @@
       "marca": "AOC",
       "asin": "B0FKGY4XLH",
       "imagen": "https://m.media-amazon.com/images/I/71qUakaUMxL._AC_SL1500_.jpg",
-      "precio_aproximado": "99,90 €",
-      "precio_raw": "99.90",
+      "precio_aproximado": "108,50 €",
+      "precio_raw": "108.50",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0FKGY4XLH?tag=eldeskops-21",
       "insignia": "Mejor Valorado",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1170,9 +1170,7 @@
           "respuesta": "Sí, AOC (parte del grupo TPV, el mismo fabricante que Philips en monitores) tiene un catálogo amplio y consolidado específicamente en pantallas para PC."
         }
       ],
-      "en_oferta": true,
-      "precio_anterior": "106,00 €",
-      "badge_oferta": "-6%"
+      "en_oferta": false
     },
     {
       "id": "ergosolid-f80-brazo",
