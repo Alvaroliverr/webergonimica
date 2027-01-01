@@ -71,7 +71,16 @@ const jsonLd = {
                 <img src={resizeAmazonImage(l.imagen, 500)} alt={l.nombre} loading="lazy" width="500" height="500" />
               </a>
               <h3>{l.nombre}</h3>
-              <p class="font-metric">{l.precio_aproximado} · {String(l.valoracion_amazon).replace(".", ",")} de 5 · {fmt(l.num_opiniones)} opiniones</p>
+              <p class="font-metric">
+                {l.precio_aproximado}
+                {l.en_oferta && l.precio_anterior && (
+                  <span class="ml-1.5 text-xs text-slate-400 line-through">{l.precio_anterior}</span>
+                )}
+                {l.en_oferta && l.badge_oferta && (
+                  <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded bg-red-600 text-white text-[11px] font-bold">{l.badge_oferta}</span>
+                )}
+                {" "}· {String(l.valoracion_amazon).replace(".", ",")} de 5 · {fmt(l.num_opiniones)} opiniones
+              </p>
               <p>{l.descripcion}</p>
               <a class="btn" href={l.amazon_affiliate_link} rel="sponsored nofollow noopener" target="_blank">Ver en Amazon</a>
             </li>

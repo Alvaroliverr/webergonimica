@@ -202,6 +202,11 @@ const jsonLd = {
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900 text-white text-[11px] font-bold">
                   {pad.badge}
                 </span>
+                {pad.en_oferta && pad.badge_oferta && (
+                  <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-md bg-red-600 text-white text-[11px] font-bold">
+                    {pad.badge_oferta}
+                  </span>
+                )}
                 <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
                   ★ {String(pad.valoracion_amazon).replace(".", ",")} ({pad.num_opiniones.toLocaleString("es-ES")})
                 </span>
@@ -254,7 +259,12 @@ const jsonLd = {
             <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
               <div>
                 <span class="block text-[11px] text-slate-500">Precio orientativo Amazon</span>
-                <span class="text-xl font-bold text-slate-900 dark:text-slate-50 font-metric">{pad.precio_aproximado}</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-xl font-bold text-slate-900 dark:text-slate-50 font-metric">{pad.precio_aproximado}</span>
+                  {pad.en_oferta && pad.precio_anterior && (
+                    <span class="text-xs text-slate-400 line-through">{pad.precio_anterior}</span>
+                  )}
+                </div>
               </div>
               <a
                 href={pad.amazon_affiliate_link}

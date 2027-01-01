@@ -59,12 +59,88 @@ export function getAffiliateLink(productId: string): string {
   return p ? p.amazon_affiliate_link : "https://www.amazon.es/?tag=eldeskops-21";
 }
 
-/** Resumen dinámico de ofertas activas para banners, portadas y metadatos. */
-export function getDealSummary(): { count: number; maxDiscountPct: number } {
-  const active = products.filter((p) => p.en_oferta);
-  const discounts = active.map((p) =>
-    Math.abs(parseInt((p.badge_oferta ?? "").replace(/[^0-9]/g, "") || "0", 10))
+export interface ActiveDealItem {
+  id: string;
+  filterGroup: "sillas-ergonomicas" | "escritorios-elevables" | "monitores-extras";
+  nombre: string;
+  imagen: string;
+  precio_aproximado: string;
+  precio_anterior?: string;
+  badge_oferta?: string;
+  amazon_affiliate_link: string;
+  valoracion_amazon: number;
+  badge: string;
+  descripcion: string;
+  detailHref: string;
+  detailLabel: string;
+}
+
+const EXTRA_GUIDE_BY_GROUP: Record<ExtraProduct["grupo"], { href: string; label: string }> = {
+  addons: { href: "/guias/accesorios-ergonomicos-menos-60-euros/", label: "Ver guía accesorios" },
+  "walking-pads": { href: "/guias/cintas-de-andar-escritorio-elevable/", label: "Ver guía cintas" },
+  "monitor-arms": { href: "/guias/mejores-brazos-monitor-vesa/", label: "Ver guía brazos VESA" },
+  "monitor-lamps": { href: "/guias/lampara-monitor-para-programar/", label: "Ver guía lámparas" },
+};
+
+function parseDiscountPct(badge?: string): number {
+  return Math.abs(parseInt((badge ?? "").replace(/[^0-9]/g, "") || "0", 10));
+}
+
+/** Lista unificada de ofertas activas entre los 45 productos (catálogo + extras), ordenadas por % de descuento. */
+export function getAllActiveDeals(): ActiveDealItem[] {
+  const catalogDeals: ActiveDealItem[] = products
+    .filter((p) => p.en_oferta)
+    .map((p) => ({
+      id: p.id,
+      filterGroup:
+        p.categoria === "sillas-ergonomicas"
+          ? "sillas-ergonomicas"
+          : p.categoria === "escritorios-elevables"
+            ? "escritorios-elevables"
+            : "monitores-extras",
+      nombre: p.nombre,
+      imagen: p.imagen,
+      precio_aproximado: p.precio_aproximado,
+      precio_anterior: p.precio_anterior,
+      badge_oferta: p.badge_oferta,
+      amazon_affiliate_link: p.amazon_affiliate_link,
+      valoracion_amazon: p.valoracion_amazon,
+      badge: p.insignia,
+      descripcion: p.introduccion,
+      detailHref: `/${p.categoria}/${p.id}/`,
+      detailLabel: `Análisis ${p.nombre.split(" ").slice(0, 2).join(" ")}`,
+    }));
+
+  const extraDeals: ActiveDealItem[] = extras
+    .filter((e) => e.en_oferta)
+    .map((e) => {
+      const guide = EXTRA_GUIDE_BY_GROUP[e.grupo];
+      return {
+        id: e.id,
+        filterGroup: e.grupo === "walking-pads" ? "escritorios-elevables" : "monitores-extras",
+        nombre: e.nombre,
+        imagen: e.imagen,
+        precio_aproximado: e.precio_aproximado,
+        precio_anterior: e.precio_anterior,
+        badge_oferta: e.badge_oferta,
+        amazon_affiliate_link: e.amazon_affiliate_link,
+        valoracion_amazon: e.valoracion_amazon,
+        badge: e.badge,
+        descripcion: e.highlights || e.descripcion || e.badge,
+        detailHref: guide.href,
+        detailLabel: guide.label,
+      };
+    });
+
+  return [...catalogDeals, ...extraDeals].sort(
+    (a, b) => parseDiscountPct(b.badge_oferta) - parseDiscountPct(a.badge_oferta)
   );
+}
+
+/** Resumen dinámico de ofertas activas (catálogo + extras) para banners, portadas y metadatos. */
+export function getDealSummary(): { count: number; maxDiscountPct: number } {
+  const active = getAllActiveDeals();
+  const discounts = active.map((d) => parseDiscountPct(d.badge_oferta));
   return {
     count: active.length,
     maxDiscountPct: discounts.length > 0 ? Math.max(...discounts) : 0,
