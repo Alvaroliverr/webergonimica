@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PRODUCTS_PATH = resolve(__dirname, "../src/data/products.json");
+const EXTRAS_PATH = resolve(__dirname, "../src/data/extras.json");
 
 const isDryRun = process.argv.includes("--dry-run");
 const isFast = process.argv.includes("--fast");
@@ -154,6 +155,12 @@ export async function fetchAmazonPrice(asin) {
 
 const HOST = "www.eldeskops.com";
 const INDEXNOW_KEY = "81a1f37f2a254962c7518465c4452477";
+const EXTRA_GUIDE_URLS = {
+  addons: ["/guias/accesorios-ergonomicos-menos-60-euros", "/guias/lampara-monitor-para-programar"],
+  "walking-pads": ["/guias/cintas-de-andar-escritorio-elevable"],
+  "monitor-arms": ["/guias/mejores-brazos-monitor-vesa"],
+  "monitor-lamps": ["/guias/lampara-monitor-para-programar"],
+};
 
 function notifyIndexNow(changedItems) {
   return new Promise((resolvePromise) => {
@@ -161,7 +168,11 @@ function notifyIndexNow(changedItems) {
       const urls = new Set([
         `https://${HOST}/`,
         `https://${HOST}/guias/black-friday-setups-ergonomia`,
-        ...changedItems.map((item) => `https://${HOST}/${item.categoria}/${item.id}`),
+        ...changedItems.flatMap((item) =>
+          item.grupo
+            ? (EXTRA_GUIDE_URLS[item.grupo] || []).map((p) => `https://${HOST}${p}`)
+            : [`https://${HOST}/${item.categoria}/${item.id}`]
+        ),
       ]);
       const payload = JSON.stringify({
         host: HOST,
@@ -205,32 +216,19 @@ function notifyIndexNow(changedItems) {
   });
 }
 
-async function main() {
-  console.log(`=======================================================`);
-  console.log(`  BOT RASTREADOR DE PRECIOS - ELDESKOPS`);
-  console.log(`  Fecha: ${new Date().toLocaleString("es-ES")}`);
-  console.log(`  Modo: ${isDryRun ? "DRY-RUN (Simulación sin push)" : "PRODUCCIÓN (Actualiza y sube a Git)"}`);
-  if (limitIndex !== -1) console.log(`  Límite de prueba: Primeros ${maxProducts} productos`);
-  console.log(`=======================================================\n`);
-
-  const rawData = JSON.parse(readFileSync(PRODUCTS_PATH, "utf8"));
-  let changesCount = 0;
-  let matchesCount = 0;
-  let errorsCount = 0;
-  const changesList = [];
-
-  const totalToScan = Math.min(rawData.products.length, maxProducts);
-
-  for (let i = 0; i < totalToScan; i++) {
-    const p = rawData.products[i];
+async function scanCatalogList(list, label, state) {
+  let listChanged = false;
+  for (let i = 0; i < list.length && state.scanned < maxProducts; i++) {
+    const p = list[i];
     if (!p.asin) continue;
 
-    process.stdout.write(`[${i + 1}/${totalToScan}] ${p.nombre} (${p.asin})... `);
+    state.scanned++;
+    process.stdout.write(`[${label} ${state.scanned}/${state.totalTarget}] ${p.nombre} (${p.asin})... `);
     const currentPrice = parseFloat(p.precio_raw);
     const newPrice = await fetchAmazonPrice(p.asin);
 
     if (newPrice === null) {
-      errorsCount++;
+      state.errorsCount++;
       console.log(`⚠️ No se pudo obtener precio (posible bloqueo temporal)`);
       await delay(DELAY_MS);
       continue;
@@ -243,13 +241,11 @@ async function main() {
       const pctDrop = isDiscount ? Math.round(((regularPrice - newPrice) / regularPrice) * 100) : 0;
 
       if (isDiscount && pctDrop >= 5) {
-        // Marcamos oferta activa
         p.en_oferta = true;
         p.precio_anterior = p.precio_anterior || p.precio_aproximado;
         p.badge_oferta = `-${pctDrop}%`;
         console.log(`🔥 OFERTA: ${currentPrice} € -> ${newPrice} € (${p.badge_oferta})`);
       } else {
-        // Si subió o volvió al precio regular, desactivamos oferta
         if (p.en_oferta) {
           p.en_oferta = false;
           delete p.precio_anterior;
@@ -260,48 +256,84 @@ async function main() {
 
       p.precio_raw = String(newPrice.toFixed(2));
       p.precio_aproximado = formatSpanishPrice(newPrice);
-      changesCount++;
-      changesList.push({
+      state.changesCount++;
+      listChanged = true;
+      state.changesList.push({
+        origen: label,
         id: p.id,
-        categoria: p.categoria,
+        categoria: p.categoria || p.grupo,
+        grupo: p.grupo,
         nombre: p.nombre,
         anterior: `${currentPrice} €`,
         nuevo: `${newPrice} €`,
         oferta: p.badge_oferta || "No",
       });
     } else {
-      matchesCount++;
+      state.matchesCount++;
       console.log(`✓ Al día (${p.precio_aproximado})`);
     }
 
     await delay(DELAY_MS);
   }
+  return listChanged;
+}
+
+async function main() {
+  console.log(`=======================================================`);
+  console.log(`  BOT RASTREADOR DE PRECIOS - ELDESKOPS`);
+  console.log(`  Fecha: ${new Date().toLocaleString("es-ES")}`);
+  console.log(`  Modo: ${isDryRun ? "DRY-RUN (Simulación sin push)" : "PRODUCCIÓN (Actualiza y sube a Git)"}`);
+  if (limitIndex !== -1) console.log(`  Límite de prueba: Primeros ${maxProducts} productos`);
+  console.log(`=======================================================\n`);
+
+  const rawData = JSON.parse(readFileSync(PRODUCTS_PATH, "utf8"));
+  const extrasData = JSON.parse(readFileSync(EXTRAS_PATH, "utf8"));
+  const totalAvailable = rawData.products.length + extrasData.extras.length;
+  const state = {
+    scanned: 0,
+    totalTarget: Math.min(totalAvailable, maxProducts),
+    changesCount: 0,
+    matchesCount: 0,
+    errorsCount: 0,
+    changesList: [],
+  };
+
+  const productsChanged = await scanCatalogList(rawData.products, "CATÁLOGO", state);
+  const extrasChanged = await scanCatalogList(extrasData.extras, "EXTRAS", state);
 
   console.log(`\n-------------------------------------------------------`);
   console.log(`  RESUMEN DE EJECUCIÓN`);
-  console.log(`  - Productos escaneados: ${totalToScan}`);
-  console.log(`  - Precios al día (sin cambios): ${matchesCount}`);
-  console.log(`  - Cambios detectados: ${changesCount}`);
-  console.log(`  - No obtenidos (timeouts o captcha): ${errorsCount}`);
+  console.log(`  - Productos escaneados: ${state.scanned} (catálogo + extras)`);
+  console.log(`  - Precios al día (sin cambios): ${state.matchesCount}`);
+  console.log(`  - Cambios detectados: ${state.changesCount}`);
+  console.log(`  - No obtenidos (timeouts o captcha): ${state.errorsCount}`);
   console.log(`-------------------------------------------------------`);
 
-  if (changesCount > 0) {
+  if (state.changesCount > 0) {
     console.log(`\nDetalle de variaciones:`);
-    console.table(changesList);
+    console.table(state.changesList.map(({ origen, id, nombre, anterior, nuevo, oferta }) => ({
+      origen, id, nombre, anterior, nuevo, oferta,
+    })));
 
     if (!isDryRun) {
-      console.log(`[INFO] Guardando datos en ${PRODUCTS_PATH}...`);
-      writeFileSync(PRODUCTS_PATH, JSON.stringify(rawData, null, 2) + "\n", "utf8");
+      if (productsChanged) {
+        console.log(`[INFO] Guardando datos en ${PRODUCTS_PATH}...`);
+        writeFileSync(PRODUCTS_PATH, JSON.stringify(rawData, null, 2) + "\n", "utf8");
+      }
+      if (extrasChanged) {
+        console.log(`[INFO] Guardando datos en ${EXTRAS_PATH}...`);
+        writeFileSync(EXTRAS_PATH, JSON.stringify(extrasData, null, 2) + "\n", "utf8");
+      }
 
       try {
         console.log("[INFO] Haciendo commit y push a GitHub para desplegar en Vercel...");
-        execSync("git add src/data/products.json", { stdio: "inherit" });
+        execSync("git add src/data/products.json src/data/extras.json", { stdio: "inherit" });
         execSync(`git commit -m "Actualiza precios automáticos de Amazon [Bot ZimaBlade ${new Date().toLocaleDateString("es-ES")}]"`, { stdio: "inherit" });
         execSync("git push origin main", { stdio: "inherit" });
         console.log("[SUCCESS] Cambios subidos correctamente. Vercel reconstruirá la web automáticamente.");
         console.log("[INFO] Esperando 35s para despliegue en Vercel antes de avisar a IndexNow...");
         await delay(35000);
-        await notifyIndexNow(changesList);
+        await notifyIndexNow(state.changesList);
       } catch (gitErr) {
         console.error("[ERROR] Error al hacer git push:", gitErr.message);
       }

@@ -4,39 +4,11 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import FaqAccordion from "../../components/FaqAccordion.astro";
 import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
 
-// Datos leídos en las fichas de Amazon.es el 2 de diciembre de 2026.
-const lamps = [
-  {
-    name: "Quntis lámpara de monitor 41 cm, control táctil y mando",
-    asin: "B08DKQ3JG1",
-    img: "51p1Ui5sa7L",
-    price: "49,99 €",
-    rating: "4,6",
-    reviews: 13686,
-    note: "La más valorada y con más opiniones de la lista. Compatible con monitores de 17 a 27 pulgadas según su ficha.",
-  },
-  {
-    name: "OOWOLF luz de monitor LED 41 cm",
-    asin: "B0B5D6L3K1",
-    img: "51i9anEV3LL",
-    price: "35,99 €",
-    rating: "4,3",
-    reviews: 470,
-    note: "La opción intermedia: cuesta unos 14 € menos que la Quntis, con menos opiniones y nota algo más baja.",
-  },
-  {
-    name: "Quntis luz de monitor 40 cm, atenuación automática",
-    asin: "B0DTYXQTG7",
-    img: "612g7ay1UUL",
-    price: "41,96 €",
-    rating: "4,3",
-    reviews: 141,
-    note: "Ajusta el brillo sola según la luz de la habitación. Tiene pocas opiniones todavía.",
-  },
-];
+import { getMonitorLamps, getMinExtraPriceFloor } from "../../data/products";
+import { resizeAmazonImage } from "../../utils/image";
 
-const link = (asin: string) => `https://www.amazon.es/dp/${asin}?tag=eldeskops-21`;
-const img = (id: string) => `https://m.media-amazon.com/images/I/${id}._AC_SL500_.jpg`;
+const lamps = getMonitorLamps();
+const minLampFloor = getMinExtraPriceFloor(lamps);
 const fmt = (n: number) => n.toLocaleString("es-ES", { useGrouping: "always" });
 
 const faqs = [
@@ -58,8 +30,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "Lámpara de monitor para programar: 3 opciones con opiniones",
-  description: "Tres barras de luz para monitor de Amazon.es con al menos 100 opiniones, con precio y nota leídos de cada ficha.",
-  image: img(lamps[0].img),
+  description: "Tres barras de luz para monitor de Amazon.es con al menos 100 opiniones, con precio y nota actualizados automáticamente.",
+  image: lamps[0]?.imagen,
   author: { "@type": "Organization", name: "ElDeskOps", url: "https://www.eldeskops.com/sobre-nosotros/" },
   publisher: { "@type": "Organization", name: "ElDeskOps", logo: { "@type": "ImageObject", url: "https://www.eldeskops.com/favicon.svg" } },
   datePublished: "2026-10-29",
@@ -68,9 +40,9 @@ const jsonLd = {
 ---
 
 <Layout
-  title="Lámpara de monitor para programar: 3 opciones"
-  description="Tres barras de luz para monitor de Amazon.es con al menos 100 opiniones, desde 34 €, con precio y nota leídos de cada ficha."
-  ogImage={img(lamps[0].img)}
+  title="Lámpara de monitor para programar: 3 opciones [2027]"
+  description={`Tres barras de luz para monitor de Amazon.es con al menos 100 opiniones, desde ${minLampFloor} €, con precio y nota actualizados de cada ficha.`}
+  ogImage={lamps[0]?.imagen}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -85,7 +57,7 @@ const jsonLd = {
       <header>
         <h1>Lámpara de monitor para programar</h1>
         <p>
-          Tres barras de luz de Amazon.es con más de 100 opiniones, desde 34,18 €. Se apoyan encima de la
+          Tres barras de luz de Amazon.es con más de 100 opiniones, desde {lamps[1]?.precio_aproximado ?? `${minLampFloor} €`}. Se apoyan encima de la
           pantalla e iluminan la mesa sin reflejos.
         </p>
       </header>
@@ -95,19 +67,18 @@ const jsonLd = {
         <ul class="grid gap-6 md:grid-cols-3">
           {lamps.map((l) => (
             <li class="flex flex-col gap-3">
-              <a href={link(l.asin)} rel="sponsored nofollow noopener" target="_blank" class="frame md" style="display:block">
-                <img src={img(l.img)} alt={l.name} loading="lazy" width="500" height="500" />
+              <a href={l.amazon_affiliate_link} rel="sponsored nofollow noopener" target="_blank" class="frame md" style="display:block">
+                <img src={resizeAmazonImage(l.imagen, 500)} alt={l.nombre} loading="lazy" width="500" height="500" />
               </a>
-              <h3>{l.name}</h3>
-              <p class="font-metric">{l.price} · {l.rating} de 5 · {fmt(l.reviews)} opiniones</p>
-              <p>{l.note}</p>
-              <a class="btn" href={link(l.asin)} rel="sponsored nofollow noopener" target="_blank">Ver en Amazon</a>
+              <h3>{l.nombre}</h3>
+              <p class="font-metric">{l.precio_aproximado} · {String(l.valoracion_amazon).replace(".", ",")} de 5 · {fmt(l.num_opiniones)} opiniones</p>
+              <p>{l.descripcion}</p>
+              <a class="btn" href={l.amazon_affiliate_link} rel="sponsored nofollow noopener" target="_blank">Ver en Amazon</a>
             </li>
           ))}
         </ul>
         <p class="mt-8 max-w-[66ch]">
-          Precio, nota y número de opiniones son los de cada ficha de Amazon.es el 29 de octubre de 2026 y
-          pueden cambiar. No hemos probado las lámparas físicamente.
+          Precios y disponibilidad contrastados automáticamente cada 12 horas en Amazon.es. No hemos probado las lámparas físicamente.
         </p>
       </section>
 

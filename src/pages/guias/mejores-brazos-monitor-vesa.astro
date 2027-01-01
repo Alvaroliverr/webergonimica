@@ -5,108 +5,16 @@ import KeyTakeaways from "../../components/KeyTakeaways.astro";
 import FaqAccordion from "../../components/FaqAccordion.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
-import { getProductById } from "../../data/products";
+import { getProductById, getMonitorArms, getMinExtraPriceFloor } from "../../data/products";
 import { resizeAmazonImage } from "../../utils/image";
 
-const ergosolidF80 = getProductById("ergosolid-f80-brazo");
 const bontecSingle = getProductById("bontec-soporte-monitor");
-
-interface ArmItem {
-  name: string;
-  badge: string;
-  type: "single" | "dual" | "ultrawide";
-  typeLabel: string;
-  asin: string;
-  image: string;
-  price: string;
-  rating: string;
-  reviews: number;
-  sizeRange: string;
-  vesa: string;
-  highlights: string;
-  detailHref?: string;
-}
-
-const arms: ArmItem[] = [
-  {
-    name: ergosolidF80?.nombre ?? "ErgoSolid F80",
-    badge: "Equilibrado (1 Monitor)",
-    type: "single",
-    typeLabel: "1 monitor · 17\"–32\"",
-    asin: ergosolidF80?.asin ?? "B091D2CKC7",
-    image: ergosolidF80?.imagen ?? "https://m.media-amazon.com/images/I/611nuahs6+L._AC_SL1500_.jpg",
-    price: ergosolidF80?.precio_aproximado ?? "35,99 €",
-    rating: String(ergosolidF80?.valoracion_amazon ?? "4.7").replace(".", ","),
-    reviews: ergosolidF80?.num_opiniones ?? 4157,
-    sizeRange: "17\" a 32\"",
-    vesa: "75×75 / 100×100",
-    highlights:
-      "Pistón de gas muy estable para subir la pantalla a la altura exacta de tus ojos, rotación 360° (modo vertical para código) y gestión de cables oculta.",
-    detailHref: "/monitores/ergosolid-f80-brazo/",
-  },
-  {
-    name: "Invision MX200 Brazo de Gas (19\"–32\")",
-    badge: "Más Opiniones (10.000+)",
-    type: "single",
-    typeLabel: "1 monitor · 19\"–32\"",
-    asin: "B09963RQ6Y",
-    image: "https://m.media-amazon.com/images/I/71jG7aG2wuL._AC_SL1500_.jpg",
-    price: "29,99 €",
-    rating: "4,7",
-    reviews: 10196,
-    sizeRange: "19\" a 32\"",
-    vesa: "75×75 / 100×100",
-    highlights:
-      "Uno de los brazos simples más vendidos de Amazon España por debajo de 30 € con más de 10.000 valoraciones. Incluye abrazadera de borde u ojal pasacables.",
-  },
-  {
-    name: "ErgoSolid F160-G Soporte Doble Monitor",
-    badge: "Top 2 Monitores (17\"–32\")",
-    type: "dual",
-    typeLabel: "2 monitores · 17\"–32\"",
-    asin: "B0GMX3QTML",
-    image: "https://m.media-amazon.com/images/I/51li+EApCAL._AC_SL1500_.jpg",
-    price: "49,99 €",
-    rating: "4,6",
-    reviews: 2184,
-    sizeRange: "Dos de 17\" a 32\"",
-    vesa: "75×75 / 100×100",
-    highlights:
-      "Doble brazo independiente con muelle de gas en una sola abrazadera de mesa. Permite alinear dos pantallas de 27\" o poner una en vertical sin peanas estorbando.",
-  },
-  {
-    name: "BONTEC Soporte Doble A Gas (24\"–34\")",
-    badge: "Pantallas Grandes (2×34\")",
-    type: "dual",
-    typeLabel: "2 monitores · 24\"–34\"",
-    asin: "B0FJDG6FB7",
-    image: "https://m.media-amazon.com/images/I/61vDjJH77wL._AC_SL1500_.jpg",
-    price: "59,99 €",
-    rating: "4,5",
-    reviews: 276,
-    sizeRange: "Dos de 24\" a 34\"",
-    vesa: "75×75 / 100×100",
-    highlights:
-      "Pensado si tus pantallas superan las 27–32 pulgadas y necesitas mayor alcance de brazo para evitar que choquen los marcos entre sí.",
-  },
-  {
-    name: "Invision Brazo Alta Carga (24\"–40\")",
-    badge: "Para Ultrawide / Curvos",
-    type: "ultrawide",
-    typeLabel: "Ultrawide · 24\"–40\"",
-    asin: "B08B8X4KBV",
-    image: "https://m.media-amazon.com/images/I/71jv-B1gVJL._AC_SL1500_.jpg",
-    price: "59,99 €",
-    rating: "4,7",
-    reviews: 7919,
-    sizeRange: "24\" a 40\"",
-    vesa: "75×75 / 100×100",
-    highlights:
-      "Pistón reforzado con casi 8.000 valoraciones diseñado para monitores ultrapanorámicos o curvos pesados donde un brazo básico de 30 € cede hacia abajo.",
-  },
-];
-
-const linkFor = (asin: string) => `https://www.amazon.es/dp/${asin}?tag=eldeskops-21`;
+const arms = getMonitorArms();
+const ergosolidF80 = arms[0];
+const minArmFloor = getMinExtraPriceFloor(arms);
+const minArmStr = arms.reduce((a, b) =>
+  (Number.parseFloat(a.precio_raw) <= Number.parseFloat(b.precio_raw) ? a : b)
+).precio_aproximado;
 
 const todayIso = new Date().toISOString().split("T")[0];
 const todayEs = new Date().toLocaleDateString("es-ES", {
@@ -139,7 +47,7 @@ const jsonLd = {
   headline: "Mejores Brazos de Monitor VESA Simples y Dobles [Guía 2027]",
   description:
     "Comparamos los 5 mejores brazos de monitor con pistón de gas en Amazon.es: opciones para 1 pantalla (ErgoSolid F80, Invision), 2 monitores (F160-G, BONTEC) y ultrawide hasta 40\".",
-  image: arms[0].image,
+  image: arms[0]?.imagen,
   datePublished: "2026-12-27",
   dateModified: todayIso,
   author: {
@@ -152,8 +60,8 @@ const jsonLd = {
 
 <Layout
   title="Mejores Brazos de Monitor VESA (1, 2 Pantallas y Ultrawide) [2027]"
-  description='Comparativa de brazos articulados de gas para monitor: ErgoSolid F80, Invision 19-32", brazos dobles F160-G/BONTEC y soporte ultrawide hasta 40" (desde 29 €).'
-  ogImage={arms[0].image}
+  description={`Comparativa de brazos articulados de gas para monitor: ErgoSolid F80, Invision 19-32", brazos dobles F160-G/BONTEC y soporte ultrawide hasta 40" (desde ${minArmFloor} €).`}
+  ogImage={arms[0]?.imagen}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -185,10 +93,10 @@ const jsonLd = {
     <KeyTakeaways
       title="Veredicto rápido: qué brazo elegir según tus pantallas"
       points={[
-        { label: "1 monitor estándar (17\"–32\")", text: `${ergosolidF80?.nombre ?? "ErgoSolid F80"} (${ergosolidF80?.precio_aproximado ?? "35,99 €"}) o Invision MX200 (29,99 €): pistón suave, giro vertical y miles de valoraciones.` },
-        { label: "2 monitores (hasta 32\")", text: "ErgoSolid F160-G Doble (49,99 €): dos brazos independientes en una sola abrazadera para setups de programación." },
-        { label: "2 monitores grandes (24\"–34\")", text: "BONTEC Doble A Gas (59,99 €): mayor alcance lateral si usas dos pantallas anchas." },
-        { label: "Monitor ultrawide / curvo (hasta 40\")", text: "Invision Alta Carga (59,99 €): pistón reforzado para evitar que pantallas pesadas se inclinen hacia delante." },
+        { label: "1 monitor estándar (17\"–32\")", text: `${ergosolidF80?.nombre ?? "ErgoSolid F80"} (${ergosolidF80?.precio_aproximado}) o Invision MX200 (${arms[1]?.precio_aproximado}): pistón suave, giro vertical y miles de valoraciones.` },
+        { label: "2 monitores (hasta 32\")", text: `ErgoSolid F160-G Doble (${arms[2]?.precio_aproximado}): dos brazos independientes en una sola abrazadera para setups de programación.` },
+        { label: "2 monitores grandes (24\"–34\")", text: `BONTEC Doble A Gas (${arms[3]?.precio_aproximado}): mayor alcance lateral si usas dos pantallas anchas.` },
+        { label: "Monitor ultrawide / curvo (hasta 40\")", text: `Invision Alta Carga (${arms[4]?.precio_aproximado}): pistón reforzado para evitar que pantallas pesadas se inclinen hacia delante.` },
       ]}
       note={bontecSingle ? `¿Buscas la opción individual más barata sin pistón de gas de alta carga? Revisa también el ${bontecSingle.nombre} (${bontecSingle.precio_aproximado}).` : undefined}
     />
@@ -204,7 +112,7 @@ const jsonLd = {
             Filtra por número de monitores
           </h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 m-0" id="arm-summary">
-            Mostrando las 5 configuraciones verificadas en Amazon.es (desde 29,99 €).
+            Mostrando las {arms.length} configuraciones verificadas en Amazon.es (desde {minArmStr}).
           </p>
         </div>
 
@@ -236,11 +144,11 @@ const jsonLd = {
                   {arm.badge}
                 </span>
                 <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
-                  ★ {arm.rating} ({arm.reviews.toLocaleString("es-ES")})
+                  ★ {String(arm.valoracion_amazon).replace(".", ",")} ({arm.num_opiniones.toLocaleString("es-ES")})
                 </span>
                 <img
-                  src={resizeAmazonImage(arm.image, 400)}
-                  alt={arm.name}
+                  src={resizeAmazonImage(arm.imagen, 400)}
+                  alt={arm.nombre}
                   class="max-h-36 w-auto object-contain"
                   loading="lazy"
                   width="240"
@@ -253,7 +161,7 @@ const jsonLd = {
                   {arm.typeLabel} · VESA {arm.vesa}
                 </span>
                 <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50 mt-1 leading-snug">
-                  {arm.name}
+                  {arm.nombre}
                 </h3>
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                   {arm.highlights}
@@ -266,7 +174,7 @@ const jsonLd = {
                 <div>
                   <span class="block text-[11px] text-slate-500">Precio orientativo</span>
                   <span class="text-xl font-bold text-slate-900 dark:text-slate-50 font-metric">
-                    {arm.price}
+                    {arm.precio_aproximado}
                   </span>
                 </div>
                 {arm.detailHref && (
@@ -277,12 +185,12 @@ const jsonLd = {
               </div>
 
               <a
-                href={linkFor(arm.asin)}
+                href={arm.amazon_affiliate_link}
                 target="_blank"
                 rel="sponsored nofollow noopener"
                 class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2.5 text-sm font-bold text-slate-950 transition-transform duration-150 hover:scale-[1.01]"
               >
-                <span>Ver en Amazon ({arm.price})</span>
+                <span>Ver en Amazon ({arm.precio_aproximado})</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>

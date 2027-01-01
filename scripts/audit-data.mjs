@@ -7,11 +7,14 @@ console.log('       INFORME DE AUDITORÍA Y ESTADO DE DATOS       ');
 console.log('                   ElDeskOps.com                    ');
 console.log('====================================================\n');
 
-// 1. BASE DE DATOS DE PRODUCTOS
+// 1. BASE DE DATOS DE PRODUCTOS (CATÁLOGO + EXTRAS)
 const productsRaw = JSON.parse(fs.readFileSync('./src/data/products.json', 'utf8'));
+const extrasRaw = JSON.parse(fs.readFileSync('./src/data/extras.json', 'utf8'));
 const products = productsRaw.products;
+const extras = extrasRaw.extras || [];
+const allTracked = [...products, ...extras];
 
-console.log(`[1] PRODUCTOS Y PRECIOS (${products.length} productos registrados):`);
+console.log(`[1] PRODUCTOS Y PRECIOS (${products.length} catálogo + ${extras.length} extras = ${allTracked.length} en bot):`);
 let issues = [];
 let totalAsins = new Set();
 let affiliateTagIssues = [];
@@ -24,8 +27,10 @@ const categories = {
   'monitores': 0
 };
 
-products.forEach((p) => {
-  categories[p.categoria] = (categories[p.categoria] || 0) + 1;
+allTracked.forEach((p) => {
+  if (p.categoria) {
+    categories[p.categoria] = (categories[p.categoria] || 0) + 1;
+  }
 
   // ASIN
   if (!p.asin || p.asin.length !== 10) issues.push(`ASIN incorrecto en ${p.id}: "${p.asin}"`);
@@ -48,13 +53,16 @@ products.forEach((p) => {
   }
 });
 
-console.log(`  - Categorías: Sillas (${categories['sillas-ergonomicas']}), Escritorios (${categories['escritorios-elevables']}), Monitores (${categories['monitores']}).`);
-console.log(`  - ASINs únicos y válidos: ${totalAsins.size} / ${products.length} (100%).`);
-console.log(`  - Tag de afiliado 'eldeskops-21': ${products.length - affiliateTagIssues.length} / ${products.length} productos verificados.`);
+console.log(`  - Categorías catálogo: Sillas (${categories['sillas-ergonomicas']}), Escritorios (${categories['escritorios-elevables']}), Monitores (${categories['monitores']}).`);
+console.log(`  - ASINs únicos y válidos (catálogo + extras): ${totalAsins.size} / ${allTracked.length} (${totalAsins.size === allTracked.length && issues.length === 0 ? '100%' : 'CON INCIDENCIAS'}).`);
+if (issues.length > 0) console.log(`    ! Incidencias ASIN:`, issues);
+console.log(`  - Tag de afiliado 'eldeskops-21': ${allTracked.length - affiliateTagIssues.length} / ${allTracked.length} productos verificados.`);
 if (affiliateTagIssues.length > 0) console.log(`    ! Faltan en:`, affiliateTagIssues);
 
-console.log(`  - Precios formateados en euros y precio_raw numérico: ${products.length - priceIssues.length} / ${products.length}.`);
-console.log(`  - Imágenes alojadas en CDN oficial de Amazon: ${products.length - imgIssues.length} / ${products.length}.`);
+console.log(`  - Precios formateados en euros y precio_raw numérico: ${allTracked.length - priceIssues.length} / ${allTracked.length}.`);
+if (priceIssues.length > 0) console.log(`    ! Incidencias precio:`, priceIssues);
+console.log(`  - Imágenes alojadas en CDN oficial de Amazon: ${allTracked.length - imgIssues.length} / ${allTracked.length}.`);
+if (imgIssues.length > 0) console.log(`    ! Incidencias imagen:`, imgIssues);
 
 // 2. REVISIÓN DE GUÍAS EDITORIALES
 console.log(`\n[2] GUÍAS EDITORIALES:`);

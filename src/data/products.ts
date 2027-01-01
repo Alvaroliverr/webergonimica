@@ -3,6 +3,7 @@
 // siempre a través de estas funciones, para que un cambio de forma en el JSON
 // solo se tenga que arreglar en un sitio.
 import raw from "./products.json";
+import rawExtras from "./extras.json";
 
 export interface Faq {
   pregunta: string;
@@ -123,3 +124,132 @@ export function getDecisionPoints(product: Product): { buyIf: string[]; avoidIf:
 
   return { buyIf, avoidIf };
 }
+
+export interface ExtraProduct {
+  id: string;
+  grupo: "addons" | "walking-pads" | "monitor-arms" | "monitor-lamps";
+  categoria_objetivo?: string;
+  nombre: string;
+  asin: string;
+  imagen: string;
+  precio_aproximado: string;
+  precio_raw: string;
+  precio_anterior?: string;
+  en_oferta?: boolean;
+  badge_oferta?: string;
+  amazon_affiliate_link: string;
+  badge: string;
+  valoracion_amazon: number;
+  num_opiniones: number;
+  descripcion?: string;
+  speed?: string;
+  noiseAndMotor?: string;
+  loadCapacity?: string;
+  beltSize?: string;
+  weight?: string;
+  incline?: string;
+  highlights?: string;
+  buyIf?: string;
+  avoidIf?: string;
+  type?: "single" | "dual" | "ultrawide";
+  typeLabel?: string;
+  sizeRange?: string;
+  vesa?: string;
+}
+
+const extras = (rawExtras as { extras: ExtraProduct[] }).extras;
+
+export function getExtrasByGroup(grupo: ExtraProduct["grupo"]): ExtraProduct[] {
+  return extras.filter((e) => e.grupo === grupo);
+}
+
+/** Devuelve los 6 accesorios ergonómicos con ErgoSolid F80 sincronizado en vivo desde products.json. */
+export function getAddons(): ExtraProduct[] {
+  const f80 = getProductById("ergosolid-f80-brazo");
+  const baseAddons = getExtrasByGroup("addons");
+  const f80Addon: ExtraProduct | null = f80
+    ? {
+        id: "brazo-monitor-ergosolid-f80",
+        grupo: "addons",
+        categoria_objetivo: "monitores",
+        nombre: `Brazo Articulado con Pistón de Gas ${f80.nombre}`,
+        asin: f80.asin,
+        imagen: f80.imagen,
+        precio_aproximado: f80.precio_aproximado,
+        precio_raw: f80.precio_raw,
+        precio_anterior: f80.precio_anterior,
+        en_oferta: f80.en_oferta,
+        badge_oferta: f80.badge_oferta,
+        amazon_affiliate_link: f80.amazon_affiliate_link,
+        badge: "Higiene Cervical",
+        valoracion_amazon: f80.valoracion_amazon,
+        num_opiniones: f80.num_opiniones,
+        descripcion:
+          'Compatible VESA 75/100 para monitores de 17" a 32". Libera el tablero y sitúa la pantalla a la altura exacta de tus ojos.',
+      }
+    : null;
+
+  const list = [...baseAddons];
+  if (f80Addon) list.splice(3, 0, f80Addon);
+  return list;
+}
+
+/** Devuelve las 4 cintas de andar bajo escritorio con precios actualizados por el bot. */
+export function getWalkingPads(): ExtraProduct[] {
+  return getExtrasByGroup("walking-pads");
+}
+
+/** Devuelve los 5 brazos VESA incluyendo ErgoSolid F80 desde products.json + los 4 brazos extra. */
+export function getMonitorArms(): Array<ExtraProduct & { detailHref?: string }> {
+  const f80 = getProductById("ergosolid-f80-brazo");
+  const f80Arm: (ExtraProduct & { detailHref?: string }) | null = f80
+    ? {
+        id: f80.id,
+        grupo: "monitor-arms",
+        nombre: f80.nombre,
+        asin: f80.asin,
+        imagen: f80.imagen,
+        precio_aproximado: f80.precio_aproximado,
+        precio_raw: f80.precio_raw,
+        precio_anterior: f80.precio_anterior,
+        en_oferta: f80.en_oferta,
+        badge_oferta: f80.badge_oferta,
+        amazon_affiliate_link: f80.amazon_affiliate_link,
+        badge: "Equilibrado (1 Monitor)",
+        type: "single",
+        typeLabel: '1 monitor · 17"–32"',
+        valoracion_amazon: f80.valoracion_amazon,
+        num_opiniones: f80.num_opiniones,
+        sizeRange: '17" a 32"',
+        vesa: "75×75 / 100×100",
+        highlights:
+          "Pistón de gas muy estable para subir la pantalla a la altura exacta de tus ojos, rotación 360° (modo vertical para código) y gestión de cables oculta.",
+        detailHref: "/monitores/ergosolid-f80-brazo/",
+      }
+    : null;
+
+  const rest = getExtrasByGroup("monitor-arms");
+  return f80Arm ? [f80Arm, ...rest] : rest;
+}
+
+/** Devuelve las 3 lámparas de monitor compartiendo Quntis 41 cm sin duplicar ASIN. */
+export function getMonitorLamps(): ExtraProduct[] {
+  const quntis41 = extras.find((e) => e.id === "barra-luz-monitor-screenbar");
+  const quntis41Lamp: ExtraProduct | null = quntis41
+    ? {
+        ...quntis41,
+        nombre: "Quntis lámpara de monitor 41 cm, control táctil y mando",
+        descripcion:
+          "La más valorada y con más opiniones de la lista. Compatible con monitores de 17 a 27 pulgadas según su ficha.",
+      }
+    : null;
+  const others = getExtrasByGroup("monitor-lamps");
+  return quntis41Lamp ? [quntis41Lamp, ...others] : others;
+}
+
+/** Precio mínimo redondeado hacia abajo en euros para cualquier lista de productos/extras. */
+export function getMinExtraPriceFloor(items: Array<{ precio_raw: string }>): number {
+  if (items.length === 0) return 0;
+  return Math.floor(Math.min(...items.map((p) => parseFloat(p.precio_raw))));
+}
+

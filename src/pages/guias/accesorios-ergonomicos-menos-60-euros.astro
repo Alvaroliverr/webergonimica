@@ -5,15 +5,11 @@ import KeyTakeaways from "../../components/KeyTakeaways.astro";
 import FaqAccordion from "../../components/FaqAccordion.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
-import rawAddons from "../../data/addons.json";
-import { getProductById } from "../../data/products";
+import { getProductById, getAddons, getMinExtraPriceFloor } from "../../data/products";
 import { resizeAmazonImage } from "../../utils/image";
 
 interface AccessoryMeta {
   id: string;
-  priceNum: number;
-  rating: string;
-  reviews: number;
   problemTag: "cuello-vista" | "espalda-muneca" | "orden-suelo";
   problemLabel: string;
   giftFit: string;
@@ -26,9 +22,6 @@ const bontecMonitorArm = getProductById("bontec-soporte-monitor");
 const metaById: Record<string, AccessoryMeta> = {
   "ruedas-goma-patin": {
     id: "ruedas-goma-patin",
-    priceNum: 24.99,
-    rating: "4,8",
-    reviews: 1820,
     problemTag: "orden-suelo",
     problemLabel: "Suelo y silencio",
     giftFit: "Regalo < 25 €",
@@ -37,9 +30,6 @@ const metaById: Record<string, AccessoryMeta> = {
   },
   "raton-ergonomico-vertical-protoarc": {
     id: "raton-ergonomico-vertical-protoarc",
-    priceNum: 27.54,
-    rating: "4,6",
-    reviews: 3992,
     problemTag: "espalda-muneca",
     problemLabel: "Muñeca y antebrazo",
     giftFit: "Regalo < 30 €",
@@ -48,9 +38,6 @@ const metaById: Record<string, AccessoryMeta> = {
   },
   "bandeja-pasacables-sin-taladro": {
     id: "bandeja-pasacables-sin-taladro",
-    priceNum: 29.99,
-    rating: "4,4",
-    reviews: 102,
     problemTag: "orden-suelo",
     problemLabel: "Orden y mesas elevables",
     giftFit: "Regalo < 30 €",
@@ -59,9 +46,6 @@ const metaById: Record<string, AccessoryMeta> = {
   },
   "reposapies-ergonomico-balanceo": {
     id: "reposapies-ergonomico-balanceo",
-    priceNum: 34.52,
-    rating: "4,3",
-    reviews: 6029,
     problemTag: "espalda-muneca",
     problemLabel: "Piernas y lumbar",
     giftFit: "Regalo < 40 €",
@@ -70,9 +54,6 @@ const metaById: Record<string, AccessoryMeta> = {
   },
   "brazo-monitor-ergosolid-f80": {
     id: "brazo-monitor-ergosolid-f80",
-    priceNum: 36.54,
-    rating: "4,7",
-    reviews: 4157,
     problemTag: "cuello-vista",
     problemLabel: "Cuello y cervicales",
     giftFit: "Top mejora setup",
@@ -82,9 +63,6 @@ const metaById: Record<string, AccessoryMeta> = {
   },
   "barra-luz-monitor-screenbar": {
     id: "barra-luz-monitor-screenbar",
-    priceNum: 49.99,
-    rating: "4,6",
-    reviews: 19157,
     problemTag: "cuello-vista",
     problemLabel: "Fatiga visual",
     giftFit: "Regalo < 50 €",
@@ -94,10 +72,18 @@ const metaById: Record<string, AccessoryMeta> = {
   },
 };
 
-const accessories = rawAddons.addons.map((addon) => ({
+const rawExtras = getAddons();
+const accessories = rawExtras.map((addon) => ({
   ...addon,
+  priceNum: Number.parseFloat(addon.precio_raw) || 0,
+  ratingStr: String(addon.valoracion_amazon).replace(".", ","),
   meta: metaById[addon.id],
 }));
+const priceOf = (id: string) => accessories.find((a) => a.id === id)?.precio_aproximado ?? "";
+const minAccFloor = getMinExtraPriceFloor(rawExtras);
+const maxAccCeil = Math.ceil(Math.max(...accessories.map((a) => a.priceNum), 50));
+const minAccStr = accessories.reduce((a, b) => (a.priceNum <= b.priceNum ? a : b)).precio_aproximado;
+const maxAccStr = accessories.reduce((a, b) => (a.priceNum >= b.priceNum ? a : b)).precio_aproximado;
 
 const todayIso = new Date().toISOString().split("T")[0];
 const todayEs = new Date().toLocaleDateString("es-ES", {
@@ -142,7 +128,7 @@ const jsonLd = {
 
 <Layout
   title="Mejores Accesorios Ergonómicos por Menos de 60 € [Guía y Regalos 2027]"
-  description="Mejora tu postura (o acierta con un regalo útil de teletrabajo) por entre 24 € y 50 €: ratón vertical, brazo de monitor VESA, lámpara sin reflejos, reposapiés y orden de cables."
+  description={`Mejora tu postura (o acierta con un regalo útil de teletrabajo) por entre ${minAccFloor} € y ${maxAccCeil} €: ratón vertical, brazo de monitor VESA, lámpara sin reflejos, reposapiés y orden de cables.`}
   ogImage={accessories[0]?.imagen}
 >
   <Fragment slot="head">
@@ -161,25 +147,25 @@ const jsonLd = {
 
     <header class="space-y-4">
       <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300">
-        Regalos y Mejoras · Entre 24 € y 50 €
+        Regalos y Mejoras · Entre {minAccFloor} € y {maxAccCeil} €
       </span>
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
         Mejores accesorios ergonómicos por menos de 60 €
       </h1>
       <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-        No siempre hace falta cambiar de silla o de escritorio para notar un salto enorme en comodidad. Estas <strong>6 mejoras entre 24 € y 50 €</strong> corrigen cuello, muñecas, fatiga visual y postura de piernas — y además son apuestas seguras si buscas un regalo práctico para alguien que teletrabaja.
+        No siempre hace falta cambiar de silla o de escritorio para notar un salto enorme en comodidad. Estas <strong>{accessories.length} mejoras entre {minAccFloor} € y {maxAccCeil} €</strong> corrigen cuello, muñecas, fatiga visual y postura de piernas — y además son apuestas seguras si buscas un regalo práctico para alguien que teletrabaja.
       </p>
     </header>
 
     <KeyTakeaways
       title="Resumen rápido: qué elegir según presupuesto y necesidad"
       points={[
-        { label: "Por menos de 30 € (top regalo)", text: "Ratón vertical ProtoArc EM11 NL (27,54 €) para cuidar la muñeca o ruedas de goma Sytopia (24,99 €) para cuidar el parqué." },
-        { label: "Alivio cervical inmediato (~36 €)", text: "Brazo articulado ErgoSolid F80 (36,54 €): sube la pantalla a la altura real de tus ojos y libera toda la mesa." },
-        { label: "Vista descansada de noche (~50 €)", text: "Lámpara de monitor Quntis (49,99 €): luz asimétrica cero reflejos con más de 19.000 opiniones en Amazon." },
-        { label: "Para mesas elevables (~30 €)", text: "Pack de 2 bandejas pasacables sin taladro (29,99 €): adiós cables tirantes al subir y bajar el tablero." },
+        { label: "Por menos de 30 € (top regalo)", text: `Ratón vertical ProtoArc EM11 NL (${priceOf("raton-ergonomico-vertical-protoarc")}) para cuidar la muñeca o ruedas de goma Sytopia (${priceOf("ruedas-goma-patin")}) para cuidar el parqué.` },
+        { label: "Alivio cervical inmediato", text: `Brazo articulado ErgoSolid F80 (${priceOf("brazo-monitor-ergosolid-f80")}): sube la pantalla a la altura real de tus ojos y libera toda la mesa.` },
+        { label: "Vista descansada de noche", text: `Lámpara de monitor Quntis (${priceOf("barra-luz-monitor-screenbar")}): luz asimétrica cero reflejos con más de 19.000 opiniones en Amazon.` },
+        { label: "Para mesas elevables", text: `Pack de 2 bandejas pasacables sin taladro (${priceOf("bandeja-pasacables-sin-taladro")}): adiós cables tirantes al subir y bajar el tablero.` },
       ]}
-      note="Todos los enlaces apuntan a Amazon.es con precios contrastados hoy (entre 24,99 € y 49,99 €) y valoraciones superiores a 4,3/5."
+      note={`Todos los enlaces apuntan a Amazon.es con precios revisados automáticamente cada 12 horas (hoy entre ${minAccStr} y ${maxAccStr}) y valoraciones superiores a 4,3/5.`}
     />
 
     <!-- Filtro interactivo rápido por presupuesto o necesidad -->
@@ -193,7 +179,7 @@ const jsonLd = {
             Filtra por presupuesto o molestia física
           </h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 m-0" id="acc-summary">
-            Mostrando los 6 accesorios recomendados (de 24,99 € a 49,99 €).
+            Mostrando los {accessories.length} accesorios recomendados (de {minAccStr} a {maxAccStr}).
           </p>
         </div>
 
@@ -240,7 +226,7 @@ const jsonLd = {
         {accessories.map((item) => (
           <article
             class="acc-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/85 p-5 flex flex-col justify-between space-y-4"
-            data-price={item.meta.priceNum}
+            data-price={item.priceNum}
             data-problem={item.meta.problemTag}
           >
             <div class="space-y-4">
@@ -249,7 +235,7 @@ const jsonLd = {
                   {item.badge}
                 </span>
                 <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
-                  ★ {item.meta.rating} ({item.meta.reviews.toLocaleString("es-ES")})
+                  ★ {item.ratingStr} ({item.num_opiniones.toLocaleString("es-ES")})
                 </span>
                 <img
                   src={resizeAmazonImage(item.imagen, 400)}
@@ -282,7 +268,7 @@ const jsonLd = {
                 <div>
                   <span class="block text-[11px] text-slate-500">Precio orientativo</span>
                   <span class="text-xl font-bold text-slate-900 dark:text-slate-50 font-metric">
-                    {item.precio}
+                    {item.precio_aproximado}
                   </span>
                 </div>
                 {item.meta.detailHref && (
@@ -296,12 +282,12 @@ const jsonLd = {
               </div>
 
               <a
-                href={item.amazon_link}
+                href={item.amazon_affiliate_link}
                 target="_blank"
                 rel="sponsored nofollow noopener"
                 class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2.5 text-sm font-bold text-slate-950 transition-transform duration-150 hover:scale-[1.01]"
               >
-                <span>Ver en Amazon ({item.precio})</span>
+                <span>Ver en Amazon ({item.precio_aproximado})</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -332,12 +318,12 @@ const jsonLd = {
                 <td class="p-4 font-semibold text-slate-900 dark:text-slate-50">{item.nombre}</td>
                 <td class="p-4 text-slate-600 dark:text-slate-300">{item.meta.problemLabel}</td>
                 <td class="p-4 font-metric text-slate-700 dark:text-slate-200">
-                  {item.meta.rating}/5 ({item.meta.reviews.toLocaleString("es-ES")})
+                  {item.ratingStr}/5 ({item.num_opiniones.toLocaleString("es-ES")})
                 </td>
-                <td class="p-4 font-bold font-metric text-slate-900 dark:text-slate-50">{item.precio}</td>
+                <td class="p-4 font-bold font-metric text-slate-900 dark:text-slate-50">{item.precio_aproximado}</td>
                 <td class="p-4 text-right">
                   <a
-                    href={item.amazon_link}
+                    href={item.amazon_affiliate_link}
                     target="_blank"
                     rel="sponsored nofollow noopener"
                     class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90"

@@ -5,106 +5,11 @@ import KeyTakeaways from "../../components/KeyTakeaways.astro";
 import FaqAccordion from "../../components/FaqAccordion.astro";
 import ShareBar from "../../components/ShareBar.astro";
 import AuthorExpertiseBox from "../../components/AuthorExpertiseBox.astro";
-import { getProductById } from "../../data/products";
+import { getProductById, getWalkingPads, getMinExtraPriceFloor } from "../../data/products";
 import { resizeAmazonImage } from "../../utils/image";
 
-interface WalkingPad {
-  name: string;
-  badge: string;
-  asin: string;
-  image: string;
-  price: string;
-  rating: string;
-  reviews: number;
-  speed: string;
-  noiseAndMotor: string;
-  loadCapacity: string;
-  beltSize: string;
-  weight: string;
-  incline: string;
-  highlights: string;
-  buyIf: string;
-  avoidIf: string;
-}
-
-const pads: WalkingPad[] = [
-  {
-    name: "WalkingPad Z1 Plegable 180°",
-    badge: "Más Silenciosa (<45 dB)",
-    asin: "B0G8DHGSWL",
-    image: "https://m.media-amazon.com/images/I/61hj1YkFX+L._AC_SL1500_.jpg",
-    price: "297,00 €",
-    rating: "4,4",
-    reviews: 413,
-    speed: "1 – 6 km/h",
-    noiseAndMotor: "Motor sin escobillas (<45 dB)",
-    loadCapacity: "110 kg",
-    beltSize: "121 × 40 cm",
-    weight: "23 kg (plegado 180°)",
-    incline: "Plana (0%)",
-    highlights:
-      "Equipada con motor brushless por debajo de 45 decibelios y plataforma patentada plegable por la mitad (180°). Pensada para teletrabajo diario con videollamadas sin ruido de fondo.",
-    buyIf: "Haces reuniones frecuentes con micrófono abierto o vives en un piso pequeño y necesitas guardarla plegada en segundos.",
-    avoidIf: "Pesas más de 110 kg o buscas una cinta que también permita correr a más de 6 km/h.",
-  },
-  {
-    name: "CITYSPORTS Cinta Plegable con App",
-    badge: "Más Opiniones (5.100+)",
-    asin: "B0C6KTPFGB",
-    image: "https://m.media-amazon.com/images/I/71Zw68E5JAL._AC_SL1500_.jpg",
-    price: "209,99 €",
-    rating: "4,3",
-    reviews: 5175,
-    speed: "Hasta 9+ km/h (accesos 3-6-9)",
-    noiseAndMotor: "Motor silencioso 440 W",
-    loadCapacity: "110 kg",
-    beltSize: "102 × 40 cm (5 capas)",
-    weight: "26,5 kg (barandilla abatible)",
-    incline: "Plana (0%)",
-    highlights:
-      "Una de las cintas domésticas más contrastadas de Amazon España con más de 5.100 valoraciones. Sus pasamanos se abaten por completo para deslizarla bajo la mesa elevable.",
-    buyIf: "Buscas un modelo superventas con miles de opiniones reales, control por App y opción de usar pasamanos o esconderlo.",
-    avoidIf: "Necesitas una cinta ligera para moverla todos los días (pesa 26,5 kg) o no vas a aprovechar el soporte para tablet.",
-  },
-  {
-    name: "UREVO Plegable 2 en 1 (12% Inclinación)",
-    badge: "Más Ligera y Polivalente",
-    asin: "B0H3PFX6GY",
-    image: "https://m.media-amazon.com/images/I/71M2-w7RHQL._AC_SL1500_.jpg",
-    price: "259,99 €",
-    rating: "4,4",
-    reviews: 443,
-    speed: "1 – 10 km/h",
-    noiseAndMotor: "Amortiguación 8 puntos + App IA",
-    loadCapacity: "120 kg",
-    beltSize: "92 × 38,5 cm",
-    weight: "19,7 kg (ultraligera)",
-    incline: "Hasta 12%",
-    highlights:
-      "Con solo 19,7 kg es la más fácil de apartar cuando terminas la jornada y quieres volver a sentarte. Soporta hasta 120 kg, llega a 10 km/h para trote ligero y añade inclinación.",
-    buyIf: "Alternas entre silla y cinta varias veces al día y necesitas un equipo liviano fácil de rodar con una mano.",
-    avoidIf: "Mides más de 1,85 m con zancada muy larga (su banda de 92 cm de largo es compacta, enfocada a caminar bajo mesa).",
-  },
-  {
-    name: "HomeFitnessCode Inclinación 7%",
-    badge: "Opción Económica (<120 €)",
-    asin: "B0CYLXSX47",
-    image: "https://m.media-amazon.com/images/I/61oKHhtyRZL._AC_SL1500_.jpg",
-    price: "109,99 €",
-    rating: "4,3",
-    reviews: 490,
-    speed: "1 – 8 km/h",
-    noiseAndMotor: "Motor 2,5 CV (<55 dB)",
-    loadCapacity: "130 kg",
-    beltSize: "100 × 40 cm (7 capas)",
-    weight: "23 kg",
-    incline: "Manual 7%",
-    highlights:
-      "La puerta de entrada más económica para montar un walking desk sin gastar más de 115 €. Incluye mando a distancia, pantalla LED, inclinación manual del 7% y 130 kg de carga.",
-    buyIf: "Quieres probar si te adaptas a caminar teletrabajando con la menor inversión posible y buena capacidad de carga (130 kg).",
-    avoidIf: "Tu prioridad absoluta es un silencio extremo en micrófono abierto (su motor ronda <55 dB frente a los <45 dB de motores brushless).",
-  },
-];
+const pads = getWalkingPads();
+const minPadFloor = getMinExtraPriceFloor(pads);
 
 const deskSongmics = getProductById("songmics-160x70");
 const deskErgear160 = getProductById("ergear-160x80-blanco");
@@ -112,8 +17,6 @@ const deskErgear120 = getProductById("ergear-120x60-blanco");
 const compatibleDesks = [deskSongmics, deskErgear160, deskErgear120].filter(
   (d): d is NonNullable<typeof d> => Boolean(d)
 );
-
-const linkFor = (asin: string) => `https://www.amazon.es/dp/${asin}?tag=eldeskops-21`;
 
 const faqs = [
   {
@@ -146,7 +49,7 @@ const jsonLd = {
   "@type": "Article",
   headline: "Mejores Cintas de Andar para Escritorio Elevable [Guía 2027]",
   description: "Comparativa de las 4 mejores walking pads para teletrabajo y mesas elevables en Amazon España: ruido real, plegado, carga máxima y cálculo de altura.",
-  image: pads[0].image,
+  image: pads[0]?.imagen,
   author: {
     "@type": "Organization",
     name: "ElDeskOps",
@@ -164,8 +67,8 @@ const jsonLd = {
 
 <Layout
   title="Mejores Cintas de Andar para Escritorio Elevable [Guía 2027]"
-  description="¿Trabajas desde casa y buscas una walking pad para tu mesa elevable? Comparamos las 4 mejores cintas bajo escritorio (desde 109 €), ruido, plegado y altura exacta."
-  ogImage={pads[0].image}
+  description={`¿Trabajas desde casa y buscas una walking pad para tu mesa elevable? Comparamos las 4 mejores cintas bajo escritorio (desde ${minPadFloor} €), ruido, plegado y altura exacta.`}
+  ogImage={pads[0]?.imagen}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -198,10 +101,10 @@ const jsonLd = {
     <KeyTakeaways
       title="Veredicto rápido: qué cinta elegir según tu despacho"
       points={[
-        { label: "Más silenciosa (<45 dB)", text: "WalkingPad Z1 (297,00 €): motor sin escobillas silencioso para videollamadas y plegado a la mitad (180°) para pisos pequeños." },
-        { label: "Más contrastada (5.100+ opiniones)", text: "CITYSPORTS Plegable (209,99 €): pasamanos abatible para ocultarla bajo la mesa, app móvil y respaldo masivo en Amazon.es." },
-        { label: "Más ligera (19,7 kg) y 2 en 1", text: "UREVO Plegable (259,99 €): fácil de apartar con una mano cuando cambias a la silla, hasta 10 km/h e inclinación del 12%." },
-        { label: "Más barata para empezar", text: "HomeFitnessCode (109,99 €): soporta hasta 130 kg, añade inclinación manual del 7% y cuesta menos de la mitad que las gamas medias." },
+        { label: "Más silenciosa (<45 dB)", text: `WalkingPad Z1 (${pads[0]?.precio_aproximado}): motor sin escobillas silencioso para videollamadas y plegado a la mitad (180°) para pisos pequeños.` },
+        { label: "Más contrastada (5.100+ opiniones)", text: `CITYSPORTS Plegable (${pads[1]?.precio_aproximado}): pasamanos abatible para ocultarla bajo la mesa, app móvil y respaldo masivo en Amazon.es.` },
+        { label: "Más ligera (19,7 kg) y 2 en 1", text: `UREVO Plegable (${pads[2]?.precio_aproximado}): fácil de apartar con una mano cuando cambias a la silla, hasta 10 km/h e inclinación del 12%.` },
+        { label: "Más barata para empezar", text: `HomeFitnessCode (${pads[3]?.precio_aproximado}): soporta hasta 130 kg, añade inclinación manual del 7% y cuesta menos de la mitad que las gamas medias.` },
       ]}
       note="Recuerda sumar entre +10 y +14 cm a la altura de pie recomendada de tu escritorio para compensar el grosor de la cinta."
     />
@@ -212,7 +115,7 @@ const jsonLd = {
       class="rounded-2xl border border-sky-200 dark:border-sky-900/60 bg-slate-50 dark:bg-slate-800/70 p-6 sm:p-8 space-y-6"
     >
       <div class="space-y-2">
-        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-600 text-white">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sky-700 text-white">
           Comprobador Ergonómico
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 m-0">
@@ -300,11 +203,11 @@ const jsonLd = {
                   {pad.badge}
                 </span>
                 <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
-                  ★ {pad.rating} ({pad.reviews.toLocaleString("es-ES")})
+                  ★ {String(pad.valoracion_amazon).replace(".", ",")} ({pad.num_opiniones.toLocaleString("es-ES")})
                 </span>
                 <img
-                  src={resizeAmazonImage(pad.image, 500)}
-                  alt={pad.name}
+                  src={resizeAmazonImage(pad.imagen, 500)}
+                  alt={pad.nombre}
                   class="max-h-40 w-auto object-contain"
                   loading="lazy"
                   width="300"
@@ -313,7 +216,7 @@ const jsonLd = {
               </div>
 
               <div>
-                <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">{pad.name}</h3>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">{pad.nombre}</h3>
                 <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
                   {pad.highlights}
                 </p>
@@ -351,13 +254,13 @@ const jsonLd = {
             <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
               <div>
                 <span class="block text-[11px] text-slate-500">Precio orientativo Amazon</span>
-                <span class="text-xl font-bold text-slate-900 dark:text-slate-50 font-metric">{pad.price}</span>
+                <span class="text-xl font-bold text-slate-900 dark:text-slate-50 font-metric">{pad.precio_aproximado}</span>
               </div>
               <a
-                href={linkFor(pad.asin)}
+                href={pad.amazon_affiliate_link}
                 target="_blank"
                 rel="sponsored nofollow noopener"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition-colors"
               >
                 <span>Ver precio en Amazon</span>
                 <span aria-hidden="true">→</span>
@@ -390,17 +293,17 @@ const jsonLd = {
             {pads.map((pad) => (
               <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
                 <td class="p-3.5 font-semibold text-slate-900 dark:text-slate-50">
-                  {pad.name}
-                  <span class="block text-xs font-normal text-slate-500">★ {pad.rating} ({pad.reviews.toLocaleString("es-ES")})</span>
+                  {pad.nombre}
+                  <span class="block text-xs font-normal text-slate-500">★ {String(pad.valoracion_amazon).replace(".", ",")} ({pad.num_opiniones.toLocaleString("es-ES")})</span>
                 </td>
-                <td class="p-3.5 font-bold text-slate-900 dark:text-slate-50 whitespace-nowrap font-metric">{pad.price}</td>
+                <td class="p-3.5 font-bold text-slate-900 dark:text-slate-50 whitespace-nowrap font-metric">{pad.precio_aproximado}</td>
                 <td class="p-3.5 text-slate-600 dark:text-slate-300">{pad.speed}</td>
                 <td class="p-3.5 text-slate-600 dark:text-slate-300">{pad.loadCapacity}</td>
                 <td class="p-3.5 text-slate-600 dark:text-slate-300">{pad.beltSize}</td>
                 <td class="p-3.5 text-slate-600 dark:text-slate-300">{pad.incline} · {pad.noiseAndMotor}</td>
                 <td class="p-3.5 text-right">
                   <a
-                    href={linkFor(pad.asin)}
+                    href={pad.amazon_affiliate_link}
                     target="_blank"
                     rel="sponsored nofollow noopener"
                     class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold whitespace-nowrap hover:opacity-90"

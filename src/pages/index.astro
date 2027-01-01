@@ -1,6 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { getAllProducts, getProductsByCategory, getProductById, getDealSummary, getMinCategoryPriceFloor } from "../data/products";
+import {
+  getAllProducts,
+  getProductsByCategory,
+  getProductById,
+  getDealSummary,
+  getMinCategoryPriceFloor,
+  getWalkingPads,
+  getMonitorArms,
+  getAddons,
+  getMinExtraPriceFloor,
+} from "../data/products";
 import { resizeAmazonImage } from "../utils/image";
 import ContactStrip from "../components/ContactStrip.astro";
 import DecisionHub from "../components/DecisionHub.astro";
@@ -15,6 +25,9 @@ const cats = [
 const all = getAllProducts();
 const { maxDiscountPct } = getDealSummary();
 const minChairFloor = getMinCategoryPriceFloor("sillas-ergonomicas");
+const minWalkingPadFloor = getMinExtraPriceFloor(getWalkingPads());
+const minMonitorArmFloor = getMinExtraPriceFloor(getMonitorArms());
+const minAddonFloor = getMinExtraPriceFloor(getAddons());
 const eur = (n: number) => n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const runs = cats.map((c) => ({
@@ -64,7 +77,7 @@ const guides = [
     { title: "Silla ergonómica para personas altas", href: "/guias/silla-ergonomica-personas-altas/", value: "más de 1,85 m" },
   ]},
   { group: "Escritorios", cat: "escritorios-elevables", items: [
-    { title: "Cintas de andar para escritorios elevables", href: "/guias/cintas-de-andar-escritorio-elevable/", value: "desde 109 €" },
+    { title: "Cintas de andar para escritorios elevables", href: "/guias/cintas-de-andar-escritorio-elevable/", value: `desde ${minWalkingPadFloor} €` },
     { title: "ErGear 120 vs SONGMICS 160: comparativa", href: "/guias/ergear-120-vs-songmics-160/", value: "cara a cara" },
     { title: "Cómo elegir un escritorio elevable", href: "/guias/como-elegir-escritorio-elevable/", value: "motor y tablero" },
     { title: "Escritorio elevable para dos monitores", href: "/guias/escritorio-elevable-dos-monitores/", value: "120 a 160 cm" },
@@ -74,11 +87,11 @@ const guides = [
     { title: "ASUS VY279HGR vs Lenovo L27-4C: comparativa", href: "/guias/asus-vy279hgr-vs-lenovo-l27-4c/", value: "cara a cara" },
     { title: "Qué monitor elegir para programar", href: "/guias/que-monitor-elegir-para-programar/", value: "27 pulgadas" },
     { title: "Monitor para programar por menos de 100 €", href: "/guias/monitor-para-programar-barato/", value: "27 pulgadas IPS" },
-    { title: "Mejores brazos de monitor VESA (1 y 2 pantallas)", href: "/guias/mejores-brazos-monitor-vesa/", value: "desde 29 €" },
+    { title: "Mejores brazos de monitor VESA (1 y 2 pantallas)", href: "/guias/mejores-brazos-monitor-vesa/", value: `desde ${minMonitorArmFloor} €` },
     { title: "Cómo saber si un brazo es compatible (VESA)", href: "/guias/brazo-monitor-vesa-compatible/", value: "75×75 y 100×100" },
   ]},
   { group: "Setup", cat: "monitores", items: [
-    { title: "Accesorios y regalos ergonómicos (< 60 €)", href: "/guias/accesorios-ergonomicos-menos-60-euros/", value: "desde 24 €" },
+    { title: "Accesorios y regalos ergonómicos (< 60 €)", href: "/guias/accesorios-ergonomicos-menos-60-euros/", value: `desde ${minAddonFloor} €` },
     { title: "Setup para programar por presupuesto", href: "/guias/setup-programador-por-presupuesto/", value: "desde 250 €" },
     { title: "Setup híbrido para desarrollo (Godot y Python)", href: "/guias/setup-godot-python/", value: "disposición" },
   ]},
