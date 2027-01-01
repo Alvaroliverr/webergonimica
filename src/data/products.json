@@ -110,8 +110,8 @@
       "marca": "HOLLUDLE",
       "asin": "B0BLNHPM3P",
       "imagen": "https://m.media-amazon.com/images/I/71Gt43giOPL._AC_SL1500_.jpg",
-      "precio_aproximado": "209,99 €",
-      "precio_raw": "209.99",
+      "precio_aproximado": "199,99 €",
+      "precio_raw": "199.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0BLNHPM3P?tag=eldeskops-21",
       "insignia": "Asiento Regulable",
       "capacidad_carga": "N/D",
@@ -144,7 +144,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "219,99 €",
-      "badge_oferta": "-5%"
+      "badge_oferta": "-9%"
     },
     {
       "id": "ticova-respaldo-alto",
@@ -253,8 +253,8 @@
       "marca": "SONGMICS",
       "asin": "B0F6L6G1YZ",
       "imagen": "https://m.media-amazon.com/images/I/71M1lc5jjdL._AC_SL1500_.jpg",
-      "precio_aproximado": "85,99 €",
-      "precio_raw": "85.99",
+      "precio_aproximado": "79,99 €",
+      "precio_raw": "79.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0F6L6G1YZ?tag=eldeskops-21",
       "insignia": "Equilibrada",
       "capacidad_carga": "150 kg",
@@ -291,7 +291,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "109,99 €",
-      "badge_oferta": "-22%"
+      "badge_oferta": "-27%"
     },
     {
       "id": "yaheetech-ergonomica",
@@ -711,8 +711,8 @@
       "marca": "VASAGLE",
       "asin": "B0FSQ8W2C1",
       "imagen": "https://m.media-amazon.com/images/I/71AyU88o8xL._AC_SL1500_.jpg",
-      "precio_aproximado": "93,99 €",
-      "precio_raw": "93.99",
+      "precio_aproximado": "84,99 €",
+      "precio_raw": "84.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0FSQ8W2C1?tag=eldeskops-21",
       "insignia": "Marca de Confianza",
       "capacidad_carga": "N/D",
@@ -743,7 +743,9 @@
           "respuesta": "Sí, es un tamaño cómodo para esa combinación; para dos monitores externos grandes recomendamos un tablero de 120cm o más."
         }
       ],
-      "en_oferta": false
+      "en_oferta": true,
+      "precio_anterior": "93,99 €",
+      "badge_oferta": "-10%"
     },
     {
       "id": "devoko-telescopico",
@@ -834,8 +836,8 @@
       "marca": "SONGMICS",
       "asin": "B0CV4V22XL",
       "imagen": "https://m.media-amazon.com/images/I/718P+bB13yL._AC_SL1500_.jpg",
-      "precio_aproximado": "145,99 €",
-      "precio_raw": "145.99",
+      "precio_aproximado": "139,99 €",
+      "precio_raw": "139.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CV4V22XL?tag=eldeskops-21",
       "insignia": "Más Vendido",
       "capacidad_carga": "N/D",
@@ -1179,8 +1181,8 @@
       "marca": "ErgoSolid",
       "asin": "B091D2CKC7",
       "imagen": "https://m.media-amazon.com/images/I/611nuahs6+L._AC_SL1500_.jpg",
-      "precio_aproximado": "35,99 €",
-      "precio_raw": "35.99",
+      "precio_aproximado": "29,99 €",
+      "precio_raw": "29.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B091D2CKC7?tag=eldeskops-21",
       "insignia": "Accesorio Recomendado",
       "capacidad_carga": "Compatible 17-32\"",
@@ -1211,7 +1213,7 @@
           "respuesta": "El F80 está pensado para monitores de 17 a 32 pulgadas estándar; para paneles ultrapanorámicos muy pesados conviene revisar el límite de peso exacto en la ficha de producto."
         }
       ],
-      "en_oferta": false,
+      "en_oferta": true,
       "comprala_si": [
         "Quieres colocar tu pantalla a la altura exacta de los ojos y liberar el 40% del escritorio.",
         "Monitor de entre 17\" y 32\" de hasta 9 kg con soporte VESA 75×75 o 100×100.",
@@ -1220,7 +1222,9 @@
       "evitala_si": [
         "Tu monitor no tiene agujeros VESA traseros (requiere adaptador especial).",
         "Tu mesa es de cristal fino o tiene un faldón trasero que impide colocar la abrazadera."
-      ]
+      ],
+      "precio_anterior": "35,99 €",
+      "badge_oferta": "-17%"
     },
     {
       "id": "bontec-soporte-monitor",
@@ -1229,8 +1233,8 @@
       "marca": "BONTEC",
       "asin": "B0CKPC6YM3",
       "imagen": "https://m.media-amazon.com/images/I/61HISZA4U+L._AC_SL1500_.jpg",
-      "precio_aproximado": "29,99 €",
-      "precio_raw": "29.99",
+      "precio_aproximado": "28,99 €",
+      "precio_raw": "28.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0CKPC6YM3?tag=eldeskops-21",
       "insignia": "Opción Económica",
       "capacidad_carga": "Compatible 13-32\"",
@@ -1270,8 +1274,8 @@
       "marca": "KOORUI",
       "asin": "B0DK12LHLK",
       "imagen": "https://m.media-amazon.com/images/I/71SUgDyJxrL._AC_SL1500_.jpg",
-      "precio_aproximado": "126,99 €",
-      "precio_raw": "126.99",
+      "precio_aproximado": "139,99 €",
+      "precio_raw": "139.99",
       "amazon_affiliate_link": "https://www.amazon.es/dp/B0DK12LHLK?tag=eldeskops-21",
       "insignia": "Más Opiniones",
       "capacidad_carga": "27\" IPS · Full HD",
@@ -1304,7 +1308,7 @@
       ],
       "en_oferta": true,
       "precio_anterior": "156,83 €",
-      "badge_oferta": "-19%"
+      "badge_oferta": "-11%"
     },
     {
       "id": "lenovo-l27qe",
