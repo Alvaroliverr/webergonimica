@@ -105,25 +105,25 @@ const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: 
 const jsonLd = buildProductReviewJsonLd(product, todayIso);
 const seoOverrides: Record<string, { title: string; description: string }> = {
   "protoarc-ec200": {
-    title: "ProtoArc EC200 Opiniones [2026]: Asiento Deslizante, Pros y Precio",
+    title: "ProtoArc EC200 Opiniones [2027]: Asiento Deslizante, Pros y Precio",
     description: `Análisis real de la ProtoArc EC200 (${product.precio_aproximado}): asiento deslizante con espuma 55D, ${product.valoracion_amazon}/5 en ${product.num_opiniones} opiniones y frente a SIHOO M18.`,
   },
   "hbada-p5": {
-    title: "Hbada P5 Silla de Oficina con Reposapiés [2026]: Opiniones",
+    title: "Hbada P5 Silla de Oficina con Reposapiés [2027]: Opiniones",
     description: `Opiniones de la silla de oficina Hbada P5 (${product.precio_aproximado}): reposapiés retráctil, pros, contras (${product.valoracion_amazon}/5) y frente a P501 y SIHOO M18.`,
   },
   "songmics-altura-ajustable": {
-    title: "SONGMICS Silla de Oficina y Estudio Opiniones [2026]: ¿Es Buena Marca?",
+    title: "SONGMICS Silla de Oficina y Estudio Opiniones [2027]: ¿Es Buena Marca?",
     description: `Análisis de la silla SONGMICS Altura Ajustable (${product.precio_aproximado}): capacidad de 150 kg, ${product.valoracion_amazon}/5 en ${product.num_opiniones} opiniones, pros, contras y si merece la pena.`,
   },
   "ticova-respaldo-alto": {
-    title: "Ticova Silla Ergonómica Respaldo Alto Opiniones [2026]: Pros y Precio",
+    title: "Ticova Silla Ergonómica Respaldo Alto Opiniones [2027]: Pros y Precio",
     description: `Análisis real de la silla ergonómica Ticova (${product.precio_aproximado}): respaldo alto, brazos y reposacabezas 3D, ${product.valoracion_amazon}/5 (${product.num_opiniones} opiniones) y frente a SIHOO M18.`,
   },
 };
 
 const activeSeo = seoOverrides[product.id];
-const pageTitle = activeSeo?.title ?? `${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`;
+const pageTitle = activeSeo?.title ?? `${product.nombre} Opiniones y Análisis [2027]: ¿Merece la Pena?`;
 const pageDescription =
   activeSeo?.description ??
   `${product.nombre}: opiniones reales, análisis de ergonomía, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`;

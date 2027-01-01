@@ -100,17 +100,21 @@ const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: 
 const jsonLd = buildProductReviewJsonLd(product, todayIso);
 const seoOverrides: Record<string, { title: string; description: string }> = {
   "offigo-cajon-usb": {
-    title: "OffiGo Escritorio Elevable con Cajón y USB [2026]: Opiniones y Precio",
+    title: "OffiGo Escritorio Elevable con Cajón y USB [2027]: Opiniones y Precio",
     description: `Análisis del escritorio elevable con cajón OffiGo (${product.precio_aproximado}): memoria de altura, tomas USB, valoración (${product.valoracion_amazon}/5 en ${product.num_opiniones} opiniones) y pros reales.`,
   },
   "songmics-160x70": {
-    title: "SONGMICS 160×70 Escritorio Elevable Opiniones [2026]: Motor y Precio",
+    title: "SONGMICS 160×70 Escritorio Elevable Opiniones [2027]: Motor y Precio",
     description: `Opiniones reales del escritorio elevable SONGMICS 160×70 cm (${product.precio_aproximado}): tablero amplio para dos monitores, motor silencioso y ${product.valoracion_amazon}/5 (${product.num_opiniones} valoraciones).`,
+  },
+  "jummico-cargador-usb": {
+    title: `JUMMICO Escritorio Elevable (${product.precio_aproximado}) [2027]: Opiniones`,
+    description: `Opiniones reales del escritorio elevable JUMMICO con cargador USB (${product.precio_aproximado}): ${product.valoracion_amazon}/5 en ${product.num_opiniones} valoraciones, motor y estabilidad.`,
   },
 };
 
 const activeSeo = seoOverrides[product.id];
-const pageTitle = activeSeo?.title ?? `${product.nombre} Opiniones y Análisis [2026]: ¿Merece la Pena?`;
+const pageTitle = activeSeo?.title ?? `${product.nombre} Opiniones y Análisis [2027]: ¿Merece la Pena?`;
 const pageDescription =
   activeSeo?.description ??
   `${product.nombre}: opiniones reales, estabilidad del motor, pros, contras y precio (${product.precio_aproximado}). ¿Vale la pena frente a sus rivales?`;
@@ -169,7 +173,7 @@ const pageDescription =
               <p class="font-bold text-slate-900 dark:text-slate-50 text-sm">{activeBanner.title}</p>
               <p class="text-xs text-slate-600 dark:text-slate-300">{activeBanner.desc}</p>
             </div>
-            <a href={activeBanner.href} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold whitespace-nowrap self-start sm:self-auto transition-colors">
+            <a href={activeBanner.href} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold whitespace-nowrap self-start sm:self-auto transition-colors">
               Ver comparativa →
             </a>
           </div>

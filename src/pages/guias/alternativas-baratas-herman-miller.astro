@@ -12,6 +12,7 @@ const protoarc = getProductById("protoarc-ec200");
 const sihoo = getProductById("sihoo-m18");
 
 const picks = [clouvou, holludle, protoarc, sihoo].filter((p): p is NonNullable<typeof p> => Boolean(p));
+const minAltFloor = Math.min(...picks.map((p) => Math.floor(parseFloat(p.precio_raw))));
 
 const rows = picks.map((p) => ({
   imageSrc: p.imagen,
@@ -49,8 +50,8 @@ const todayEs = new Date().toLocaleDateString("es-ES", { day: "numeric", month: 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Alternativas Baratas a Herman Miller y Steelcase (< 250 €) [2026]",
-  description: "Las mejores alternativas económicas a Herman Miller Aeron y Steelcase disponibles en Amazon.es por debajo de 250 €: ajustes 4D, asiento deslizante y soporte lumbar.",
+  headline: `Alternativas Baratas a Herman Miller y Steelcase (Desde ${minAltFloor} €) [2027]`,
+  description: `Las mejores alternativas económicas a Herman Miller Aeron y Steelcase en Amazon.es desde ${minAltFloor} € (< 250 €): brazos 4D, asiento deslizante y soporte lumbar.`,
   image: clouvou?.imagen ?? protoarc?.imagen,
   author: {
     "@type": "Organization",
@@ -68,8 +69,8 @@ const jsonLd = {
 ---
 
 <Layout
-  title="Alternativas Baratas a Herman Miller (< 250 €) [Guía 2026]"
-  description="¿Buscas una silla tipo Herman Miller Aeron o Steelcase sin gastar 1.500 €? Analizamos las 4 mejores alternativas con brazos 4D, asiento deslizante y malla por menos de 250 €."
+  title={`Alternativas Baratas a Herman Miller (Desde ${minAltFloor} €) [2027]`}
+  description={`¿Silla tipo Herman Miller Aeron o Steelcase sin pagar 1.500 €? Top 4 alternativas desde ${minAltFloor} € en Amazon.es con brazos 4D, asiento deslizante y malla.`}
   ogImage={clouvou?.imagen ?? protoarc?.imagen}
 >
   <Fragment slot="head">
@@ -122,7 +123,7 @@ const jsonLd = {
     <!-- Comparativa directa -->
     <section class="wide space-y-4">
       <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-50">
-        Las 4 mejores alternativas calidad-precio en 2026
+        Las 4 mejores alternativas calidad-precio en 2027
       </h2>
       <ComparisonTable rows={rows} />
     </section>

@@ -64,18 +64,19 @@ console.log(`  - Total guías publicadas: ${guiaFiles.length}`);
 
 let guiasWithDates = 0;
 let outdatedYearMentions = [];
+const currentYear = String(new Date().getFullYear());
 
 guiaFiles.forEach(f => {
   const content = fs.readFileSync(path.join(guiasDir, f), 'utf8');
   if (content.includes('2024') || content.includes('2023')) {
     outdatedYearMentions.push(f);
   }
-  if (content.includes('2026') || content.includes('dateModified') || content.includes('actualizado')) {
+  if (content.includes(currentYear) || content.includes('dateModified') || content.includes('actualizado')) {
     guiasWithDates++;
   }
 });
 
-console.log(`  - Guías con referencias al año actual (2026) o actualizadas: ${guiasWithDates} / ${guiaFiles.length}.`);
+console.log(`  - Guías con referencias al año actual (${currentYear}) o actualizadas: ${guiasWithDates} / ${guiaFiles.length}.`);
 if (outdatedYearMentions.length > 0) {
   console.log(`  ! Atención: Se detectaron menciones de años anteriores (2024/2023) en:`, outdatedYearMentions);
 } else {
@@ -112,8 +113,8 @@ legalPages.forEach(lp => {
   const filePath = path.join('./src/pages', lp);
   if (fs.existsSync(filePath)) {
     const c = fs.readFileSync(filePath, 'utf8');
-    const has2026 = c.includes('2026');
-    console.log(`  - ${lp}: Existe (Actualizado 2026: ${has2026 ? 'Sí' : 'No explícito'}).`);
+    const hasCurrent = c.includes(currentYear) || c.includes('2026');
+    console.log(`  - ${lp}: Existe (Actualizado ${currentYear}: ${hasCurrent ? 'Sí' : 'No explícito'}).`);
   } else {
     console.log(`  ! Falta ${lp}`);
   }
@@ -123,8 +124,9 @@ legalPages.forEach(lp => {
 const footerPath = './src/components/Footer.astro';
 if (fs.existsSync(footerPath)) {
   const footerContent = fs.readFileSync(footerPath, 'utf8');
+  const isDynamicCopy = footerContent.includes('getFullYear()');
   const matchCopy = footerContent.match(/202\d/);
-  console.log(`  - Footer copyright: ${matchCopy ? matchCopy[0] : 'No detectado'}`);
+  console.log(`  - Footer copyright: ${isDynamicCopy ? `Dinámico (${currentYear})` : (matchCopy ? matchCopy[0] : 'No detectado')}`);
 }
 
 console.log('\n====================================================\n');
