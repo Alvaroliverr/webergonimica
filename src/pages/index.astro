@@ -135,7 +135,7 @@ const jsonLd = {
 
   <!-- 1. Portada: campo oscuro y una tira iluminada -->
   <section class="hero" aria-labelledby="titulo">
-    <h1 id="titulo" data-reveal>Mejores sillas ergonómicas, escritorios elevables y monitores [Guía 2027]</h1>
+    <h1 id="titulo">Mejores sillas ergonómicas, escritorios elevables y monitores [Guía 2027]</h1>
 
     <div class="strip-wrap">
       <div class="strip no-scrollbar" data-strip tabindex="0" role="group" aria-label="Productos mejor puntuados. Desliza hacia los lados.">
@@ -239,7 +239,7 @@ const jsonLd = {
           <p class="group-name">{g.group}</p>
           <ul>
             {g.items.map((it) => (
-              <li class="flex items-center gap-2.5 min-h-[38px]">
+              <li class="flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-0.5 min-h-[38px]">
                 <a href={it.href} class="min-w-0 flex-1">
                   <img src={g.img} alt={`Guía: ${it.title}`} width="16" height="16" loading="lazy" />
                   <span class="t">{it.title}</span>
