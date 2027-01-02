@@ -239,7 +239,7 @@ export function getExtrasByGroup(grupo: ExtraProduct["grupo"]): ExtraProduct[] {
   return extras.filter((e) => e.grupo === grupo);
 }
 
-/** Devuelve los 6 accesorios ergonómicos con ErgoSolid F80 sincronizado en vivo desde products.json. */
+/** Devuelve los accesorios ergonómicos con ErgoSolid F80 sincronizado en vivo desde products.json. */
 export function getAddons(): ExtraProduct[] {
   const f80 = getProductById("ergosolid-f80-brazo");
   const baseAddons = getExtrasByGroup("addons");

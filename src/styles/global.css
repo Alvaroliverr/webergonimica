@@ -222,7 +222,7 @@ main h3 {
 }
 .frames { display: flex; flex-wrap: wrap; gap: 8px; }
 .frame.sm {
-  height: clamp(84px, calc((100vw - 120px) / 10), 124px);
+  height: clamp(80px, calc((100vw - 120px) / 11), 124px);
   aspect-ratio: 1 / 1;
 }
 .frame.sm img { padding: 6%; transition: transform 0.4s var(--ease); }

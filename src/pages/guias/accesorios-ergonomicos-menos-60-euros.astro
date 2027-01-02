@@ -70,6 +70,22 @@ const metaById: Record<string, AccessoryMeta> = {
       "Óptica asimétrica que ilumina el teclado y tus notas sin proyectar reflejos sobre el panel ni ocupar espacio en el escritorio. Más de 19.000 valoraciones en Amazon.",
     detailHref: "/guias/lampara-monitor-para-programar/",
   },
+  "soporte-portatil-grifema-gb1050": {
+    id: "soporte-portatil-grifema-gb1050",
+    problemTag: "cuello-vista",
+    problemLabel: "Cuello y portátil",
+    giftFit: "Regalo < 20 €",
+    whyWorthIt:
+      "Elevador metálico plegable (1,6 kg) con base giratoria para portátiles de 11 a 16\". Sube la pantalla del portátil a la altura del monitor principal y mejora la ventilación.",
+  },
+  "alfombrilla-antifatiga-art3d": {
+    id: "alfombrilla-antifatiga-art3d",
+    problemTag: "orden-suelo",
+    problemLabel: "De pie y standing desk",
+    giftFit: "Regalo < 25 €",
+    whyWorthIt:
+      "Base acolchada antideslizante de 71 × 44 cm y 1,2 cm de grosor en PVC impermeable. Reduce la presión en talones y planta del pie al trabajar de pie en escritorio elevable.",
+  },
 };
 
 const rawExtras = getAddons();
@@ -115,7 +131,7 @@ const jsonLd = {
   "@type": "Article",
   headline: "Mejores Accesorios y Regalos Ergonómicos por Menos de 60 € [2027]",
   description:
-    "Selección contrastada de 6 mejoras ergonómicas reales para teletrabajo entre 24 € y 50 €: brazo de monitor, barra de luz, ratón vertical, reposapiés, ruedas de goma y pasacables.",
+    `Selección contrastada de ${accessories.length} mejoras ergonómicas reales para teletrabajo entre ${minAccFloor} € y ${maxAccCeil} €: brazo VESA, barra de luz, soporte portátil, alfombrilla antifatiga, ratón vertical, reposapiés y orden de cables.`,
   datePublished: "2026-12-12",
   dateModified: todayIso,
   author: {
@@ -160,10 +176,10 @@ const jsonLd = {
     <KeyTakeaways
       title="Resumen rápido: qué elegir según presupuesto y necesidad"
       points={[
-        { label: "Por menos de 30 € (top regalo)", text: `Ratón vertical ProtoArc EM11 NL (${priceOf("raton-ergonomico-vertical-protoarc")}) para cuidar la muñeca o ruedas de goma Sytopia (${priceOf("ruedas-goma-patin")}) para cuidar el parqué.` },
-        { label: "Alivio cervical inmediato", text: `Brazo articulado ErgoSolid F80 (${priceOf("brazo-monitor-ergosolid-f80")}): sube la pantalla a la altura real de tus ojos y libera toda la mesa.` },
-        { label: "Vista descansada de noche", text: `Lámpara de monitor Quntis (${priceOf("barra-luz-monitor-screenbar")}): luz asimétrica cero reflejos con más de 19.000 opiniones en Amazon.` },
-        { label: "Para mesas elevables", text: `Pack de 2 bandejas pasacables sin taladro (${priceOf("bandeja-pasacables-sin-taladro")}): adiós cables tirantes al subir y bajar el tablero.` },
+        { label: "Por menos de 25 € (top regalo)", text: `Soporte giratorio para portátil GRIFEMA (${priceOf("soporte-portatil-grifema-gb1050")}), alfombrilla antifatiga Art3d (${priceOf("alfombrilla-antifatiga-art3d")}) para escritorio elevable o ruedas de goma Sytopia (${priceOf("ruedas-goma-patin")}).` },
+        { label: "Alivio cervical y muñeca", text: `Brazo articulado ErgoSolid F80 (${priceOf("brazo-monitor-ergosolid-f80")}) y ratón vertical ProtoArc EM11 NL (${priceOf("raton-ergonomico-vertical-protoarc")}) para alinear ojos y antebrazo.` },
+        { label: "Vista descansada de noche", text: `Lámpara de monitor Quntis (${priceOf("barra-luz-monitor-screenbar")}): luz asimétrica cero reflejos con más de 13.000 opiniones en Amazon.` },
+        { label: "Para mesas elevables", text: `Pack de 2 bandejas pasacables sin taladro (${priceOf("bandeja-pasacables-sin-taladro")}) + alfombrilla antifatiga para trabajar de pie.` },
       ]}
       note={`Todos los enlaces apuntan a Amazon.es con precios revisados automáticamente cada 12 horas (hoy entre ${minAccStr} y ${maxAccStr}) y valoraciones superiores a 4,3/5.`}
     />
@@ -178,7 +194,11 @@ const jsonLd = {
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 m-0">
             Filtra por presupuesto o molestia física
           </h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 m-0" id="acc-summary">
+          <p
+            class="text-sm text-slate-600 dark:text-slate-300 m-0"
+            id="acc-summary"
+            data-summary-all={`Mostrando los ${accessories.length} accesorios recomendados (de ${minAccStr} a ${maxAccStr}).`}
+          >
             Mostrando los {accessories.length} accesorios recomendados (de {minAccStr} a {maxAccStr}).
           </p>
         </div>
@@ -189,7 +209,7 @@ const jsonLd = {
             data-filter="all"
             class="acc-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 transition-colors cursor-pointer"
           >
-            Todos (6)
+            Todos ({accessories.length})
           </button>
           <button
             type="button"
@@ -426,7 +446,7 @@ const jsonLd = {
 
       if (summary) {
         if (filter === "all") {
-          summary.textContent = "Mostrando los 6 accesorios recomendados (de 24,99 € a 49,99 €).";
+          summary.textContent = summary.dataset.summaryAll || `Mostrando los ${visibleCount} accesorios recomendados.`;
         } else if (filter === "under30") {
           summary.textContent = `Mostrando ${visibleCount} opciones por debajo de 30 € ideales para regalo rápido.`;
         } else {

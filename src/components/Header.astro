@@ -1,5 +1,8 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+import { getAllProducts } from "../data/products";
+
+const totalProducts = getAllProducts().length;
 
 const nav = [
   { label: "Sillas", href: "/sillas-ergonomicas/" },
@@ -35,8 +38,8 @@ const link = isHome
         href="/#hoja"
         class="inline-flex items-center h-full px-3.5 sm:pl-5 sm:pr-[var(--margin)] bg-[var(--accent)] text-[var(--accent-ink)] text-sm sm:text-base font-semibold whitespace-nowrap hover:brightness-95 transition-[filter] duration-150"
       >
-        <span class="sm:hidden">Ver 30</span>
-        <span class="hidden sm:inline">Ver los 30 productos</span>
+        <span class="sm:hidden">Ver {totalProducts}</span>
+        <span class="hidden sm:inline">Ver los {totalProducts} productos</span>
       </a>}
     </div>
   </div>

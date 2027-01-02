@@ -126,7 +126,7 @@ const jsonLd = {
 
 <Layout
   title="Mejores Sillas Ergonómicas y Escritorios Elevables [Guía 2027]"
-  description="Comparamos 30 sillas ergonómicas y escritorios elevables para teletrabajar sin dolor de espalda. Precios reales de Amazon, calculadora y ofertas en directo."
+  description={`Comparamos ${all.length} sillas ergonómicas, escritorios elevables y monitores para teletrabajar sin dolor. Precios reales de Amazon, calculadora y ofertas en directo.`}
   ogImage={runs[0].products[0].imagen}
 >
   <Fragment slot="head">
@@ -160,7 +160,7 @@ const jsonLd = {
     </div>
 
     <div class="hero-foot">
-      <a class="btn" href="#hoja">Ver los 30 productos</a>
+      <a class="btn" href="#hoja">Ver los {all.length} productos</a>
     </div>
   </section>
 
